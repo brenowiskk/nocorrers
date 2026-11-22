@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pressa da notícia — NovaArt</title>
+<meta name="description" content="O jornalismo ficou mais rápido. E o jornalista? A digitalização transformou rotinas, funções e condições de trabalho na profissão.">
+<meta name="theme-color" content="#F4EEDC">
+<link rel="canonical" href="https://novaart.com.br/a-pressa-da-noticia.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NovaArt">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="A pressa da notícia">
+<meta property="og:description" content="O jornalismo ficou mais rápido. E o jornalista? A digitalização transformou rotinas, funções e condições de trabalho na profissão.">
+<meta property="og:url" content="https://novaart.com.br/a-pressa-da-noticia.html">
+<meta property="og:image" content="assets/pressa-noticia/capa.jpg">
+<meta property="article:section" content="Tendências">
+<meta property="article:published_time" content="2026-11-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A pressa da notícia">
+<meta name="twitter:description" content="O jornalismo ficou mais rápido. E o jornalista? A digitalização transformou rotinas, funções e condições de trabalho na profissão.">
+<meta name="twitter:image" content="assets/pressa-noticia/capa.jpg">
+
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "A pressa da notícia",
+  "datePublished": "2026-11-22",
+  "author": { "@type": "Organization", "name": "Redação NovaArt" },
+  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "articleSection": "Tendências"
+}
+</script>
+</head>
+
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="progress" id="progress" role="presentation"></div>
+
+
+<header class="site-header" id="siteHeader">
+  <div class="site-header__bar shell">
+    <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
+        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
+        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
+        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
+        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
+        <li><a class="nav__link" href="index.html#politica">Política</a></li>
+        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
+        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="icon-btn" id="searchOpen" aria-label="Abrir busca" aria-expanded="false" aria-controls="searchPanel">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="21" y2="21"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuOpen" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="site-header__rule" aria-hidden="true"></div>
+</header>
+
+<!-- Busca -->
+<div class="search-panel" id="searchPanel" hidden>
+  <div class="shell search-panel__inner">
+    <form class="search-form" role="search" id="searchForm">
+      <label class="sr-only" for="searchInput">Buscar no NovaArt</label>
+      <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
+      <button class="search-form__submit" type="submit">Buscar</button>
+    </form>
+    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
+  </div>
+</div>
+
+<!-- Menu mobile -->
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-menu__nav" aria-label="Navegação mobile">
+    <a href="index.html" data-home>Início</a>
+    <a href="index.html#arte">Arte</a>
+    <a href="index.html#direitos">Direitos</a>
+    <a href="index.html#economia">Economia</a>
+    <a href="index.html#esporte">Esporte</a>
+    <a href="index.html#lazer">Lazer</a>
+    <a href="index.html#politica">Política</a>
+    <a href="index.html#tendencias">Tendências</a>
+    <a href="index.html#manifesto">Sobre</a>
+  </nav>
+  <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
+</div>
+
+<main id="conteudo">
+<article>
+
+  <header class="article-head">
+    <div class="shell">
+      <p class="breadcrumb">
+        <a href="index.html" data-home>Início</a><span>/</span><a href="index.html#tendencias">Tendências</a><span>/</span>Reportagem
+      </p>
+
+      <div class="article-head__inner">
+        <p class="kicker">Tendências · Jornalismo</p>
+        <h1 class="article-title">A pressa da notícia</h1>
+        <p class="article-standfirst">O jornalismo ficou mais rápido. E o jornalista? A digitalização tensionou a profissão, transformando rotinas, funções e condições de trabalho.</p>
+      </div>
+
+      <div class="byline">
+        <p class="byline__who">
+          Por <strong>Redação NovaArt</strong>
+          <em>· <time datetime="2026-11-22">22 de novembro de 2026</time> · 12 min de leitura</em>
+        </p>
+        <div class="share">
+          <span class="share__label">Compartilhar</span>
+          <button class="share__btn" type="button" data-share="whatsapp" aria-label="Compartilhar no WhatsApp">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8c1.9 1 4 1.6 6.2 1.6 7.2 0 13-5.8 13-13S23.2 3 16 3zm0 23.6c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.1 1.1-3.9-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.7 10.7-10.7S26.7 10.1 26.7 16 21.9 26.6 16 26.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+          </button>
+          <button class="share__btn" type="button" data-share="x" aria-label="Compartilhar no X">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.2 2H21l-6.6 7.5L22 22h-6.3l-4.9-6.4L4.9 22H2l7-8L2 2h6.4l4.4 5.9L18.2 2zm-1.1 18h1.7L7 3.8H5.2L17.1 20z"/></svg>
+          </button>
+          <button class="share__btn" type="button" data-share="linkedin" aria-label="Compartilhar no LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm7 0h3.8v1.5h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76v5.69h-4v-5.05c0-1.2-.02-2.75-1.77-2.75-1.78 0-2.05 1.3-2.05 2.66v5.14h-4v-11z"/></svg>
+          </button>
+          <button class="share__btn" type="button" data-share="copy" aria-label="Copiar link da reportagem">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h9a2 2 0 0 1 2 2v12h-2V5H9V3zM6 7h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v10h9V9H6z"/></svg>
+          </button>
+          <span class="share__feedback" id="shareFeedback" role="status"></span>
+        </div>
+      </div>
+
+      <figure class="cover">
+        <div class="media">
+          <img src="assets/pressa-noticia/capa.jpg" alt="Ilustração de uma pessoa diante de uma cidade recoberta por páginas de jornal e telas" fetchpriority="high" decoding="async">
+        </div>
+        <figcaption><b>A notícia disputa atenção com todo o resto.</b> Ilustração: NovaArt.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <div class="shell">
+    <div class="article-body">
+      <p>O jornalismo atua como porta-voz da sociedade há pelo menos dois séculos, embora a prática de noticiar esteja enraizada nos jornais periódicos que surgiram na Europa ainda no século XVII. Ao longo desse período, a profissão atravessou guerras, crises políticas, revoluções tecnológicas e profundas transformações sociais. Mudaram os meios, as linguagens e as formas de distribuição da informação, mas permaneceu a necessidade de compreender e narrar o mundo.</p>
+
+      <p>No entanto, a sociedade que produz e consome notícias já não é a mesma. A passagem para o século XXI trouxe consigo uma nova relação com o tempo, marcada pela velocidade, pela instabilidade e pela constante substituição de informações. Na concepção de modernidade líquida do sociólogo Zygmunt Bauman, as estruturas que antes ofereciam maior estabilidade à vida social tornam-se mais flexíveis, provisórias e mutáveis. No ambiente digital, essa fluidez também se manifesta na maneira como as pessoas se relacionam com a informação.</p>
+
+      <p>O tempo tornou-se um dos principais objetos de disputa das plataformas digitais. Os brasileiros passam em média 9 horas por dia conectados à internet, é o que diz a pesquisa Consumer Pulse. A média global é de 6 horas e 38 minutos.</p>
+
+      <figure class="figrow">
+        <div class="figrow__grid">
+          <div><img src="assets/pressa-noticia/dado-brasil.jpg" alt="Brasil: 9 horas em média por dia" loading="lazy" decoding="async"></div>
+          <div><img src="assets/pressa-noticia/dado-global.jpg" alt="Média global: 6h38 por dia" loading="lazy" decoding="async"></div>
+          <div><img src="assets/pressa-noticia/dado-diferenca.jpg" alt="A diferença: mais 2h22 online por dia, em média, no Brasil" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption>O brasileiro passa mais tempo conectado do que a média mundial. Fonte: Consumer Pulse.</figcaption>
+      </figure>
+
+      <p>A notícia, portanto, deixou de ocupar um lugar específico na rotina do público. Ela passou a disputar atenção com vídeos, memes, publicidade, entretenimento, influenciadores e uma quantidade praticamente infinita de outros conteúdos. Nesse fluxo, os vídeos curtos, pensados para serem consumidos em poucos segundos e rapidamente substituídos pelo próximo, também passaram a ocupar um espaço central na experiência digital. Em vez de procurar necessariamente um jornal, portal ou telejornal para se informar, o público encontra a notícia no mesmo fluxo em que recebe todo o restante.</p>
+
+      <p>Essa transformação também chegou às redações. Se o público está cada vez mais conectado, com necessidade de instantaneidade e disperso, o jornalismo passou a operar em um ambiente no qual velocidade, alcance e engajamento ganharam peso nas decisões sobre o que publicar. A lógica dos algoritmos passou a interferir na circulação das notícias e, consequentemente, na própria rotina de quem as produz.</p>
+
+      <p>Surge, então, uma contradição: quanto mais rápido se tornou o consumo da informação, maior é a pressão para que o jornalismo acompanhe essa velocidade. Mas até onde é possível acelerar a notícia sem comprometer aquilo que sustenta a própria profissão?</p>
+
+      <p>Entre a necessidade de informar imediatamente e a obrigação de informar com qualidade, jornalistas de diferentes gerações enfrentam uma profissão em transformação. A pressão por produtividade, a multiplicação de funções e a necessidade de adaptação constante às plataformas redesenham não apenas a maneira de produzir notícias, mas também as condições de trabalho e a própria identidade do jornalista.</p>
+
+      <p>A pressa da notícia, portanto, talvez seja apenas um reflexo de uma sociedade que também aprendeu a ter pressa.</p>
+
+      <h2>A profissão no ritmo das plataformas</h2>
+
+      <p>A mudança não aconteceu apenas na forma como as pessoas recebem notícias. Ela também alterou o lugar ocupado pelo próprio jornalista dentro do processo de comunicação. A profissional que começou a carreira em 2013, por exemplo, encontrou um ambiente bastante diferente daquele em que trabalha hoje. Isabela Labate, jornalista esportiva e atualmente apresentadora da CONMEBOL no Brasil e da PLACAR, começou na Band antes mesmo de concluir a graduação. Naquele momento, as redes sociais ainda não ocupavam o espaço que têm hoje dentro das redações.</p>
+
+      <figure class="figure figure--retrato">
+        <div class="media"><img src="assets/pressa-noticia/isabela-labate.jpg" alt="A jornalista Isabela Labate em um estádio durante a cobertura da Copa do Mundo de 2026" loading="lazy" decoding="async"></div>
+        <figcaption>Isabela Labate cobrindo a Copa do Mundo de 2026. <b>Reprodução: @labateisabela</b></figcaption>
+      </figure>
+
+      <p>Quando iniciou a carreira, seu Instagram, por exemplo, era fechado. Não era comum que profissionais de televisão utilizassem as redes sociais como extensão do trabalho. Hoje, a situação é outra. “Virou um instrumento importantíssimo de trabalho”, relata. Para ela, a internet não apenas modificou a rotina dos jornalistas, como também ampliou as possibilidades de atuação. A multiplicação de veículos digitais, projetos independentes e transmissões pela internet tornou o mercado mais diversificado do que aquele concentrado nas grandes emissoras.</p>
+
+      <p>A transformação, entretanto, veio acompanhada de uma nova exigência: estar presente em todos os lugares ao mesmo tempo. A notícia que antes precisava obedecer ao tempo de fechamento de um jornal ou ao processo de produção de uma reportagem televisiva agora pode ser publicada imediatamente nas redes. “Hoje você coloca lá no Instagram uma manchete e acabou”, observa Isabela. A velocidade, segundo ela, criou uma pressão permanente pelo <i>hard news</i>, pelo furo e pela necessidade de publicar antes dos concorrentes.</p>
+
+      <p>É nesse ponto que a rapidez deixa de ser apenas uma característica do consumo e passa a determinar o próprio trabalho jornalístico.</p>
+
+      <p>A discussão sobre esse novo perfil profissional, porém, não tem sido acompanhada apenas por propostas de adaptação ou melhoria das condições de trabalho. Em janeiro de 2026, a sanção da Lei nº 15.325 criou oficialmente a profissão de “multimídia”, definida pela própria legislação como uma atividade multifuncional que reúne tarefas como criação, captação, edição, publicação e distribuição de textos, imagens, vídeos e outros conteúdos, além da gestão de redes sociais e plataformas digitais.</p>
+
+      <p>Para entidades que representam jornalistas, a mudança acendeu outro alerta. A Federação Nacional dos Jornalistas (FENAJ) defendeu a revogação da lei e afirmou que ela representa uma ameaça às condições de trabalho, às garantias profissionais e à própria identidade dos jornalistas. Em audiência realizada no Senado, a entidade criticou a concentração de diferentes atividades na figura de um único profissional e classificou o movimento como uma tentativa de precarização do trabalho.</p>
+
+      <figure class="figure figure--retrato">
+        <div class="media"><img src="assets/pressa-noticia/fenaj.jpg" alt="Card da FENAJ convocando plenária nacional para debater os impactos da lei do multimídia sobre o jornalismo" loading="lazy" decoding="async"></div>
+        <figcaption>FENAJ em convocação contra a Lei nº 15.325. <b>Reprodução: fenaj.org</b></figcaption>
+      </figure>
+
+      <p>É justamente nesse cenário que Cauã Dezordi, estudante do quarto semestre de Jornalismo e estagiário na Assembleia Legislativa de São Paulo (ALESP), começa a construir sua carreira. Aos 20 anos, ele já observa no mercado uma transformação que, para quem ainda está na graduação, parece menos uma adaptação tranquila às novas tecnologias e mais uma ampliação constante das funções atribuídas ao jornalista.</p>
+
+      <figure class="figure figure--retrato">
+        <div class="media"><img src="assets/pressa-noticia/caua-dezordi.jpg" alt="Cauã Dezordi apresentando o jornal da ALESP em estúdio" loading="lazy" decoding="async"></div>
+        <figcaption>Cauã Dezordi apresentando o jornal da ALESP. <b>Reprodução: @caua_dezordi</b></figcaption>
+      </figure>
+
+      <blockquote class="pullquote">
+        <p>“Hoje em dia, um jornalista […] virou um faz tudo.”</p>
+        <cite>Cauã Dezordi, estudante de Jornalismo</cite>
+      </blockquote>
+
+      <p>A fala de Cauã pode entrar como uma síntese muito forte desse processo, porque ele não está falando apenas sobre acúmulo de tarefas, mas sobre uma mudança na própria definição do que se espera de um jornalista.</p>
+
+      <p>Essa percepção se reverbera na experiência de Douglas Biankato, recém-formado em Jornalismo e atualmente profissional da comunicação da ONG AFAGO SP. Na instituição, ele é responsável por diferentes etapas da produção de conteúdo, desde o planejamento até a publicação. O trabalho envolve manter o site atualizado, produzir para redes sociais, elaborar vídeos e acompanhar resultados. O problema aparece quando todas essas demandas recaem sobre uma única pessoa.</p>
+
+      <blockquote class="pullquote">
+        <p>“É humanamente impossível você lidar com edição de texto, edição de vídeo, se dividir entre buscar e postar conteúdos em todas as plataformas com as variações que elas permitem.”</p>
+        <cite>Douglas Biankato, jornalista</cite>
+      </blockquote>
+
+      <p>No terceiro setor, explica Douglas, as limitações orçamentárias fazem com que departamentos inteiros possam depender de apenas um profissional. Ao mesmo tempo, a cobrança permanece: manter as redes ativas, produzir conteúdos em tempo real, alcançar visualizações e transformar esses números em participantes efetivos dos projetos. O resultado é uma rotina na qual o planejamento precisa ser construído enquanto o trabalho já está acontecendo.</p>
+
+      <p>A lógica da velocidade, portanto, não está apenas no relógio da redação. Ela se espalha pelas diferentes funções que o jornalista precisa desempenhar.</p>
+
+      <p>Cauã percebe essa pressão ainda durante a graduação. A partir do contato com colegas, profissionais já formados e sua própria experiência de estágio, ele observa que a entrega precisa ser cada vez mais rápida e otimizada. Segundo ele, trabalhos jornalísticos que antes poderiam levar meses para serem desenvolvidos, hoje, precisam ser concluídos em poucos dias. “A entrega constante é reflexo do que a sociedade consome, que é a informação o tempo todo”, afirma.</p>
+
+      <p>A frase ajuda a inverter uma questão importante desta transformação: o jornalismo está acelerando a sociedade ou apenas tentando acompanhar a velocidade com que ela passou a exigir?</p>
+
+      <h2>Quando o clique começa a pautar a notícia</h2>
+
+      <p>Se a velocidade mudou a rotina, o algoritmo alterou outra etapa fundamental: a escolha do que merece atenção.</p>
+
+      <p>Para Isabela, a influência é direta. Nas redes sociais, veículos passaram a investir em vídeos virais e manchetes capazes de gerar cliques mesmo quando o assunto não possui necessariamente a mesma relevância jornalística. “Hoje o engajamento pauta muita coisa”, afirma. O problema, para ela, está justamente na confusão entre aquilo que desperta atenção e aquilo que possui importância pública.</p>
+
+      <p>Mas essa transformação também é assumida pelas próprias redações como parte da adaptação do jornalismo ao ambiente digital. No jornal Metrópoles, por exemplo, a estratégia de distribuição de conteúdo varia conforme a plataforma. E essa semente colheu grandes frutos: em junho de 2026, o jornal comemorou ter alcançado 53,9 milhões de interações no Instagram, liderando o ranking de engajamento entre sites de notícias brasileiros. O portal também destacou o desempenho de suas plataformas, com bilhões de visualizações mensais distribuídas entre Instagram, TikTok e outros canais.</p>
+
+      <figure class="figure figure--retrato">
+        <div class="media"><img src="assets/pressa-noticia/metropoles.jpg" alt="Ranking dos sites de notícias com maior engajamento no Instagram, com o Metrópoles na liderança" loading="lazy" decoding="async"></div>
+        <figcaption>Ranking de engajamento entre sites de notícias no Instagram. <b>Reprodução: @metropoles</b></figcaption>
+      </figure>
+
+      <p>É nesse ponto que aparece a tensão central da nova lógica jornalística: para alcançar o público onde ele está, o jornalismo também precisa aprender a falar a linguagem das plataformas.</p>
+
+      <p>Douglas conhece essa dinâmica por outro lado. Na AFAGO SP, a estratégia de divulgação pelas redes sociais chegou a alcançar aproximadamente 180 mil visualizações mensais. O número, porém, revelou uma contradição: alcance não significa necessariamente interesse. Mesmo diante de uma quantidade expressiva de visualizações, a instituição encontrou dificuldades para transformar a audiência em inscrições e participantes dos cursos.</p>
+
+      <a class="linkcard" href="https://www.instagram.com/p/DbBa3cEuFbs/" target="_blank" rel="noopener noreferrer">
+        <span class="linkcard__tag">Instagram</span>
+        <span class="linkcard__title">Veja a publicação da AFAGO SP no Instagram</span>
+        <span class="linkcard__desc">Conteúdo citado na reportagem. A publicação abre em uma nova aba.</span>
+      </a>
+
+      <p>A experiência levou Douglas a questionar o valor de uma métrica quando ela não produz uma consequência concreta. Visualizações podem representar alcance, mas também podem se tornar, como ele define, “mais um número fantasma”.</p>
+
+      <p>Essa diferença entre ser visto e ser efetivamente alcançado ajuda a explicar uma das contradições do ambiente digital. O algoritmo recompensa a circulação do conteúdo, mas não necessariamente garante que a informação tenha sido compreendida, assimilada ou sequer procurada pelo usuário.</p>
+
+      <p>Para Cauã, a transformação é ainda mais profunda. A lógica das plataformas não apenas influencia o que é publicado, mas modifica o próprio tamanho e formato da informação: “Uma reportagem precisa caber em um story, um assunto complexo pode ser reduzido a uma publicação, e o texto passa a competir com conteúdos produzidos para serem consumidos em poucos segundos”.</p>
+
+      <p>É a lógica da informação comprimida. Quanto menor o tempo disponível para prender a atenção, maior a pressão para condensar uma realidade complexa em uma unidade de conteúdo rápida, visual e facilmente compartilhável.</p>
+
+      <h2>O jornalista em meio ao excesso</h2>
+
+      <p>A contradição é que nunca houve tanta informação disponível e, ao mesmo tempo, talvez nunca tenha sido tão difícil estabelecer o que merece atenção.</p>
+
+      <p>Cauã define o momento atual como uma situação em que existe “informação o tempo todo” e em excesso. Para ele, o paradoxo está justamente aí: informação demais pode acabar se transformando em informação de menos.</p>
+
+      <p>Isabela chega a uma conclusão semelhante a partir de outro ponto. Para ela, o problema não está apenas na velocidade de publicação, mas também na capacidade do público de avaliar aquilo que recebe. “A internet ampliou o acesso à informação, mas nem sempre ampliou na mesma proporção o senso crítico necessário para interpretá-la. A consequência é um ambiente no qual notícias verdadeiras, falsas e imprecisas circulam lado a lado”.</p>
+
+      <p>O algoritmo também contribui para esse processo ao selecionar aquilo que cada usuário tende a encontrar. Em vez de uma experiência comum de informação, diferentes pessoas podem ser expostas a conjuntos completamente distintos de conteúdos. Isabela chama atenção para o risco de o usuário consumir apenas aquilo que confirma suas próprias crenças.</p>
+
+      <p>Cauã observa esse fenômeno de outra perspectiva. Para ele, a expansão dos influenciadores e de produtores independentes também alterou a percepção social sobre quem pode ocupar o lugar de jornalista. O problema não está na existência desses novos comunicadores, mas na confusão entre produção de conteúdo e exercício jornalístico.</p>
+
+      <p>Na visão do estudante, quando pessoas sem compromisso com os mesmos princípios profissionais passam a ocupar espaços tradicionalmente associados ao jornalismo, a própria imagem da profissão é afetada. “A gente hoje é multifunções”, resume. O jornalista precisa produzir para redes sociais, televisão e portais, ao mesmo tempo em que tenta preservar o compromisso com a informação.</p>
+
+      <p>A questão deixa de ser, portanto, apenas quem produz a informação. Passa a ser também quem consegue disputar a atenção do público.</p>
+
+      <h2>Entre a formação e o mercado</h2>
+
+      <p>Essa transformação chega antes mesmo de o estudante colocar os pés em uma redação.</p>
+
+      <p>Cauã considera que existe uma defasagem entre a velocidade das mudanças no ambiente digital e a preparação oferecida pelas universidades. Embora existam disciplinas dedicadas às redes sociais e às mídias digitais, ele sente falta de uma discussão mais específica sobre como os algoritmos das plataformas interferem na produção jornalística. O estudante está, assim, diante de uma profissão que precisa ser aprendida enquanto também se transforma.</p>
+
+      <p>Douglas passou por esse processo recentemente. Sua chegada ao mercado aconteceu de forma relativamente natural, impulsionada pelo portfólio construído durante a graduação e pelo estágio obrigatório. Mas a experiência profissional rapidamente revelou que a formação técnica não encerra o aprendizado. No ambiente de trabalho, é preciso lidar simultaneamente com planejamento, produção, edição, distribuição e métricas.</p>
+
+      <p>Até mesmo a inteligência artificial aparece nesse processo. Douglas reconhece que ferramentas de IA podem ajudar na automação, na produção textual, na edição de vídeos e no planejamento, oferecendo ao profissional mais tempo para outras tarefas. Ao mesmo tempo, questiona o que pode ser perdido quando parte dessas atividades passa a ser delegada às máquinas: a capacidade de criação, raciocínio e planejamento. A tecnologia, mais uma vez, aparece como solução e problema ao mesmo tempo.</p>
+
+      <h2>O preço da velocidade</h2>
+
+      <p>No final dessa cadeia está o próprio profissional. A cobrança por produtividade, rapidez e presença constante nas plataformas não desaparece quando a notícia é publicada. Ela permanece na rotina de quem precisa produzir novamente, acompanhar métricas, observar concorrentes e pensar no próximo conteúdo.</p>
+
+      <p>Para Isabela, esse processo inevitavelmente afeta a saúde mental dos jornalistas. A comparação constante com outros profissionais e a pressão para estar sempre à frente fazem parte de um ambiente digital que, segundo ela, ultrapassa os limites das redações e afeta a sociedade como um todo.</p>
+
+      <p>A jornalista também chama atenção para uma característica histórica da profissão: jornadas extensas, trabalho em finais de semana e feriados e poucas folgas. Diante de um cenário que adicionou ainda mais velocidade e cobrança ao cotidiano, ela defende que as empresas passem a tratar a saúde mental como uma questão efetivamente profissional, e não como responsabilidade exclusiva do indivíduo.</p>
+
+      <p>A dimensão desse problema aparece em uma pesquisa nacional realizada pela Fundacentro em parceria com a Federação Nacional dos Jornalistas (FENAJ). O levantamento, realizado com 257 jornalistas de diferentes regiões do país, identificou sintomas de depressão em 50,2% dos participantes. Também foram registrados índices elevados de estresse (47,8%), insônia (47,9%) e ansiedade (35,8%), enquanto 37% dos profissionais relataram ter sofrido assédio moral. Os pesquisadores relacionam o cenário às condições e à organização do trabalho, incluindo sobrecarga, pressão constante e outros riscos psicossociais.</p>
+
+      <figure class="figure">
+        <div class="media"><img src="assets/pressa-noticia/grafico-saude.jpg" alt="Gráfico de barras com índices de depressão, estresse, insônia, ansiedade e assédio moral entre jornalistas brasileiros" loading="lazy" decoding="async"></div>
+        <figcaption>Saúde mental e assédio moral entre jornalistas brasileiros. <b>Fonte: Fundacentro / FENAJ</b></figcaption>
+      </figure>
+
+      <p>No fim, talvez seja justamente essa a maior contradição da notícia em tempos líquidos. Quanto mais veloz se torna a circulação da informação, maior é a necessidade de alguém disposto a parar, verificar, contextualizar e compreender.</p>
+
+      <p>A tecnologia tornou o jornalismo mais rápido, mais acessível e abriu novas possibilidades de produção. Também criou novos espaços para profissionais que antes dependiam das grandes estruturas de comunicação. Mas, ao mesmo tempo, colocou a profissão diante de uma pergunta que não pode ser respondida pelo algoritmo: o que merece ser notícia?</p>
+
+      <blockquote class="pullquote">
+        <p>“A gente tem que prezar por boa notícia, de boa apuração, de boa qualidade.”</p>
+        <cite>Isabela Labate, jornalista</cite>
+      </blockquote>
+
+      <p>No meio de um fluxo que nunca para, talvez a resistência do jornalismo esteja justamente no tempo necessário para descobrir a verdade.</p>
+    </div>
+  </div>
+
+  <section class="related" aria-labelledby="related-titulo">
+    <div class="shell">
+      <div class="section-head reveal">
+        <h2 class="section-head__title" id="related-titulo">Continue explorando</h2>
+        <p class="section-head__sub">Outras produções do NovaArt.</p>
+      </div>
+      <div class="related-grid">
+        <article class="card reveal">
+          <a class="media" href="cinema-nacional.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/cinema-nacional/capa.jpg" alt="" loading="lazy" decoding="async">
+          </a>
+          <p class="kicker">Arte</p>
+          <h3 class="card__title"><a href="cinema-nacional.html">Os desafios do cinema nacional</a></h3>
+          <p class="card__excerpt">Entre a cota, a distribuição e o público, o gargalo não está onde o debate costuma colocá-lo.</p>
+        </article>
+        <article class="card reveal">
+          <a class="media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/quadrinho/capa.jpg" alt="" loading="lazy" decoding="async">
+          </a>
+          <p class="kicker">Arte</p>
+          <h3 class="card__title"><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></h3>
+          <p class="card__excerpt">Pequenas tiragens e contato direto com o leitor sustentam a produção independente.</p>
+        </article>
+        <article class="card reveal">
+          <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/podcast-benson/capa.jpg" alt="" loading="lazy" decoding="async">
+          </a>
+          <p class="kicker">Arte · Podcast</p>
+          <h3 class="card__title"><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></h3>
+          <p class="card__excerpt">O quadrinista fala sobre a série, o mercado independente e a inteligência artificial.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</article>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="shell site-footer__top">
+    <div class="site-footer__brand">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
+    </div>
+
+    <nav class="site-footer__nav" aria-label="Editorias">
+      <h2 class="site-footer__label">Editorias</h2>
+      <ul>
+        <li><a href="index.html#arte">Arte</a></li>
+        <li><a href="index.html#direitos">Direitos</a></li>
+        <li><a href="index.html#economia">Economia</a></li>
+        <li><a href="index.html#esporte">Esporte</a></li>
+        <li><a href="index.html#lazer">Lazer</a></li>
+        <li><a href="index.html#politica">Política</a></li>
+        <li><a href="index.html#tendencias">Tendências</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label="Seções">
+      <h2 class="site-footer__label">Seções</h2>
+      <ul>
+        <li><a href="index.html#multimidia">Multimídia</a></li>
+        <li><a href="#reportagens">Reportagens</a></li>
+        <li><a href="index.html#manifesto">Sobre</a></li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__nav" aria-label="Redes sociais">
+      <h2 class="site-footer__label">Redes</h2>
+      <ul>
+        <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
+        <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
+        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="shell site-footer__bottom">
+    <p class="site-footer__credit">
+      <span>NovaArt — uma produção da</span>
+      <a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Agência NoCorre no Instagram">
+        <img src="assets/nocorre-horizontal-branco.png" alt="Agência NoCorre" width="798" height="140" loading="lazy" decoding="async">
+      </a>
+    </p>
+    <p class="site-footer__line">Jornalismo, cultura e transformação social.</p>
+    <p class="site-footer__dev">Desenvolvido por <a href="https://brenooliveira-six.vercel.app/" rel="noopener noreferrer" target="_blank">Breno Oliveira</a></p>
+    <p class="site-footer__copy">© <span id="year">2026</span> NovaArt. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+
+<script src="script.js" defer></script>
+</body>
+</html>
