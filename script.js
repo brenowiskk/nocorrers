@@ -9,19 +9,95 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
-  /* ---------- Header: estado ao rolar ---------- */
+  /* ---------- Header: estado ao rolar ----------
+     O header é fixo, então mudar a altura dele não mexe no fluxo da página.
+     A faixa morta entre 30 e 90px evita que ele pisque ao cruzar o limite. */
   var header = $('#siteHeader');
   if (header) {
-    var lastStuck = false;
-    var onScrollHeader = function () {
-      var stuck = window.scrollY > 24;
-      if (stuck !== lastStuck) {
-        header.classList.toggle('is-stuck', stuck);
-        lastStuck = stuck;
-      }
+    var ENTRA = 90, SAI = 30;
+    var stuck = false, agendado = false;
+
+    var aplicar = function () {
+      agendado = false;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var novo = stuck ? (y > SAI) : (y > ENTRA);
+      if (novo === stuck) return;
+      stuck = novo;
+      header.classList.toggle('is-stuck', stuck);
+      var altura = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--header-now', Math.round(altura) + 'px');
     };
-    window.addEventListener('scroll', onScrollHeader, { passive: true });
-    onScrollHeader();
+
+    var aoRolar = function () {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(aplicar);
+    };
+
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    window.addEventListener('resize', function () {
+      document.documentElement.style.setProperty(
+        '--header-now', Math.round(header.getBoundingClientRect().height) + 'px');
+    });
+    aplicar();
+    document.documentElement.style.setProperty(
+      '--header-now', Math.round(header.getBoundingClientRect().height) + 'px');
+  }
+
+
+  /* ---------- Menu suspenso ----------
+     No desktop o CSS abre no hover e no foco. Aqui cuidamos do que o CSS
+     não alcança: aria-expanded, Escape e o primeiro toque em tela sensível. */
+  var itensMenu = $$('.nav__item--menu');
+  if (itensMenu.length) {
+    var temHover = window.matchMedia('(hover: hover)').matches;
+
+    var fecharTodos = function (exceto) {
+      itensMenu.forEach(function (li) {
+        if (li === exceto) return;
+        li.classList.remove('is-aberto');
+        var a = $('.nav__link', li);
+        if (a) a.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    itensMenu.forEach(function (li) {
+      var gatilho = $('.nav__link', li);
+      if (!gatilho) return;
+
+      var marcar = function (aberto) {
+        gatilho.setAttribute('aria-expanded', String(aberto));
+      };
+
+      if (temHover) {
+        li.addEventListener('mouseenter', function () { marcar(true); fecharTodos(li); });
+        li.addEventListener('mouseleave', function () { marcar(false); });
+        li.addEventListener('focusin', function () { marcar(true); fecharTodos(li); });
+        li.addEventListener('focusout', function (e) {
+          if (!li.contains(e.relatedTarget)) marcar(false);
+        });
+      } else {
+        // sem hover: o primeiro toque abre o submenu, o segundo segue o link
+        gatilho.addEventListener('click', function (e) {
+          if (!li.classList.contains('is-aberto')) {
+            e.preventDefault();
+            fecharTodos(li);
+            li.classList.add('is-aberto');
+            marcar(true);
+          }
+        });
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav__item--menu')) fecharTodos(null);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var dentro = document.activeElement && document.activeElement.closest('.nav__item--menu');
+      fecharTodos(null);
+      if (dentro) { var l = $('.nav__link', dentro); if (l) l.focus(); }
+    });
   }
 
   /* ---------- Menu mobile ---------- */
@@ -143,32 +219,6 @@
       window.requestAnimationFrame(updateParallax);
     }, { passive: true });
     updateParallax();
-  }
-
-  /* ---------- Newsletter ---------- */
-  var newsletter = $('#newsletterForm');
-  if (newsletter) {
-    var emailField = $('#newsletterEmail');
-    var status = $('#newsletterStatus');
-    newsletter.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var value = emailField.value.trim();
-      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-      status.classList.toggle('is-ok', valid);
-      emailField.classList.toggle('is-invalid', !valid);
-      emailField.setAttribute('aria-invalid', String(!valid));
-      if (!valid) {
-        status.textContent = 'Informe um e-mail válido, no formato nome@dominio.com.';
-        emailField.focus();
-        return;
-      }
-      status.textContent = 'Pronto. Confirme a inscrição no e-mail que acabamos de enviar.';
-      newsletter.reset();
-    });
-    emailField.addEventListener('input', function () {
-      emailField.classList.remove('is-invalid');
-      emailField.removeAttribute('aria-invalid');
-    });
   }
 
   /* ---------- Player de áudio (maquete visual) ---------- */

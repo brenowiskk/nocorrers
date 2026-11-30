@@ -49,20 +49,91 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Arte</p>
+            <ul class="submenu__lista">
+              <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+              <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+              <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#arte">Ver tudo em Arte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Direitos</p>
+            <ul class="submenu__lista">
+              <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+              <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+              <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+              <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#direitos">Ver tudo em Direitos</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Economia</p>
+            <ul class="submenu__lista">
+              <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#economia">Ver tudo em Economia</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Esporte</p>
+            <ul class="submenu__lista">
+              <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+              <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#esporte">Ver tudo em Esporte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Lazer</p>
+            <ul class="submenu__lista">
+              <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#lazer">Ver tudo em Lazer</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Política</p>
+            <ul class="submenu__lista">
+              <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#politica">Ver tudo em Política</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Tendências</p>
+            <ul class="submenu__lista">
+              <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+              <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+              <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#tendencias">Ver tudo em Tendências</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
       </ul>
     </nav>
 
@@ -94,15 +165,65 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+        <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+        <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#arte">Ver tudo em Arte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+        <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+        <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+        <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#direitos">Ver tudo em Direitos</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#economia">Ver tudo em Economia</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+        <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#esporte">Ver tudo em Esporte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#lazer">Ver tudo em Lazer</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#politica">Ver tudo em Política</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+        <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+        <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#tendencias">Ver tudo em Tendências</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -147,7 +268,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/mulheres-esporte/capa.jpg" alt="Ilustração de um campo de futebol visto de cima, com a bola no círculo central" fetchpriority="high" decoding="async">
+          <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-800.jpg 800w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="900" width="1600" alt="Ilustração de um campo de futebol visto de cima, com a bola no círculo central" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>O caminho até o gramado começa muito antes do primeiro treino.</b> Ilustração: NovaArt.</figcaption>
       </figure>
@@ -294,7 +415,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-800.jpg 800w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="futebol-americano.html">Além da bola redonda</a></h3>
@@ -302,7 +423,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="favela-vive-ou-sobrevive.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/favela-vive/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa-800.jpg 800w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></h3>
@@ -310,7 +431,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
@@ -326,7 +447,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 

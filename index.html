@@ -23,6 +23,9 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/mar-vermelho/capa-1600.jpg"
+      imagesrcset="assets/mar-vermelho/capa-800.jpg 800w, assets/mar-vermelho/capa-1200.jpg 1200w, assets/mar-vermelho/capa-1600.jpg 1600w, assets/mar-vermelho/capa.jpg 1920w"
+      imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
@@ -45,20 +48,91 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link is-current" href="index.html" data-home aria-current="page">Início</a></li>
-        <li><a class="nav__link" href="#arte">Arte</a></li>
-        <li><a class="nav__link" href="#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="#economia">Economia</a></li>
-        <li><a class="nav__link" href="#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="#politica">Política</a></li>
-        <li><a class="nav__link" href="#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link is-current" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Arte</p>
+            <ul class="submenu__lista">
+              <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+              <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+              <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+            </ul>
+            <a class="submenu__todas" href="#arte">Ver tudo em Arte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Direitos</p>
+            <ul class="submenu__lista">
+              <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+              <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+              <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+              <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+            </ul>
+            <a class="submenu__todas" href="#direitos">Ver tudo em Direitos</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Economia</p>
+            <ul class="submenu__lista">
+              <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+            </ul>
+            <a class="submenu__todas" href="#economia">Ver tudo em Economia</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Esporte</p>
+            <ul class="submenu__lista">
+              <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+              <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+            </ul>
+            <a class="submenu__todas" href="#esporte">Ver tudo em Esporte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Lazer</p>
+            <ul class="submenu__lista">
+              <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+            </ul>
+            <a class="submenu__todas" href="#lazer">Ver tudo em Lazer</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Política</p>
+            <ul class="submenu__lista">
+              <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+            </ul>
+            <a class="submenu__todas" href="#politica">Ver tudo em Política</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Tendências</p>
+            <ul class="submenu__lista">
+              <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+              <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+              <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+            </ul>
+            <a class="submenu__todas" href="#tendencias">Ver tudo em Tendências</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="#manifesto">Sobre</a></li>
       </ul>
     </nav>
 
@@ -90,39 +164,85 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="#arte">Arte</a>
-    <a href="#direitos">Direitos</a>
-    <a href="#economia">Economia</a>
-    <a href="#esporte">Esporte</a>
-    <a href="#lazer">Lazer</a>
-    <a href="#politica">Política</a>
-    <a href="#tendencias">Tendências</a>
-    <a href="#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+        <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+        <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+        <li><a class="mobile-menu__todas" href="#arte">Ver tudo em Arte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+        <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+        <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+        <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+        <li><a class="mobile-menu__todas" href="#direitos">Ver tudo em Direitos</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+        <li><a class="mobile-menu__todas" href="#economia">Ver tudo em Economia</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+        <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+        <li><a class="mobile-menu__todas" href="#esporte">Ver tudo em Esporte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+        <li><a class="mobile-menu__todas" href="#lazer">Ver tudo em Lazer</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+        <li><a class="mobile-menu__todas" href="#politica">Ver tudo em Política</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+        <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+        <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+        <li><a class="mobile-menu__todas" href="#tendencias">Ver tudo em Tendências</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="#manifesto">Sobre</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
 
 <main id="conteudo">
+  <!-- ============ ABERTURA ============ -->
+  <section class="abertura" aria-labelledby="abertura-titulo">
+    <h1 class="sr-only" id="abertura-titulo">Mar Vermelho — documentário do NovaArt</h1>
+    <a class="abertura__link" href="mar-vermelho.html">
+      <img class="abertura__fundo"
+           src="assets/mar-vermelho/capa.jpg"
+           srcset="assets/mar-vermelho/capa-800.jpg 800w, assets/mar-vermelho/capa-1200.jpg 1200w, assets/mar-vermelho/capa-1600.jpg 1600w, assets/mar-vermelho/capa.jpg 1920w"
+           sizes="100vw"
+           alt="Capa do documentário Mar Vermelho: multidão com bandeiras vermelhas na Avenida Paulista"
+           width="1920" height="1080" fetchpriority="high" decoding="async">
+      <span class="abertura__acao">Ver o documentário</span>
+    </a>
+  </section>
 
   <!-- ============ CAPA — MAR VERMELHO ============ -->
-  <section class="cover-story" aria-labelledby="capa-titulo">
-    <div class="shell">
-      <div class="cover-story__head">
-        <p class="cover-story__eyebrow">Documentário · Reportagem especial</p>
-        <h1 class="cover-story__title" id="capa-titulo"><a href="mar-vermelho.html">Mar Vermelho</a></h1>
-        <p class="cover-story__standfirst">Após o resultado do primeiro turno das eleições de 2026, milhares de pessoas foram às ruas de São Paulo em uma onda de mobilização popular. A equipe do NovaArt acompanhou quatro atos, de 11 a 25 de outubro, e registrou as ondas do mar vermelho.</p>
-        <p class="cover-story__meta">Roteiro Igor Avilla · Edição Lívia Chong · Fotografia Guilherme Chagas e Pedro Marques</p>
-      </div>
-    </div>
-
-    <a class="cover-story__media" href="mar-vermelho.html" aria-label="Abrir o documentário Mar Vermelho">
-      <img src="assets/mar-vermelho/capa.jpg" alt="Multidão com bandeiras na Avenida Paulista, arte de capa do documentário Mar Vermelho" width="1920" height="1080" fetchpriority="high" decoding="async">
-      <span class="cover-story__cta">Ver o documentário</span>
-    </a>
-
-    <p class="cover-story__scroll" aria-hidden="true"><span>Continue</span></p>
-  </section>
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-label="Destaques da edição">
@@ -136,7 +256,7 @@
       <div class="hero__grid">
         <article class="lead reveal">
           <a class="lead__media media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" alt="" fetchpriority="high" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" loading="lazy" sizes="(max-width:700px) 90vw, (max-width:1500px) 53vw, 759px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h2 class="lead__title"><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></h2>
@@ -148,7 +268,7 @@
         <div class="hero__aside">
           <article class="card card--aside reveal">
             <a class="media" href="houston-sao-paulo.html" tabindex="-1" aria-hidden="true">
-              <img src="assets/houston/paulista.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/houston/paulista.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 26vw, 364px" srcset="assets/houston/paulista-400.jpg 400w, assets/houston/paulista-800.jpg 800w, assets/houston/paulista-1200.jpg 1200w, assets/houston/paulista.jpg 1500w" height="1312" width="1500" alt="" loading="lazy" decoding="async">
             </a>
             <p class="kicker">Direitos</p>
             <h2 class="card__title"><a href="houston-sao-paulo.html">Entre Houston e São Paulo, o que fez um americano se apaixonar pelo Brasil?</a></h2>
@@ -157,7 +277,7 @@
 
           <article class="card card--aside reveal">
             <a class="media" href="mulheres-no-futebol.html" tabindex="-1" aria-hidden="true">
-              <img src="assets/mulheres-esporte/capa.jpg" alt="" loading="lazy" decoding="async">
+              <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 26vw, 364px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-800.jpg 800w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
             </a>
             <p class="kicker">Esporte</p>
             <h2 class="card__title"><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”</a></h2>
@@ -179,7 +299,7 @@
       <div class="pauta-grid">
         <article class="card reveal">
           <a class="media" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/samba.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/samba.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/cultura-bairro/samba-400.jpg 400w, assets/cultura-bairro/samba-800.jpg 800w, assets/cultura-bairro/samba.jpg 1080w" height="675" width="1080" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
@@ -187,7 +307,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h3 class="card__title"><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></h3>
@@ -195,7 +315,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -203,7 +323,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/pressa-noticia/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-800.jpg 800w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Tendências</p>
           <h3 class="card__title"><a href="a-pressa-da-noticia.html">A pressa da notícia</a></h3>
@@ -224,7 +344,7 @@
       <div class="editoria__body rows">
         <article class="row row--feature reveal">
           <a class="media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 31vw, 440px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Reportagem</p>
@@ -236,7 +356,7 @@
 
         <article class="row reveal">
           <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-benson/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-800.jpg 800w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Podcast</p>
@@ -248,7 +368,7 @@
 
         <article class="row reveal">
           <a class="media" href="cinema-nacional.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cinema-nacional/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cinema-nacional/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/cinema-nacional/capa-400.jpg 400w, assets/cinema-nacional/capa-800.jpg 800w, assets/cinema-nacional/capa-1200.jpg 1200w, assets/cinema-nacional/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Audiovisual</p>
@@ -274,7 +394,7 @@
       <div class="editoria__body layout-split">
         <article class="feature reveal">
           <a class="media media--tall" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 49vw, 705px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <h3 class="feature__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
           <p class="feature__excerpt">Em Ermelino Matarazzo, na zona leste, a Ocupação Cultural Mateus Santos mostra como espaços culturais fora do centro ampliam o acesso à arte e transformam a relação dos moradores com o próprio território.</p>
@@ -311,7 +431,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/podcast-giro/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-800.jpg 800w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <p class="kicker">Podcast</p>
@@ -335,7 +455,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="mulheres-no-futebol.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/mulheres-esporte/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-800.jpg 800w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <h3 class="banner__title"><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: os obstáculos enfrentados pelas mulheres que sonham com o futebol</a></h3>
@@ -346,7 +466,7 @@
       <div class="editoria__body rows">
         <article class="row reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-800.jpg 800w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Bola oval</p>
@@ -371,7 +491,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/domingo-periferias/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <h3 class="banner__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></h3>
@@ -431,7 +551,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/pressa-noticia/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-800.jpg 800w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <h3 class="banner__title"><a href="a-pressa-da-noticia.html">A pressa da notícia</a></h3>
@@ -442,7 +562,7 @@
       <div class="trio">
         <article class="card reveal">
           <a class="media" href="infancia-era-digital.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/infancia/capa.jpg" alt="" width="1600" height="901" loading="lazy" decoding="async">
+            <img src="assets/infancia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/infancia/capa-400.jpg 400w, assets/infancia/capa-800.jpg 800w, assets/infancia/capa-1200.jpg 1200w, assets/infancia/capa.jpg 1600w" alt="" width="1600" height="901" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Comportamento</p>
           <h3 class="card__title"><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></h3>
@@ -450,7 +570,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="adolescencia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/adolescencia/capa.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+            <img src="assets/adolescencia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/adolescencia/capa-400.jpg 400w, assets/adolescencia/capa-800.jpg 800w, assets/adolescencia/capa-1200.jpg 1200w, assets/adolescencia/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Comportamento</p>
           <h3 class="card__title"><a href="adolescencia.html">Como pensa um adolescente?</a></h3>
@@ -458,7 +578,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/pressa-noticia/grafico-saude.jpg" alt="" width="743" height="650" loading="lazy" decoding="async">
+            <img src="assets/pressa-noticia/grafico-saude.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/pressa-noticia/grafico-saude-400.jpg 400w, assets/pressa-noticia/grafico-saude.jpg 743w" alt="" width="743" height="650" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Jornalismo</p>
           <h3 class="card__title"><a href="a-pressa-da-noticia.html">O preço da velocidade</a></h3>
@@ -470,22 +590,6 @@
     </div>
   </section>
 
-  <!-- ============ REPORTAGEM ESPECIAL ============ -->
-  <section class="special" aria-labelledby="especial-titulo">
-    <div class="special__bg" data-parallax aria-hidden="true">
-      <img src="assets/mar-vermelho/foto-05.jpg" alt="" loading="lazy" decoding="async">
-    </div>
-    <div class="shell special__inner">
-      <p class="special__eyebrow">Especial NovaArt</p>
-      <h2 class="special__title" id="especial-titulo">O presente está acelerando.</h2>
-      <p class="special__subtitle">Mas entender exige tempo.</p>
-      <div class="special__text">
-        <p>Em meio a notificações, tendências, notícias e conteúdos que desaparecem rapidamente, o NovaArt propõe outro ritmo.</p>
-        <p>Um jornalismo que observa. Investiga. Contextualiza. E tenta compreender aquilo que existe por trás da superfície.</p>
-      </div>
-      <a class="btn btn--ghost" href="mar-vermelho.html">Explorar reportagem especial</a>
-    </div>
-  </section>
 
   <!-- ============ MULTIMÍDIA ============ -->
   <section class="section section--multimidia" id="multimidia" aria-labelledby="multimidia-titulo">
@@ -498,7 +602,7 @@
       <div class="mm-grid">
         <article class="mm mm--video reveal">
           <a class="media media--wide mm__media" href="mar-vermelho.html" aria-label="Assistir ao documentário Mar Vermelho">
-            <img src="assets/mar-vermelho/video-poster.jpg" alt="Multidão com bandeiras na Avenida Paulista, quadro do documentário Mar Vermelho" loading="lazy" decoding="async">
+            <img src="assets/mar-vermelho/video-poster.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 49vw, 702px" srcset="assets/mar-vermelho/video-poster-400.jpg 400w, assets/mar-vermelho/video-poster-800.jpg 800w, assets/mar-vermelho/video-poster.jpg 1280w" height="720" width="1280" alt="Multidão com bandeiras na Avenida Paulista, quadro do documentário Mar Vermelho" loading="lazy" decoding="async">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><polygon points="9,6 19,12 9,18"/></svg></span>
           </a>
           <div class="mm__text">
@@ -519,9 +623,9 @@
 
         <article class="mm mm--ensaio reveal">
           <div class="ensaio">
-            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-02.jpg" alt="" loading="lazy" decoding="async"></a>
-            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-08.jpg" alt="" loading="lazy" decoding="async"></a>
-            <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true"><img src="assets/podcast-benson/foto-06.jpg" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-02.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/mar-vermelho/foto-02-400.jpg 400w, assets/mar-vermelho/foto-02-800.jpg 800w, assets/mar-vermelho/foto-02-1200.jpg 1200w, assets/mar-vermelho/foto-02.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-08.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/mar-vermelho/foto-08-400.jpg 400w, assets/mar-vermelho/foto-08-800.jpg 800w, assets/mar-vermelho/foto-08-1200.jpg 1200w, assets/mar-vermelho/foto-08.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true"><img src="assets/podcast-benson/foto-06.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/podcast-benson/foto-06-400.jpg 400w, assets/podcast-benson/foto-06-800.jpg 800w, assets/podcast-benson/foto-06-1200.jpg 1200w, assets/podcast-benson/foto-06.jpg 1500w" height="2250" width="1500" alt="" loading="lazy" decoding="async"></a>
           </div>
           <p class="kicker">Ensaio fotográfico</p>
           <h3 class="mm__title"><a href="mar-vermelho.html">Entre bandeiras e traços</a></h3>
@@ -552,7 +656,7 @@
       <ul class="latest">
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Arte</p>
@@ -563,7 +667,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-benson/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-800.jpg 800w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Arte · Podcast</p>
@@ -574,7 +678,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Direitos</p>
@@ -585,7 +689,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="houston-sao-paulo.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/houston/steven.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-800.jpg 800w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Direitos</p>
@@ -596,7 +700,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-800.jpg 800w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Economia · Podcast</p>
@@ -607,7 +711,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Lazer</p>
@@ -618,7 +722,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="favela-vive-ou-sobrevive.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/favela-vive/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa-800.jpg 800w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Direitos</p>
@@ -629,7 +733,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="ia-designers.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/ia-designers/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-800.jpg 800w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Direitos</p>
@@ -640,7 +744,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="mar-vermelho.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/mar-vermelho/foto-07.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/mar-vermelho/foto-07.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/mar-vermelho/foto-07-400.jpg 400w, assets/mar-vermelho/foto-07-800.jpg 800w, assets/mar-vermelho/foto-07-1200.jpg 1200w, assets/mar-vermelho/foto-07.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Política · Documentário</p>
@@ -651,7 +755,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/pressa-noticia/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-800.jpg 800w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Tendências</p>
@@ -679,30 +783,13 @@
     </div>
   </section>
 
-  <!-- ============ NEWSLETTER ============ -->
-  <section class="newsletter" aria-labelledby="news-titulo">
-    <div class="shell newsletter__inner">
-      <div class="newsletter__intro">
-        <h2 class="newsletter__title" id="news-titulo">O presente muda todos os dias.</h2>
-        <p class="newsletter__sub">Nossa newsletter ajuda você a entender por quê.</p>
-        <p class="newsletter__text">Receba novas reportagens, análises e produções do NovaArt diretamente no seu e-mail.</p>
-      </div>
-      <form class="newsletter__form" id="newsletterForm" novalidate>
-        <label class="sr-only" for="newsletterEmail">Seu melhor e-mail</label>
-        <input class="newsletter__input" id="newsletterEmail" type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" required aria-describedby="newsletterStatus">
-        <button class="newsletter__submit" type="submit">Quero receber</button>
-        <p class="newsletter__status" id="newsletterStatus" role="status"></p>
-        <p class="newsletter__fine">Sem excesso. Apenas conteúdo que vale o seu tempo.</p>
-      </form>
-    </div>
-  </section>
 </main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 

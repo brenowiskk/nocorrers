@@ -3,7 +3,7 @@
    Agência NoCorre
    1. Tokens        6. Editorias
    2. Base          7. Especial / Multimídia
-   3. Utilitários   8. Manifesto / Newsletter / Rodapé
+   3. Utilitários   8. Manifesto / Rodapé
    4. Header        9. Página de reportagem
    5. Home         10. Responsivo
    ========================================================= */
@@ -25,6 +25,8 @@
   --text:"Source Serif 4",Georgia,"Times New Roman",serif;
   --ui:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 
+  --header-h:96px;
+  --header-now:96px;
   --shell:1320px;
   --gutter:clamp(20px,4vw,56px);
   --space-section:clamp(56px,8vw,116px);
@@ -40,8 +42,9 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 
 /* âncoras não ficam sob o header fixo */
-section[id],article[id]{scroll-margin-top:104px}
-@media (max-width:1080px){section[id],article[id]{scroll-margin-top:84px}}
+section[id],article[id]{scroll-margin-top:calc(var(--header-h) + 12px)}
+.abertura{scroll-margin-top:0}
+
 
 body{
   margin:0;
@@ -152,14 +155,17 @@ a.media:hover::after,.card:hover .media::after{opacity:.3}
 .reveal.is-in{opacity:1;transform:none}
 
 /* ---------- 4. Header ---------- */
+body{padding-top:var(--header-h)}
+
 .site-header{
-  position:sticky;top:0;z-index:60;
+  position:fixed;top:0;left:0;right:0;z-index:60;
   background:var(--red-deep);color:var(--paper);
   transition:background var(--t-fast),box-shadow var(--t-fast);
+  will-change:background;
 }
 .site-header__bar{
   display:flex;align-items:center;justify-content:space-between;gap:24px;
-  height:96px;transition:height var(--t-fast);
+  height:var(--header-h);transition:height var(--t-fast);
 }
 .site-header__rule{height:1px;background:rgba(244,238,220,.18)}
 .site-header.is-stuck{background:rgba(127,23,24,.96);backdrop-filter:blur(8px);box-shadow:0 6px 24px rgba(23,23,23,.14)}
@@ -174,7 +180,9 @@ a.media:hover::after,.card:hover .media::after{opacity:.3}
 .logo--v{height:clamp(104px,13vw,140px);margin-bottom:18px}
 @media (max-width:760px){.logo--h{height:38px}.site-header.is-stuck .logo--h{height:31px}}
 
-.nav__list{display:flex;align-items:center;gap:clamp(12px,1.7vw,26px)}
+.nav{align-self:stretch;display:flex;align-items:stretch}
+.nav__list{display:flex;align-items:stretch;gap:clamp(10px,1.5vw,24px);height:100%}
+.nav__item{display:flex;align-items:center;position:relative}
 .nav__link{
   font-family:var(--ui);font-size:13.5px;font-weight:500;letter-spacing:.01em;color:rgba(244,238,220,.9);
   position:relative;padding:6px 0;
@@ -203,7 +211,7 @@ a.media:hover::after,.card:hover .media::after{opacity:.3}
 
 /* Busca */
 .search-panel{
-  position:sticky;top:96px;z-index:55;background:var(--paper-alt);
+  position:fixed;top:var(--header-now);left:0;right:0;z-index:55;background:var(--paper-alt);
   border-bottom:1px solid var(--rule);
   animation:dropIn .32s var(--ease);
 }
@@ -230,7 +238,7 @@ a.media:hover::after,.card:hover .media::after{opacity:.3}
 
 /* Menu mobile */
 .mobile-menu{
-  position:fixed;inset:96px 0 0;z-index:59;background:var(--paper);
+  position:fixed;inset:var(--header-now) 0 0;z-index:59;background:var(--paper);
   padding:28px var(--gutter) 40px;overflow-y:auto;
   animation:dropIn .3s var(--ease);
 }
@@ -342,26 +350,59 @@ body.is-locked{overflow:hidden}
 .quote-feature__excerpt{font-size:17.5px;color:#2a2825}
 .quote-feature__meta{font-family:var(--ui);font-size:12.5px;letter-spacing:.05em;color:var(--grey);margin:0}
 
-/* ---------- 7. Especial ---------- */
-.special{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);isolation:isolate}
-.special__bg{position:absolute;inset:-12% 0 -12% 0;z-index:-2;will-change:transform}
-.special__bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.1) brightness(.62)}
-.special::after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(100deg,rgba(127,23,24,.82) 0%,rgba(23,23,23,.72) 55%,rgba(23,23,23,.5) 100%);
+/* ---------- 7. Abertura da home ---------- */
+/* A capa do documentário ocupa a primeira tela inteira e é toda clicável.
+   Nada de título ou sinopse por cima: a arte já traz o nome e a ficha técnica
+   impressos. O h1 existe em .sr-only, para leitor de tela e buscador. */
+.abertura{
+  position:relative;display:flex;overflow:hidden;isolation:isolate;
+  min-height:calc(100svh - var(--header-h));
+  background:var(--red-deep);color:var(--paper);
 }
-.special__inner{padding:clamp(80px,13vw,180px) var(--gutter)}
-.special__eyebrow{
-  font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
-  margin:0 0 1.8em;padding-bottom:.9em;border-bottom:1px solid var(--rule-light);display:inline-block;
+.abertura__link{position:relative;display:block;flex:1;min-width:0;color:inherit}
+.abertura__fundo{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:50% 45%;
 }
-.special__title{font-size:clamp(42px,7vw,96px);max-width:14ch}
-.special__subtitle{
-  font-family:var(--display);font-style:italic;font-size:clamp(26px,4vw,54px);
-  line-height:1.1;margin:.15em 0 .9em;color:rgba(244,238,220,.82);
+/* o degradezinho das laterais: funde a arte nas bordas em vez de cortar reto */
+.abertura__link::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,var(--red-deep) 0%,rgba(127,23,24,.5) 7%,rgba(127,23,24,.1) 19%,transparent 33%),
+    linear-gradient(270deg,var(--red-deep) 0%,rgba(127,23,24,.5) 7%,rgba(127,23,24,.1) 19%,transparent 33%),
+    linear-gradient(180deg,rgba(127,23,24,.34) 0%,transparent 13%,transparent 82%,rgba(127,23,24,.5) 100%);
 }
-.special__text{max-width:56ch;font-size:17.5px;color:rgba(244,238,220,.9);margin-bottom:2em}
-.special__text p:last-child{margin-bottom:0}
+.abertura__acao{
+  position:absolute;z-index:2;
+  left:var(--gutter);top:clamp(24px,5vh,52px);
+  font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.02em;
+  padding:14px 28px;border:1px solid rgba(244,238,220,.72);
+  background:rgba(23,23,23,.28);backdrop-filter:blur(3px);
+  transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+}
+.abertura__link:hover .abertura__acao,
+.abertura__link:focus-visible .abertura__acao{
+  background:var(--paper);color:var(--red-deep);border-color:var(--paper);
+}
+
+@media (max-width:900px){
+  /* em pé a tela é muito mais estreita que a arte: cortar deixaria o pôster
+     pela metade, então aqui ele aparece inteiro e o vermelho preenche o resto */
+  .abertura{min-height:0}
+  .abertura__link{display:block;padding-bottom:clamp(76px,17vw,98px)}
+  .abertura__fundo{
+    position:static;width:100%;height:auto;max-height:72svh;object-fit:contain;
+  }
+  .abertura__link::after{
+    background:
+      linear-gradient(180deg,rgba(127,23,24,.3) 0%,transparent 11%,transparent 74%,var(--red-deep) 100%),
+      linear-gradient(90deg,rgba(127,23,24,.46) 0%,transparent 15%),
+      linear-gradient(270deg,rgba(127,23,24,.46) 0%,transparent 15%);
+  }
+  /* aqui o pôster é pequeno: o botão sai de cima dele e fica na faixa
+     vermelha logo abaixo, sem tapar a arte */
+  .abertura__acao{top:auto;bottom:clamp(16px,4.5vw,26px)}
+}
 
 /* Multimídia */
 .section--multimidia{background:var(--ink);color:var(--paper)}
@@ -439,84 +480,6 @@ body.is-locked{overflow:hidden}
   font-family:var(--ui);font-size:12.5px;letter-spacing:.04em;color:var(--grey);
 }
 .latest__item:hover .latest__title a{color:var(--red)}
-
-/* ---------- 8. Manifesto / Newsletter / Rodapé ---------- */
-.manifesto{background:var(--paper-alt);border-block:1px solid var(--rule);padding:clamp(70px,10vw,140px) 0}
-.manifesto__inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:end}
-.manifesto__title{font-size:clamp(38px,6.4vw,86px);line-height:1.02}
-.manifesto__line{display:block}
-.manifesto__line--2{
-  font-style:italic;padding-left:.9em;position:relative;color:var(--red-deep);
-}
-.manifesto__line--2::before{
-  content:"";position:absolute;left:0;top:.56em;width:.62em;height:2px;background:var(--red);
-}
-.manifesto__text{font-size:17.5px;color:#2a2825;max-width:50ch}
-.manifesto__text strong{font-weight:600}
-.manifesto__text .btn{margin-top:.6em}
-
-.newsletter{background:var(--red);color:var(--paper);padding:clamp(60px,8vw,104px) 0}
-.newsletter__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,70px);align-items:center}
-.newsletter__title{font-size:clamp(32px,4.4vw,56px);max-width:16ch}
-.newsletter__sub{
-  font-family:var(--display);font-style:italic;font-size:clamp(20px,2.2vw,28px);
-  margin:.25em 0 .9em;color:rgba(244,238,220,.88);line-height:1.2;
-}
-.newsletter__text{font-size:16.5px;color:rgba(244,238,220,.86);margin:0;max-width:46ch}
-.newsletter__form{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:stretch}
-.newsletter__input{
-  border:none;border-bottom:1.5px solid rgba(244,238,220,.55);background:transparent;
-  color:var(--paper);font-family:var(--text);font-size:19px;padding:12px 2px;
-}
-.newsletter__input::placeholder{color:rgba(244,238,220,.6)}
-.newsletter__input:focus{outline:none;border-bottom-color:var(--paper)}
-.newsletter__input:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
-.newsletter__input.is-invalid{border-bottom-color:#FFD5A8}
-.newsletter__submit{
-  border:none;background:var(--paper);color:var(--red-deep);cursor:pointer;
-  font-family:var(--ui);font-size:14px;font-weight:600;padding:0 26px;
-  transition:background var(--t-fast),color var(--t-fast);
-}
-.newsletter__submit:hover{background:var(--ink);color:var(--paper)}
-.newsletter__status{grid-column:1/-1;margin:0;font-family:var(--ui);font-size:13.5px;min-height:1.2em;color:#FFE3C4}
-.newsletter__status.is-ok{color:var(--paper)}
-.newsletter__fine{grid-column:1/-1;margin:0;font-family:var(--ui);font-size:12.5px;color:rgba(244,238,220,.72)}
-
-.site-footer{background:var(--red-deep);color:var(--paper)}
-.site-footer__top{
-  display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));
-  gap:clamp(26px,3vw,50px);padding-block:clamp(48px,6vw,80px);
-}
-.site-footer__seal{display:block;width:12px;height:12px;border-radius:50%;background:var(--paper);margin-bottom:16px}
-.site-footer__wordmark{font-family:var(--display);font-size:clamp(34px,4vw,52px);line-height:1;margin:0 0 .25em}
-.site-footer__slogan{font-family:var(--display);font-style:italic;font-size:19px;color:rgba(244,238,220,.82);margin:0}
-.site-footer__label{
-  font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-  color:rgba(244,238,220,.62);margin:0 0 14px;
-}
-.site-footer__nav li{margin-bottom:9px}
-.site-footer__nav a{display:inline-block;font-family:var(--ui);font-size:14.5px;color:rgba(244,238,220,.92);position:relative}
-.site-footer__handle{display:block;font-size:12px;color:rgba(244,238,220,.55);letter-spacing:.02em;margin-top:1px}
-.site-footer__nav a:hover .site-footer__handle{color:rgba(244,238,220,.8)}
-.site-footer__nav a::after{
-  content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--paper);transition:width .35s var(--ease);
-}
-.site-footer__nav a:hover::after{width:100%}
-.site-footer__bottom{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 30px;
-  padding-block:22px 34px;border-top:1px solid var(--rule-light);
-  font-family:var(--ui);font-size:12.5px;color:rgba(244,238,220,.7);
-}
-.site-footer__bottom p{margin:0}
-.site-footer__credit{display:flex;align-items:center;gap:12px}
-.site-footer__credit img{width:132px;height:auto;opacity:.92;transition:opacity var(--t-fast)}
-.site-footer__credit a:hover img{opacity:1}
-.site-footer__dev a{
-  color:var(--paper);background-image:linear-gradient(var(--paper),var(--paper));
-  background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;
-  transition:background-size .35s var(--ease);padding-bottom:2px;
-}
-.site-footer__dev a:hover{background-size:100% 1px}
 
 /* ---------- 9. Página de reportagem ---------- */
 .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:90;transition:width .1s linear}
@@ -641,10 +604,8 @@ body.is-locked{overflow:hidden}
 @media (max-width:1080px){
   .nav{display:none}
   .menu-btn{display:grid}
-  .site-header__bar{height:76px}
+  :root{--header-h:76px}
   .site-header.is-stuck .site-header__bar{height:62px}
-  .mobile-menu{top:76px}
-  .search-panel{top:76px}
   .hero__grid{grid-template-columns:1fr;gap:40px}
   .hero__aside{flex-direction:row;border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:28px;gap:28px}
   .hero__aside .card{flex:1}
@@ -655,7 +616,7 @@ body.is-locked{overflow:hidden}
   .trio .card--bare{padding:20px 0;border-top:1px solid var(--rule-soft)}
   .trio .card--bare:first-child{border-top-color:var(--ink)}
   .mm--video{grid-template-columns:1fr;gap:22px}
-  .manifesto__inner,.newsletter__inner{grid-template-columns:1fr;align-items:start}
+  .manifesto__inner{grid-template-columns:1fr;align-items:start}
   .site-footer__top{grid-template-columns:1fr 1fr}
   .related-grid{grid-template-columns:1fr 1fr}
   .figure--wide{max-width:100%;margin-inline:0}
@@ -685,8 +646,6 @@ body.is-locked{overflow:hidden}
   .pauta-grid .card{padding:24px 0}
   .pauta-grid .card:first-child{border-top-color:var(--ink)}
   .ensaio{gap:6px}
-  .newsletter__form{grid-template-columns:1fr}
-  .newsletter__submit{padding:16px 26px}
   .player{flex-wrap:wrap}
   .player__meta{width:100%;text-align:right}
   .site-footer__top{grid-template-columns:1fr;gap:30px}
@@ -700,62 +659,19 @@ body.is-locked{overflow:hidden}
     transition-duration:.01ms !important;scroll-behavior:auto !important;
   }
   .reveal{opacity:1;transform:none}
-  .special__bg{transform:none !important}
 }
 
 @media print{
-  .site-header,.newsletter,.related,.share,.progress,.mobile-menu,.search-panel{display:none !important}
+  .site-header,.related,.share,.progress,.mobile-menu,.search-panel{display:none !important}
   body{background:#fff;color:#000}
   .media::after{display:none}
 }
 
-/* ---------- 11. Capa de abertura (Mar Vermelho) ---------- */
-.cover-story{padding:clamp(28px,4vw,52px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--rule)}
-.cover-story__head{max-width:1040px;margin-bottom:clamp(22px,3vw,36px)}
-.cover-story__eyebrow{
-  margin:0 0 .9em;padding-bottom:.7em;display:inline-block;
-  font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--red);border-bottom:2px solid var(--red);
-}
-.cover-story__title{font-size:clamp(50px,10vw,148px);line-height:.94;letter-spacing:-.025em;margin-bottom:.22em}
-.cover-story__title a{display:inline-block;transition:color var(--t-fast)}
-.cover-story__title a:hover{color:var(--red)}
-.cover-story__standfirst{font-size:clamp(18px,1.6vw,24px);line-height:1.46;color:#2a2825;max-width:60ch;margin-bottom:.7em}
-.cover-story__meta{margin:0;font-family:var(--ui);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-
-.cover-story__media{
-  display:block;position:relative;overflow:hidden;
-  width:calc(100% - var(--gutter) * 2);max-width:1760px;margin-inline:auto;
-  height:clamp(380px,76vh,900px);background:var(--paper-alt);
-}
-.cover-story__media img{
-  width:100%;height:100%;object-fit:cover;
-  filter:saturate(.88) contrast(1.05);
-  transition:transform 1s var(--ease);
-}
-.cover-story__media::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(23,23,23,0) 45%,rgba(127,23,24,.55) 100%);
-}
-.cover-story__media:hover img{transform:scale(1.03)}
-.cover-story__cta{
-  position:absolute;left:clamp(18px,3vw,44px);bottom:clamp(18px,3vw,40px);z-index:2;
-  font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.02em;
-  background:var(--red);color:var(--paper);padding:14px 26px;
-  transition:background var(--t-fast),transform var(--t-fast);
-}
-.cover-story__media:hover .cover-story__cta{background:var(--paper);color:var(--red-deep);transform:translateY(-2px)}
-
-.cover-story__scroll{
-  margin:clamp(18px,2.4vw,30px) auto 0;text-align:center;
-  font-family:var(--ui);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);
-}
-.cover-story__scroll span{display:inline-block;padding-bottom:26px;position:relative}
-.cover-story__scroll span::after{
-  content:"";position:absolute;left:50%;bottom:0;width:1px;height:18px;background:var(--rule);
-  animation:scrollHint 1.8s var(--ease) infinite;
-}
 @keyframes scrollHint{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(6px);opacity:1}}
+
+/* ---------- 11. (vago) ----------
+   A capa do Mar Vermelho virou a própria abertura da home (seção 7), então o
+   bloco .cover-story saiu daqui junto com o HTML. */
 
 /* ---------- 12. Dias e carrossel ---------- */
 .day{padding:clamp(46px,6vw,88px) 0 clamp(46px,6vw,88px)}
@@ -950,3 +866,145 @@ body.is-locked{overflow:hidden}
   .episode__head{flex-direction:column;align-items:flex-start;gap:4px}
   .carousel--inline .carousel__figure img{max-height:46vh}
 }
+
+/* ---------- 16. Menu suspenso ---------- */
+.nav__seta{
+  display:inline-block;width:5px;height:5px;margin-left:7px;vertical-align:2px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg) translateY(-1px);opacity:.6;transition:opacity var(--t-fast),transform var(--t-fast);
+}
+.nav__item--menu:hover .nav__seta,
+.nav__item--menu:focus-within .nav__seta{opacity:1;transform:rotate(225deg) translateY(-3px)}
+
+.submenu{
+  position:absolute;top:100%;left:-22px;z-index:70;
+  min-width:330px;max-width:min(420px,90vw);
+  background:var(--paper);color:var(--ink);
+  border-top:3px solid var(--red);
+  box-shadow:0 18px 44px rgba(23,23,23,.22);
+  padding:20px 24px 16px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;
+}
+.submenu--direita{left:auto;right:-22px}
+
+@media (hover:hover) and (min-width:1081px){
+  .nav__item--menu:hover > .submenu,
+  .nav__item--menu:focus-within > .submenu{opacity:1;visibility:visible;transform:none}
+}
+.nav__item--menu.is-aberto > .submenu{opacity:1;visibility:visible;transform:none}
+
+.submenu__rotulo{
+  margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--rule-soft);
+  font-family:var(--ui);font-size:11px;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--red);
+}
+.submenu__lista{display:flex;flex-direction:column}
+.submenu__lista li + li{border-top:1px solid var(--rule-soft)}
+.submenu__lista a{
+  display:block;padding:11px 0;
+  font-family:var(--display);font-size:17px;line-height:1.25;color:var(--ink);
+  transition:color var(--t-fast),padding-left var(--t-fast);
+}
+.submenu__lista a:hover,.submenu__lista a:focus-visible{color:var(--red);padding-left:6px}
+.submenu__todas{
+  display:inline-block;margin-top:14px;
+  font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--grey);
+}
+.submenu__todas::after{content:" \2192"}
+.submenu__todas:hover{color:var(--red)}
+
+/* ---------- menu mobile em grupos ---------- */
+.mobile-menu__sec{
+  font-family:var(--display);font-size:clamp(26px,6.5vw,36px);
+  padding:16px 0;border-bottom:1px solid var(--rule-soft);display:block;
+}
+.mobile-menu__sec:hover{color:var(--red)}
+.mobile-menu__grupo{border-bottom:1px solid var(--rule-soft)}
+.mobile-menu__grupo > summary{
+  list-style:none;cursor:pointer;padding:16px 0;
+  font-family:var(--display);font-size:clamp(26px,6.5vw,36px);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.mobile-menu__grupo > summary::-webkit-details-marker{display:none}
+.mobile-menu__grupo > summary::after{
+  content:"";width:11px;height:11px;flex:none;
+  border-right:2px solid var(--red);border-bottom:2px solid var(--red);
+  transform:rotate(45deg);transition:transform var(--t-fast);margin-bottom:4px;
+}
+.mobile-menu__grupo[open] > summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.mobile-menu__grupo ul{padding:0 0 14px 2px}
+.mobile-menu__grupo li + li{margin-top:2px}
+.mobile-menu__grupo a{
+  display:block;padding:9px 0;font-family:var(--text);font-size:16.5px;line-height:1.35;color:#2a2825;
+}
+.mobile-menu__grupo a:hover{color:var(--red)}
+.mobile-menu__todas{font-family:var(--ui) !important;font-size:13px !important;font-weight:600;color:var(--grey) !important}
+.mobile-menu__todas:hover{color:var(--red) !important}
+
+/* ---------- 20. Desempenho de renderização ---------- */
+/* Nada de content-visibility nas seções: medimos e não houve ganho de FCP,
+   e ele desalinhava a rolagem das âncoras do menu (#arte, #esporte, ...),
+   porque o navegador calcula o destino pela altura reservada, não pela real.
+   O que fica são contenções locais, que isolam repinturas sem mexer no layout. */
+
+/* o carrossel só repinta a própria caixa ao deslizar */
+.carousel__viewport{contain:layout paint}
+.carousel__track{will-change:transform}
+.carousel__slide{contain:layout}
+
+/* o menu suspenso não força repintura do cabeçalho inteiro */
+.submenu{contain:layout paint}
+
+/* mídia embutida com espaço reservado, sem salto ao carregar */
+.embed-facade,
+.video-wrap{contain:layout paint}
+
+/* imagem some do fluxo de pintura enquanto está fora da tela */
+.card__media img,
+.carousel__figure img{backface-visibility:hidden}
+
+/* ---------- 21. Assinatura do autor (fim da matéria) ---------- */
+.autor{padding:clamp(28px,4vw,48px) 0 clamp(34px,4.5vw,56px);border-top:1px solid var(--rule-soft)}
+.autor__inner{
+  display:flex;align-items:center;gap:clamp(18px,2.6vw,32px);
+  /* mesma medida do corpo da matéria, para a foto nascer na mesma vertical
+     do texto que vem acima */
+  max-width:720px;margin-inline:auto;
+}
+.autor__foto{
+  flex:none;width:clamp(84px,9vw,116px);height:clamp(84px,9vw,116px);
+  border-radius:50%;object-fit:cover;
+  border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rule-soft);
+}
+.autor__texto{min-width:0}
+.autor__rotulo{
+  margin:0 0 .35em;font-family:var(--ui);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+.autor__nome{font-size:clamp(23px,2.3vw,31px);line-height:1.1;margin:0 0 .35em}
+.autor__bio{font-size:16px;line-height:1.5;color:var(--grey);margin:0 0 1em;max-width:62ch}
+.autor__bio a{text-decoration:underline;text-underline-offset:2px;color:inherit}
+.autor__bio a:hover{color:var(--red)}
+.autor__social{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--ui);font-size:13.5px;font-weight:600;
+  padding:9px 18px 9px 14px;border:1px solid var(--rule);
+  transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+}
+.autor__social svg{width:17px;height:17px;fill:currentColor;flex:none}
+.autor__social:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+@media (max-width:620px){
+  .autor__inner{flex-direction:column;align-items:flex-start;gap:16px}
+}
+
+/* link para a fonte dentro do corpo da matéria */
+.link-fonte{
+  color:inherit;text-decoration:underline;text-decoration-thickness:1px;
+  text-underline-offset:3px;text-decoration-color:rgba(181,35,36,.45);
+  transition:color var(--t-fast),text-decoration-color var(--t-fast);
+}
+.link-fonte:hover{color:var(--red);text-decoration-color:var(--red)}
+.pullquote cite .link-fonte{text-decoration-color:rgba(244,238,220,.45)}
+.pullquote cite .link-fonte:hover{color:inherit;text-decoration-color:currentColor}

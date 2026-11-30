@@ -39,6 +39,78 @@ TENDÊNCIAS
 Mais `style.css`, `script.js`, a pasta `assets/` e o `.nojekyll`.
 **A pasta `assets/` tem que ficar no mesmo nível do `index.html`.**
 
+## Abertura da home
+
+A primeira tela (`.abertura`, seção 7 do `style.css`) é a capa do documentário
+ocupando tudo, inteira clicável, levando para `mar-vermelho.html`. **Não há
+título nem sinopse por cima**: a arte já traz o nome e a ficha técnica
+impressos, e qualquer texto do site ali briga com os que já estão lá. O `h1`
+existe em `.sr-only` — invisível na tela, mas presente para leitor de tela e
+para o buscador. O único elemento sobreposto é o botão "Ver o documentário".
+
+O degradê é só nas bordas, para a arte não terminar em corte reto: forte nas
+duas laterais, leve em cima e embaixo.
+
+No desktop a capa é `object-fit:cover` — a arte é 16:9 e a tela também fica
+perto disso, então praticamente não corta. **Em telas estreitas vira
+`contain`**: de pé, cortar deixaria o pôster pela metade, então ele aparece
+inteiro e o vermelho preenche o resto, com o botão na faixa de baixo.
+
+**Ao trocar essa imagem**, atualize o `src`/`srcset`, o `width`/`height` da tag
+`.abertura__fundo` e o `<link rel="preload">` no topo do `index.html` — senão o
+navegador baixa duas imagens.
+
+A seção `.cover-story`, que repetia a capa logo abaixo, e a seção de newsletter
+foram removidas a pedido da Agência.
+
+## Assinatura do autor
+
+No fim de `favela-vive-ou-sobrevive.html` há o bloco `.autor` (seção 21 do
+`style.css`): foto redonda, nome, uma linha de apresentação e o botão do
+Instagram. O retrato fica em `assets/autores/<nome>.jpg`, cortado em quadrado,
+em 320 e 160 px — o `border-radius:50%` faz o resto.
+
+Para repetir em outra matéria, copie o bloco, troque a foto, o nome, a linha e
+o `href` do Instagram. **Por enquanto só a matéria do Favela Vive tem.**
+
+## Desempenho
+
+Cada foto tem versões de 400, 800, 1200 e 1600 px geradas ao lado do original
+(`capa.jpg`, `capa-400.jpg`, `capa-800.jpg`…). O `srcset` de cada `<img>` deixa
+o navegador baixar só a que cabe na tela. **Se trocar uma foto, gere as
+variantes de novo** — senão o navegador continua servindo as antigas.
+
+| | antes | depois |
+|---|---|---|
+| Home no celular | 401 KB | **147 KB** |
+| Home no desktop | 569 KB | **480 KB** |
+| Logo horizontal | 106 KB | **16 KB** |
+| Logo vertical | 131 KB | **25 KB** |
+
+Todas as imagens levam `width` e `height` (a página não "pula" enquanto
+carrega) e `loading="lazy"`, menos a foto da abertura, que é pré-carregada
+com `fetchpriority="high"` porque é o primeiro elemento da tela.
+
+Testamos `content-visibility:auto` nas seções e **não** ficou: não houve ganho
+de FCP e ele desalinhava a rolagem das âncoras do menu. O comentário na seção
+20 do `style.css` registra isso para ninguém tentar de novo.
+
+## Cabeçalho
+
+O cabeçalho é `position:fixed` com `padding-top` compensando no `body`. Era
+`sticky` e tremia: ao mudar de altura ele mexia no fluxo da página, o que mexia
+no scroll, que reativava a mudança de altura — 114 trocas de estado numa única
+rolagem. Agora são 2. A faixa de histerese (entra em 90 px, sai em 30 px) e o
+`requestAnimationFrame` no `script.js` seguram o resto.
+
+## Menu suspenso
+
+O menu de cada editoria abre no hover em telas de 1081 px para cima
+(`@media (hover:hover)`), no toque abre no primeiro toque e navega no segundo,
+e no celular vira acordeão (`<details>`). Para mudar o que aparece em cada um,
+edite a lista `MENU` e rode o gerador — hoje cada editoria lista as matérias
+dela; quando entrarem colunas e reportagens, é só acrescentar na mesma lista.
+
 ## Mídia
 
 | Arquivo | Tamanho | Observação |
@@ -55,8 +127,9 @@ youtube-nocookie e carregada só no clique — sem login e sem cookie antes diss
 
 Seis matérias vieram sem fotografia e receberam capas vetoriais feitas na
 paleta do portal, todas marcadas como “Ilustração: NovaArt” na legenda:
-cinema nacional, mulheres no futebol, futebol americano, a favela vive,
-IA x designers, o domingo nas periferias e o podcast Giro Econômico.
+cinema nacional, mulheres no futebol, futebol americano, IA x designers,
+o domingo nas periferias e o podcast Giro Econômico. A do Favela Vive já foi
+substituída pela fotografia real.
 Quando chegarem fotos reais, basta substituir o arquivo `capa.jpg` da pasta.
 
 ## O que ainda falta
@@ -69,9 +142,13 @@ Quando chegarem fotos reais, basta substituir o arquivo `capa.jpg` da pasta.
 | Créditos por foto | `mar-vermelho.html` | alternam entre Guilherme Chagas e Pedro Marques |
 | Documentário completo | `mar-vermelho.html` | hoje é o trecho de 20 s |
 | Números e dados | todas as matérias | nenhuma estatística foi conferida pela produção do site |
+| Crédito da foto de capa | `favela-vive-ou-sobrevive.html` | a foto nova entrou sem nome do fotógrafo; a legenda está sem crédito |
+| Apresentação do autor | `favela-vive-ou-sobrevive.html` | a linha sob o nome foi montada com o que o próprio site já diz; falta o texto da Agência |
+| Fotos dos outros jornalistas | demais matérias | só o retrato do Allan Pinheiro chegou |
 | Páginas de editoria | — | as editorias são seções da home; quando houver volume, criar `arte.html`, `esporte.html` etc. |
 | Domínio | `canonical` e `og:url` | trocar `https://novaart.com.br/` |
-| Newsletter e busca | `script.js` | falta ligar ao back-end |
+| Busca | `script.js` | falta ligar ao back-end |
+| Colunas e reportagens no menu | menu suspenso | hoje só lista as matérias de cada editoria |
 
 ## Publicação
 

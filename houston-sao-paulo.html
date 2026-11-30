@@ -49,20 +49,91 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Arte</p>
+            <ul class="submenu__lista">
+              <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+              <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+              <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#arte">Ver tudo em Arte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Direitos</p>
+            <ul class="submenu__lista">
+              <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+              <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+              <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+              <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#direitos">Ver tudo em Direitos</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Economia</p>
+            <ul class="submenu__lista">
+              <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#economia">Ver tudo em Economia</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Esporte</p>
+            <ul class="submenu__lista">
+              <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+              <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#esporte">Ver tudo em Esporte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Lazer</p>
+            <ul class="submenu__lista">
+              <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#lazer">Ver tudo em Lazer</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Política</p>
+            <ul class="submenu__lista">
+              <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#politica">Ver tudo em Política</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Tendências</p>
+            <ul class="submenu__lista">
+              <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+              <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+              <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#tendencias">Ver tudo em Tendências</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
       </ul>
     </nav>
 
@@ -94,15 +165,65 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+        <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+        <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#arte">Ver tudo em Arte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+        <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+        <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+        <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#direitos">Ver tudo em Direitos</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#economia">Ver tudo em Economia</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+        <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#esporte">Ver tudo em Esporte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#lazer">Ver tudo em Lazer</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#politica">Ver tudo em Política</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+        <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+        <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#tendencias">Ver tudo em Tendências</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -147,7 +268,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/houston/steven.jpg" alt="Steven Burgess durante sua visita ao Brasil" fetchpriority="high" decoding="async">
+          <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-800.jpg 800w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="Steven Burgess durante sua visita ao Brasil" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Steven Burgess em sua visita ao Brasil.</b> Foto: arquivo pessoal.</figcaption>
       </figure>
@@ -176,7 +297,7 @@
       <p>O que mais chamou sua atenção foi a quantidade de possibilidades oferecidas pela metrópole. Para alguém que se considera curioso e gosta de conhecer pessoas, São Paulo parecia reunir diferentes culturas, manifestações artísticas e espaços de convivência em um mesmo território. “Eu gosto muito de cidades grandes. Sou uma pessoa muito curiosa e gosto de ter muitas coisas para fazer, conhecer muitas pessoas e descobrir lugares diferentes”, afirmou.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/paulista.jpg" alt="Steven e amigos na Avenida Paulista" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/paulista.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/paulista-400.jpg 400w, assets/houston/paulista-800.jpg 800w, assets/houston/paulista-1200.jpg 1200w, assets/houston/paulista.jpg 1500w" height="1312" width="1500" alt="Steven e amigos na Avenida Paulista" loading="lazy" decoding="async"></div>
         <figcaption>Steven e amigos na Avenida Paulista. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -195,7 +316,7 @@
       <p>Mais do que visitar pontos turísticos ou conhecer lugares famosos, Steven procurou estabelecer relações com as pessoas que encontrou pelo caminho. Essa vontade, segundo ele, surgiu ainda na infância, influenciada pelas experiências de viver em diferentes países.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/amigos.jpg" alt="Steven reunido com amigos durante a estadia em São Paulo" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/amigos.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/amigos-400.jpg 400w, assets/houston/amigos-800.jpg 800w, assets/houston/amigos-1200.jpg 1200w, assets/houston/amigos.jpg 1500w" height="1312" width="1500" alt="Steven reunido com amigos durante a estadia em São Paulo" loading="lazy" decoding="async"></div>
         <figcaption>Steven e seus amigos durante a estadia em São Paulo. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -211,7 +332,7 @@
       <p>Uma das formas que encontrou para iniciar essas relações foi por meio da música. Ao conhecer alguém, costumava perguntar sobre seus artistas e canções favoritos. A partir das respostas, montava playlists com músicas indicadas pelas pessoas que encontrava em cada país.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/fotografia.jpg" alt="Steven com uma amiga, registrando o momento em fotografia" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/fotografia.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/fotografia-400.jpg 400w, assets/houston/fotografia-800.jpg 800w, assets/houston/fotografia-1200.jpg 1200w, assets/houston/fotografia.jpg 1500w" height="1312" width="1500" alt="Steven com uma amiga, registrando o momento em fotografia" loading="lazy" decoding="async"></div>
         <figcaption>Steven, uma amiga e sua paixão pela fotografia. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -272,7 +393,7 @@
       <p>Outro estereótipo que questionou foi a ideia de que todo estrangeiro que viaja ao Brasil possui uma condição financeira confortável. “Eu acho que existe um estereótipo de que os americanos que visitam o Brasil têm muito dinheiro e não precisam se preocupar com os gastos. Mas eu não venho de uma família rica. Se não fosse pela oportunidade que recebi da minha faculdade, provavelmente não conseguiria ter vindo ao Brasil”, explicou.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/bob-esponja.jpg" alt="Steven com uma amiga durante um passeio em São Paulo" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/bob-esponja.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/bob-esponja-400.jpg 400w, assets/houston/bob-esponja-800.jpg 800w, assets/houston/bob-esponja-1200.jpg 1200w, assets/houston/bob-esponja.jpg 1500w" height="1315" width="1500" alt="Steven com uma amiga durante um passeio em São Paulo" loading="lazy" decoding="async"></div>
         <figcaption>Steven com uma amiga durante um passeio pela cidade. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -311,7 +432,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="ia-designers.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/ia-designers/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-800.jpg 800w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="ia-designers.html">IA desafia o espaço dos designers</a></h3>
@@ -319,7 +440,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -327,7 +448,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-800.jpg 800w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Economia · Podcast</p>
           <h3 class="card__title"><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></h3>
@@ -343,7 +464,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 

@@ -1,0 +1,29 @@
+https://drive.google.com/drive/folders/1IkpUVRV0gpsZA5kvo4OQ-rZT3g90DUxy
+
+
+Estrutura matéria reportagem mar vermelho
+
+Na pag principal em destaque > título cabeçario - foto em destaque
+
+Estrutura 
+
+Título
+sinopse 
+foto
+vídeo
+carrossel 1 por dia 10 fotos por dia
+cada carrossel uma sinopse
+
+adicionar matérias na sessão "em pauta"
+
+
+ 
+
+ajustes 2.0
+
+centralizar em bloco matéria principal
+botão "continue" não funciona
+adicionar fotos esporte "legenda para foto reportagem"
+Excluir parte de newsletter
+adicionar fotos e descrição em "sobre"
+adicionar fotos ao lado do nome do jornalista nas materias

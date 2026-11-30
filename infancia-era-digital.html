@@ -49,20 +49,91 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Arte</p>
+            <ul class="submenu__lista">
+              <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+              <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+              <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#arte">Ver tudo em Arte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Direitos</p>
+            <ul class="submenu__lista">
+              <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+              <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+              <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+              <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#direitos">Ver tudo em Direitos</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Economia</p>
+            <ul class="submenu__lista">
+              <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#economia">Ver tudo em Economia</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Esporte</p>
+            <ul class="submenu__lista">
+              <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+              <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#esporte">Ver tudo em Esporte</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <p class="submenu__rotulo">Lazer</p>
+            <ul class="submenu__lista">
+              <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#lazer">Ver tudo em Lazer</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Política</p>
+            <ul class="submenu__lista">
+              <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#politica">Ver tudo em Política</a>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <p class="submenu__rotulo">Tendências</p>
+            <ul class="submenu__lista">
+              <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+              <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+              <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+            </ul>
+            <a class="submenu__todas" href="index.html#tendencias">Ver tudo em Tendências</a>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
       </ul>
     </nav>
 
@@ -94,15 +165,65 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></li>
+        <li><a href="podcast-mutantes-shaolin.html">“Mutantes Shaolin”: entrevista com Benson Chin</a></li>
+        <li><a href="cinema-nacional.html">Os desafios do cinema nacional</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#arte">Ver tudo em Arte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></li>
+        <li><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></li>
+        <li><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></li>
+        <li><a href="ia-designers.html">IA desafia o espaço dos designers</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#direitos">Ver tudo em Direitos</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#economia">Ver tudo em Economia</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”: mulheres no futebol</a></li>
+        <li><a href="futebol-americano.html">Além da bola redonda: o futebol americano</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#esporte">Ver tudo em Esporte</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#lazer">Ver tudo em Lazer</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="mar-vermelho.html">Mar Vermelho</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#politica">Ver tudo em Política</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></li>
+        <li><a href="adolescencia.html">Como pensa um adolescente?</a></li>
+        <li><a href="a-pressa-da-noticia.html">A pressa da notícia</a></li>
+        <li><a class="mobile-menu__todas" href="index.html#tendencias">Ver tudo em Tendências</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -147,7 +268,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/infancia/capa.jpg" alt="Ilustração de uma criança sentada no chão cercada por telas, ícones de aplicativos e brinquedos" fetchpriority="high" decoding="async">
+          <img src="assets/infancia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/infancia/capa-400.jpg 400w, assets/infancia/capa-800.jpg 800w, assets/infancia/capa-1200.jpg 1200w, assets/infancia/capa.jpg 1600w" height="901" width="1600" alt="Ilustração de uma criança sentada no chão cercada por telas, ícones de aplicativos e brinquedos" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Entre a pipa e a tela.</b> A rotina infantil passou a se organizar em torno de dispositivos conectados. Ilustração: NovaArt.</figcaption>
       </figure>
@@ -161,14 +282,14 @@
       <p>Para quem viveu entre as décadas de 1950 e 1980, o desenvolvimento estava muito ligado à experiência prática. Amarelinha, esconde-esconde e jogos de tabuleiro estimulavam a criatividade e a convivência em grupo. “A gente passava o dia inteiro na rua, voltava só quando escurecia”, lembra Carlos Alberto, de 62 anos. O uso da televisão, embora presente, era mais limitado. Havia mais tempo livre para o tédio criativo, que permite às crianças explorar a imaginação e desenvolver autonomia.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/infancia/rolema.jpg" alt="Crianças brincando com carrinho de rolemã em uma rua, em fotografia em preto e branco" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/infancia/rolema.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/infancia/rolema-400.jpg 400w, assets/infancia/rolema.jpg 700w" height="400" width="700" alt="Crianças brincando com carrinho de rolemã em uma rua, em fotografia em preto e branco" loading="lazy" decoding="async"></div>
         <figcaption>Crianças brincando em carrinho de rolemã. <b>Reprodução: Mirella Fontana / Equipe O Londrinense</b></figcaption>
       </figure>
 
       <p>Já a partir da década de 1990 e do início dos anos 2000, as crianças começaram a conviver mais com videogames e computadores. Foi também quando a internet discada passou a fazer parte da rotina de algumas famílias. As brincadeiras de rua ainda eram comuns, mas a tecnologia começava a ocupar espaço. “Tínhamos opções de brincadeiras, seja na rua ou com os jogos eletrônicos, mas sempre tínhamos que contar com o sim ou não dos pais. Hoje sinto que os pais utilizam da tecnologia para não exercerem sua função”, comenta Ana Caroline, de 31 anos.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/infancia/lanhouse.jpg" alt="Lan house cheia, com fileiras de computadores ocupados" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/infancia/lanhouse.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/infancia/lanhouse-400.jpg 400w, assets/infancia/lanhouse-800.jpg 800w, assets/infancia/lanhouse-1200.jpg 1200w, assets/infancia/lanhouse.jpg 1400w" height="1050" width="1400" alt="Lan house cheia, com fileiras de computadores ocupados" loading="lazy" decoding="async"></div>
         <figcaption>Lan house lotada. <b>Reprodução: TechTudo</b></figcaption>
       </figure>
 
@@ -181,7 +302,7 @@
       <p>No Brasil, o Estatuto Digital da Criança e do Adolescente (ECA Digital), instituído pela Lei nº 15.211/2025, está em vigor desde 17 de março de 2026. A legislação estabelece obrigações para empresas de tecnologia, incluindo medidas de verificação de idade em serviços proibidos para menores, ferramentas de supervisão parental e mecanismos de proteção contra conteúdos e práticas que coloquem crianças e adolescentes em risco. A Autoridade Nacional de Proteção de Dados (ANPD) é responsável por fiscalizar o cumprimento das regras e orientar sua implementação.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/infancia/eca-digital.jpg" alt="Arte com os quatro pilares do ECA Digital: proteção, privacidade, educação e responsabilidade online" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/infancia/eca-digital.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/infancia/eca-digital-400.jpg 400w, assets/infancia/eca-digital-800.jpg 800w, assets/infancia/eca-digital-1200.jpg 1200w, assets/infancia/eca-digital.jpg 1400w" height="933" width="1400" alt="Arte com os quatro pilares do ECA Digital: proteção, privacidade, educação e responsabilidade online" loading="lazy" decoding="async"></div>
         <figcaption>Os quatro pilares do ECA Digital. <b>Reprodução</b></figcaption>
       </figure>
 
@@ -192,7 +313,7 @@
       <p>Com smartphones, tablets e redes sociais, o digital se tornou elemento central na rotina infantil. Estudos apontam possíveis impactos do uso excessivo de telas, como sedentarismo, dificuldades de atenção e prejuízos à interação social. Uma pesquisa publicada no <i>Journal of Human Development and Capabilities</i>, com quase 2 milhões de participantes, associou o uso precoce de celulares a sintomas como baixa autoestima e desregulação emocional. No Brasil, dados divulgados em 2025 também apontaram que um em cada três adolescentes de 10 a 19 anos apresentava excesso de peso.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/infancia/computadores.jpg" alt="Crianças e adolescentes em frente a computadores, lado a lado" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/infancia/computadores.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/infancia/computadores-400.jpg 400w, assets/infancia/computadores-800.jpg 800w, assets/infancia/computadores.jpg 1170w" height="733" width="1170" alt="Crianças e adolescentes em frente a computadores, lado a lado" loading="lazy" decoding="async"></div>
         <figcaption>O acesso coletivo aos computadores marcou a transição entre a brincadeira de rua e a rotina conectada. <b>Reprodução</b></figcaption>
       </figure>
 
@@ -250,7 +371,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="adolescencia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/adolescencia/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/adolescencia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/adolescencia/capa-400.jpg 400w, assets/adolescencia/capa-800.jpg 800w, assets/adolescencia/capa-1200.jpg 1200w, assets/adolescencia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Tendências</p>
           <h3 class="card__title"><a href="adolescencia.html">Como pensa um adolescente?</a></h3>
@@ -258,7 +379,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/pressa-noticia/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-800.jpg 800w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Tendências</p>
           <h3 class="card__title"><a href="a-pressa-da-noticia.html">A pressa da notícia</a></h3>
@@ -266,7 +387,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="cinema-nacional.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cinema-nacional/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cinema-nacional/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cinema-nacional/capa-400.jpg 400w, assets/cinema-nacional/capa-800.jpg 800w, assets/cinema-nacional/capa-1200.jpg 1200w, assets/cinema-nacional/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h3 class="card__title"><a href="cinema-nacional.html">Os desafios do cinema nacional</a></h3>
@@ -282,7 +403,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
