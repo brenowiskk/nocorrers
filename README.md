@@ -65,13 +65,34 @@ foram removidas a pedido da Agência.
 
 ## Assinatura do autor
 
-No fim de `favela-vive-ou-sobrevive.html` há o bloco `.autor` (seção 21 do
-`style.css`): foto redonda, nome, uma linha de apresentação e o botão do
-Instagram. O retrato fica em `assets/autores/<nome>.jpg`, cortado em quadrado,
-em 320 e 160 px — o `border-radius:50%` faz o resto.
+No fim de cada matéria vai o bloco `.autor` (seção 21 do `style.css`): **só a
+foto redonda e o nome de quem assina**. Os retratos ficam em
+`assets/autores/<slug>.jpg`, cortados em quadrado, em 320 e 160 px — o
+`border-radius:50%` faz o resto.
 
-Para repetir em outra matéria, copie o bloco, troque a foto, o nome, a linha e
-o `href` do Instagram. **Por enquanto só a matéria do Favela Vive tem.**
+Hoje o bloco está nas nove matérias de Allan Pinheiro, Igor Avilla, Hebert
+Dabanovich e Pedro Marques. As de Guilherme Chagas e Matheus Delfino ficam sem
+ele até os retratos chegarem — nas matérias deles a assinatura é o nome real,
+o apelido de brincadeira só aparece no Sobre nós.
+
+## Menu suspenso: reportagens e colunas
+
+Cada editoria abre um submenu de duas linhas: **Reportagens**, que leva à
+seção da editoria na home, e **Colunas**, hoje marcada como "em breve". É CSS
+puro, sem JavaScript.
+
+Para ligar as colunas, abra `menu.py` e ponha o par `('Título',
+'arquivo.html')` na lista `colunas` daquela editoria, depois rode o script —
+ele reescreve o menu das 16 páginas e o item deixa de ser "em breve"
+sozinho. Pelo combinado, Música entra em Arte, Moda em Tendências e Esporte
+em Esporte.
+
+## Sobre nós
+
+A seção `#manifesto` virou "Sobre nós": o manifesto em cima e a grade `.equipe`
+embaixo, com foto redonda, nome e apresentação de cada jornalista. Quem ainda
+não mandou retrato aparece com um monograma das iniciais, de propósito, para a
+vaga não passar despercebida.
 
 ## Desempenho
 
@@ -136,15 +157,16 @@ Quando chegarem fotos reais, basta substituir o arquivo `capa.jpg` da pasta.
 
 | Item | Onde | Observação |
 |---|---|---|
-| Autoria de IA x designers | `ia-designers.html` | hoje assina “Redação NovaArt” |
+| Autoria de IA x designers | `ia-designers.html` | hoje assina “Redação NovaArt”, por isso fica sem retrato no fim |
 | Foto do Douglas Biankato | `a-pressa-da-noticia.html` | marcada no original, não veio no material |
 | Fotos do quadrinho | `quadrinho-brasileiro.html` | o texto cita 4 fotos, só a capa foi enviada |
 | Créditos por foto | `mar-vermelho.html` | alternam entre Guilherme Chagas e Pedro Marques |
 | Documentário completo | `mar-vermelho.html` | hoje é o trecho de 20 s |
 | Números e dados | todas as matérias | nenhuma estatística foi conferida pela produção do site |
 | Crédito da foto de capa | `favela-vive-ou-sobrevive.html` | a foto nova entrou sem nome do fotógrafo; a legenda está sem crédito |
-| Apresentação do autor | `favela-vive-ou-sobrevive.html` | a linha sob o nome foi montada com o que o próprio site já diz; falta o texto da Agência |
-| Fotos dos outros jornalistas | demais matérias | só o retrato do Allan Pinheiro chegou |
+| Retrato de Guilherme Chagas | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Gui Pavanato”) até a foto chegar |
+| Retrato de Matheus Delfino | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Matheus Campopiano”) até a foto chegar |
+| Colunas | menu suspenso e páginas | a estrutura está pronta e vazia; falta o conteúdo |
 | Páginas de editoria | — | as editorias são seções da home; quando houver volume, criar `arte.html`, `esporte.html` etc. |
 | Domínio | `canonical` e `og:url` | trocar `https://novaart.com.br/` |
 | Busca | `script.js` | falta ligar ao back-end |
