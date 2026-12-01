@@ -159,11 +159,12 @@ Quando chegarem fotos reais, basta substituir o arquivo `capa.jpg` da pasta.
 |---|---|---|
 | Autoria de IA x designers | `ia-designers.html` | hoje assina “Redação NovaArt”, por isso fica sem retrato no fim |
 | Foto do Douglas Biankato | `a-pressa-da-noticia.html` | marcada no original, não veio no material |
-| Fotos do quadrinho | `quadrinho-brasileiro.html` | o texto cita 4 fotos, só a capa foi enviada |
 | Créditos por foto | `mar-vermelho.html` | alternam entre Guilherme Chagas e Pedro Marques |
 | Documentário completo | `mar-vermelho.html` | hoje é o trecho de 20 s |
 | Números e dados | todas as matérias | nenhuma estatística foi conferida pela produção do site |
 | Crédito da foto de capa | `favela-vive-ou-sobrevive.html` | a foto nova entrou sem nome do fotógrafo; a legenda está sem crédito |
+| Crédito do carrossel | `quadrinho-brasileiro.html` | o documento aponta uma pasta do Drive para os créditos; as 12 legendas estão sem fotógrafo |
+| Legenda de `_MG_0581` | `quadrinho-brasileiro.html` | veio no zip mas não tem legenda, por isso ficou fora do carrossel |
 | Retrato de Guilherme Chagas | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Gui Pavanato”) até a foto chegar |
 | Retrato de Matheus Delfino | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Matheus Campopiano”) até a foto chegar |
 | Colunas | menu suspenso e páginas | a estrutura está pronta e vazia; falta o conteúdo |

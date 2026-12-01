@@ -882,6 +882,9 @@ body.is-locked{overflow:hidden}
 /* trio de cartões de dados */
 .figrow{margin:2.2em 0}
 .figrow__grid{display:grid;grid-template-columns:1fr;gap:10px}
+/* duas fotos lado a lado, como no original; empilha em tela estreita */
+.figrow--duplo .figrow__grid{grid-template-columns:1fr 1fr}
+@media (max-width:620px){.figrow--duplo .figrow__grid{grid-template-columns:1fr}}
 .figrow__grid img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
 .figrow figcaption{
   font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--grey);margin-top:.7em;
