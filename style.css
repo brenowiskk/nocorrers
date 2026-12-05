@@ -215,7 +215,8 @@ body{padding-top:var(--header-h)}
   animation:dropIn .32s var(--ease);
 }
 @keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.search-panel__inner{padding:34px 0 30px;position:relative}
+/* o atalho `padding:34px 0` zerava a margem lateral que .shell dá */
+.search-panel__inner{padding:34px var(--gutter) 30px;position:relative}
 .search-form{display:flex;gap:10px;align-items:stretch;max-width:760px}
 .search-form__input{
   flex:1;border:none;border-bottom:1px solid var(--ink);background:transparent;
@@ -270,6 +271,10 @@ body.is-locked{overflow:hidden}
 .lead__meta{font-family:var(--ui);font-size:12.5px;letter-spacing:.04em;color:var(--grey);margin-bottom:1.6em}
 
 .card__title{font-size:clamp(21px,1.7vw,26px);margin-bottom:.4em}
+.card__meta{
+  margin:.5em 0 0;font-family:var(--ui);font-size:12.5px;
+  letter-spacing:.02em;color:var(--grey);
+}
 .card__excerpt{font-size:16px;line-height:1.55;color:var(--grey);margin:0}
 .card--aside .media{aspect-ratio:16/10}
 .card--bare{border-top:1px solid var(--ink);padding-top:16px}
@@ -354,7 +359,7 @@ body.is-locked{overflow:hidden}
    Nada de título ou sinopse por cima: a arte já traz o nome e a ficha técnica
    impressos. O h1 existe em .sr-only, para leitor de tela e buscador. */
 .abertura{
-  position:relative;display:flex;overflow:hidden;isolation:isolate;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
   min-height:calc(100svh - var(--header-h));
   background:var(--red-deep);color:var(--paper);
 }
@@ -371,24 +376,28 @@ body.is-locked{overflow:hidden}
     linear-gradient(270deg,var(--red-deep) 0%,rgba(127,23,24,.5) 7%,rgba(127,23,24,.1) 19%,transparent 33%),
     linear-gradient(180deg,rgba(127,23,24,.34) 0%,transparent 13%,transparent 82%,rgba(127,23,24,.5) 100%);
 }
-.abertura__acao{
-  position:absolute;z-index:2;
-  left:var(--gutter);top:clamp(24px,5vh,52px);
-  font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.02em;
-  padding:14px 28px;border:1px solid rgba(244,238,220,.72);
-  background:rgba(23,23,23,.28);backdrop-filter:blur(3px);
-  transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+/* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
+   que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
+   móvel de jornal, centralizada, sem tapar nada. */
+.abertura__acao{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.faixa-capa{
+  position:relative;z-index:3;flex:none;
+  display:flex;justify-content:center;align-items:center;gap:.65em;
+  padding:15px 20px;background:var(--red-deep);color:var(--paper);
+  border-top:1px solid rgba(244,238,220,.22);
+  font-family:var(--ui);font-size:13px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  transition:background var(--t-fast),color var(--t-fast);
 }
-.abertura__link:hover .abertura__acao,
-.abertura__link:focus-visible .abertura__acao{
-  background:var(--paper);color:var(--red-deep);border-color:var(--paper);
-}
+.faixa-capa svg{width:15px;height:15px;fill:currentColor;transition:transform var(--t-fast)}
+.faixa-capa:hover,.faixa-capa:focus-visible{background:var(--paper);color:var(--red-deep)}
+.faixa-capa:hover svg{transform:translateX(3px)}
 
 @media (max-width:900px){
   /* em pé a tela é muito mais estreita que a arte: cortar deixaria o pôster
      pela metade, então aqui ele aparece inteiro e o vermelho preenche o resto */
   .abertura{min-height:0}
-  .abertura__link{display:block;padding-bottom:clamp(76px,17vw,98px)}
+  .abertura__link{display:block}
   .abertura__fundo{
     position:static;width:100%;height:auto;max-height:72svh;object-fit:contain;
   }
@@ -398,9 +407,7 @@ body.is-locked{overflow:hidden}
       linear-gradient(90deg,rgba(127,23,24,.46) 0%,transparent 15%),
       linear-gradient(270deg,rgba(127,23,24,.46) 0%,transparent 15%);
   }
-  /* aqui o pôster é pequeno: o botão sai de cima dele e fica na faixa
-     vermelha logo abaixo, sem tapar a arte */
-  .abertura__acao{top:auto;bottom:clamp(16px,4.5vw,26px)}
+  .faixa-capa{font-size:12px;letter-spacing:.1em;padding:14px 16px}
 }
 
 /* Multimídia */
@@ -552,6 +559,12 @@ body.is-locked{overflow:hidden}
   display:grid;place-items:center;background:var(--rule-soft);color:var(--grey);
   font-family:var(--ui);font-size:clamp(26px,2.6vw,34px);font-weight:600;letter-spacing:.04em;
 }
+.equipe__titulo--2{margin-top:clamp(40px,5vw,64px)}
+.equipe__area{
+  margin:0 0 .3em;font-family:var(--ui);font-size:10.5px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--red);
+}
+.equipe__rodape{margin:clamp(28px,3.5vw,44px) 0 0;text-align:center}
 .equipe__nome{font-size:clamp(19px,1.7vw,23px);line-height:1.2;margin:0 0 .45em}
 .equipe__bio{font-size:15px;line-height:1.55;color:var(--grey);margin:0;max-width:34ch}
 .equipe__bio--vazia{font-style:italic;opacity:.75}
@@ -676,9 +689,18 @@ body.is-locked{overflow:hidden}
 .related-grid .card{border-top:1px solid var(--ink);padding-top:18px}
 
 /* ---------- 10. Responsivo ---------- */
-@media (max-width:1080px){
+/* O menu completo sobrevive até 820px; abaixo disso vira o botão sanduíche.
+   Entre 1080px e 860px ele aperta um pouco para caber na janela restaurada. */
+@media (max-width:1080px) and (min-width:821px){
+  .nav__list{gap:clamp(9px,1.25vw,16px)}
+  .nav__link{font-size:12.8px}
+}
+@media (max-width:820px){
   .nav{display:none}
   .menu-btn{display:grid}
+}
+
+@media (max-width:1080px){
   :root{--header-h:76px}
   .site-header.is-stuck .site-header__bar{height:62px}
   .hero__grid{grid-template-columns:1fr;gap:40px}
@@ -972,7 +994,9 @@ body.is-locked{overflow:hidden}
 }
 .submenu--direita{left:auto;right:-22px}
 
-@media (hover:hover) and (min-width:1081px){
+/* casa com o ponto em que o menu completo aparece (820px): antes estava
+   em 1081px e o suspenso morria em janela restaurada */
+@media (hover:hover) and (min-width:821px){
   .nav__item--menu:hover > .submenu,
   .nav__item--menu:focus-within > .submenu{opacity:1;visibility:visible;transform:none}
 }
@@ -1108,3 +1132,275 @@ body.is-locked{overflow:hidden}
   .carousel__figure{animation:none;opacity:1;transform:none}
   .carousel__track{scroll-behavior:auto}
 }
+
+/* ---------- 23. Infográfico padrão ---------- */
+/* Comparação de valores em barras, feita em HTML em vez de imagem: escala em
+   qualquer tela, o leitor de tela lê os números e dá para traduzir ou copiar.
+   A largura da barra vem do --barra no style de cada linha. */
+.dado{margin:2.2em 0;display:flex;flex-direction:column;gap:10px;max-width:720px}
+.dado__linha{
+  display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr);
+  align-items:center;gap:clamp(16px,3vw,32px);
+  background:var(--paper-alt);padding:clamp(15px,2vw,20px) clamp(16px,2.2vw,24px);
+}
+.dado__rotulo{
+  margin:0 0 .3em;font-family:var(--ui);font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--grey);
+}
+.dado__valor{
+  margin:0;font-family:var(--display);font-size:clamp(30px,3.4vw,42px);
+  line-height:1;letter-spacing:-.02em;color:var(--red-deep);
+}
+.dado__nota{margin:0 0 .7em;font-family:var(--ui);font-size:12.5px;color:var(--grey)}
+.dado__barra{height:14px;background:rgba(127,23,24,.14)}
+.dado__barra i{display:block;height:100%;width:var(--barra,100%);background:var(--red-deep)}
+/* a linha de fecho inverte o contraste, para o resultado saltar */
+.dado__linha--fecho{background:var(--red-deep)}
+.dado__linha--fecho .dado__rotulo{color:rgba(244,238,220,.72)}
+.dado__linha--fecho .dado__valor{color:var(--paper)}
+.dado__linha--fecho .dado__nota{margin:0;color:rgba(244,238,220,.92);font-size:14.5px;line-height:1.45}
+.dado__fonte{margin:.8em 0 0;font-family:var(--ui);font-size:12px;color:var(--grey)}
+@media (max-width:620px){
+  .dado__linha{grid-template-columns:1fr;gap:12px}
+}
+
+/* ---------- 24. Colunas ---------- */
+/* A coluna é opinião assinada, não reportagem: sem foto de capa, chapéu em
+   vermelho e um filete acima do título para o leitor perceber a diferença
+   antes de começar a ler. */
+.article-head--coluna{border-top:3px solid var(--red)}
+.kicker--coluna{color:var(--red);font-weight:600}
+
+.outras-colunas{
+  max-width:720px;margin:0 auto clamp(30px,4vw,48px);
+  padding-top:clamp(22px,3vw,32px);border-top:1px solid var(--rule-soft);
+}
+.outras-colunas .outras-colunas__titulo{
+  margin:0 0 .9em;font-family:var(--ui);font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+.outras-colunas ul{display:flex;flex-direction:column}
+.outras-colunas li + li{border-top:1px solid var(--rule-soft)}
+.outras-colunas a{
+  display:block;padding:11px 0;font-family:var(--display);font-size:18px;
+  line-height:1.3;color:var(--ink);transition:color var(--t-fast),padding-left var(--t-fast);
+}
+.outras-colunas a:hover{color:var(--red);padding-left:6px}
+
+.section--cabeca{padding-bottom:0}
+.section--cabeca .section-head{margin-bottom:0}
+
+.ficha{
+  max-width:720px;margin:2.4em auto;padding:clamp(20px,2.6vw,28px) clamp(18px,2.6vw,28px);
+  background:var(--paper-alt);
+}
+.ficha .ficha__titulo{
+  margin:0 0 1em;font-family:var(--ui);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+.ficha__linha{
+  display:grid;grid-template-columns:minmax(120px,0.42fr) minmax(0,1fr);
+  gap:clamp(12px,2vw,24px);padding:9px 0;border-top:1px solid var(--rule-soft);
+}
+.ficha__linha:first-child{border-top:none;padding-top:0}
+.ficha dt{
+  font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--grey);
+}
+.ficha dd{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+@media (max-width:560px){
+  .ficha__linha{grid-template-columns:1fr;gap:3px}
+}
+
+.fontes{
+  max-width:720px;margin:2.4em auto 0;padding:clamp(18px,2.4vw,26px) clamp(18px,2.6vw,28px);
+  background:var(--paper-alt);
+}
+.fontes .fontes__titulo{
+  margin:0 0 .7em;font-family:var(--ui);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+.fontes li + li{margin-top:.55em}
+.fontes a{
+  font-size:15px;line-height:1.45;color:var(--ink);
+  text-decoration:underline;text-underline-offset:3px;
+  text-decoration-color:rgba(181,35,36,.45);
+}
+.fontes a:hover{color:var(--red);text-decoration-color:var(--red)}
+
+/* ---------- 25. Página de colunistas ---------- */
+.colunistas{display:flex;flex-direction:column;gap:clamp(34px,4.5vw,56px)}
+.colunista{
+  display:grid;grid-template-columns:clamp(96px,10vw,140px) minmax(0,1fr);
+  gap:clamp(18px,3vw,36px);align-items:start;
+  padding-top:clamp(26px,3.5vw,42px);border-top:1px solid var(--rule);
+}
+.colunista:first-child{border-top:none;padding-top:0}
+.colunista__foto{
+  width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;
+  border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rule);
+}
+.colunista__area{
+  margin:0 0 .3em;font-family:var(--ui);font-size:11px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red);
+}
+.colunista__nome{font-size:clamp(24px,2.6vw,34px);line-height:1.12;margin:0 0 .4em}
+.colunista__bio{font-size:16px;line-height:1.55;color:var(--grey);margin:0 0 1.3em;max-width:62ch}
+.colunista__bio--vazia{font-style:italic;opacity:.75}
+.colunista__lista{display:flex;flex-direction:column;border-top:1px solid var(--rule-soft)}
+.colunista__lista li{border-bottom:1px solid var(--rule-soft)}
+.colunista__lista a{
+  display:block;padding:11px 0;font-family:var(--display);font-size:17.5px;
+  line-height:1.3;color:var(--ink);transition:color var(--t-fast),padding-left var(--t-fast);
+}
+.colunista__lista a:hover{color:var(--red);padding-left:6px}
+@media (max-width:620px){
+  .colunista{grid-template-columns:1fr;gap:14px}
+  .colunista__foto{width:clamp(96px,28vw,132px)}
+}
+
+/* ============================================================
+   26. AGENDA CULTURAL — cartões de evento e botão VER NO MAPA
+   ============================================================ */
+.evento{
+  max-width:720px;margin:0 auto 3.2rem;padding-bottom:2.4rem;
+  border-bottom:1px solid var(--line);
+}
+.evento:last-of-type{border-bottom:0}
+.evento__foto{margin:0 0 1rem}
+.evento__foto .media{
+  /* sem proporção fixa: cada imagem da agenda tem o seu formato e cortar
+     (ou sobrar faixa clara embaixo) estragava cartaz e foto de galeria */
+  aspect-ratio:auto;margin-bottom:0;border-radius:2px;overflow:hidden;background:none;
+}
+/* retrato muito alto (croqui, cartaz) não pode engolir a página inteira */
+.evento__foto .media{display:flex;justify-content:center}
+.evento__foto .media img{width:auto;max-width:100%;height:auto;max-height:70svh;object-fit:fill}
+.evento__foto img{width:100%;height:auto;display:block}
+.evento__foto figcaption{
+  margin-top:.55rem;font-size:.82rem;line-height:1.45;color:var(--ink-soft);
+}
+.evento__titulo{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.28rem,2.4vw,1.6rem);line-height:1.2;
+  margin:0 0 .5rem;
+}
+.evento__local{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;
+  margin:0 0 .9rem;font-size:.88rem;letter-spacing:.01em;
+}
+.evento__local > span:first-child{font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.evento__data{color:var(--ink-soft)}
+.evento__desc{margin:0 0 .7rem}
+.evento__info{margin:0 0 1rem;font-size:.9rem;color:var(--ink-soft)}
+.evento__mais{margin:0}
+
+/* VER NO MAPA no espírito do FlowButton: as setas deslizam para o mesmo
+   lado e o preenchimento cresce do centro. Cores do site, não as do tema
+   padrão do componente. */
+.mapa{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:inline-flex;align-items:center;gap:0;
+  font-family:var(--ui);font-size:.72rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;
+  color:var(--red);text-decoration:none;
+  border:1px solid currentColor;border-radius:999px;
+  padding:.42em 1.05em;line-height:1;
+  transition:color .45s var(--ease),border-color .45s var(--ease);
+}
+/* o disco que preenche o botão a partir do centro */
+.mapa::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:var(--red);border-radius:inherit;
+  transform:scale(0);transform-origin:center;
+  transition:transform .5s var(--ease);
+}
+.mapa__txt{display:block;transition:transform .45s var(--ease)}
+.mapa__seta{
+  width:.95em;height:.95em;flex:none;
+  fill:none;stroke:currentColor;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;
+  transition:transform .45s var(--ease),opacity .35s var(--ease);
+}
+/* em repouso: só a seta da direita aparece */
+.mapa__seta--entra{width:0;opacity:0;transform:translateX(-.6em)}
+.mapa__seta--sai{margin-left:.5em;opacity:1;transform:none}
+
+.mapa:hover,.mapa:focus-visible{color:var(--paper);border-color:var(--red)}
+.mapa:hover::before,.mapa:focus-visible::before{transform:scale(1)}
+/* no hover a seta da direita sai e a da esquerda entra: as duas correm
+   para o mesmo lado, como no original */
+.mapa:hover .mapa__seta--sai,.mapa:focus-visible .mapa__seta--sai{
+  opacity:0;transform:translateX(.9em);
+}
+.mapa:hover .mapa__seta--entra,.mapa:focus-visible .mapa__seta--entra{
+  width:.95em;opacity:1;transform:translateX(0);margin-right:.5em;
+}
+@media (prefers-reduced-motion:reduce){
+  .mapa,.mapa::before,.mapa__txt,.mapa__seta{transition-duration:.01ms}
+}
+
+.agenda-fim{max-width:720px;margin:0 auto 2rem;padding:0;list-style:none}
+.agenda-fim > li{padding:1.4rem 0;border-top:1px solid var(--line)}
+.agenda-fim h3{
+  font-family:var(--serif);font-size:1.12rem;font-weight:700;margin:0 0 .5rem;line-height:1.25;
+}
+.agenda-fim p{margin:0 0 .6rem}
+.agenda-fim p:last-child{margin-bottom:0}
+@media (max-width:520px){
+  .evento__local{gap:.4rem .55rem}
+}
+
+/* ============================================================
+   27. RESULTADOS DA BUSCA — índice no próprio navegador
+   ============================================================ */
+.search-panel__hint{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.search-panel__hint button{
+  font:inherit;color:var(--ink);background:none;cursor:pointer;
+  border:1px solid var(--rule);border-radius:999px;padding:4px 11px;
+  transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast);
+}
+.search-panel__hint button:hover,.search-panel__hint button:focus-visible{
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+}
+
+.search-resultados{margin-top:18px;max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain}
+.search-contagem,.search-vazio{
+  margin:0 0 10px;font-family:var(--ui);font-size:12.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--grey);
+}
+.search-vazio{text-transform:none;letter-spacing:0;font-size:14px;line-height:1.55;max-width:60ch}
+.search-lista{list-style:none;margin:0;padding:0}
+.search-item{border-top:1px solid var(--rule-soft)}
+.search-item:first-child{border-top:1px solid var(--ink)}
+.search-item a{
+  display:grid;gap:3px;padding:13px 2px;color:inherit;text-decoration:none;
+  transition:background var(--t-fast);
+}
+.search-item a:hover,.search-item a:focus-visible{background:var(--paper-alt-2,rgba(23,23,23,.045))}
+.search-item__tag{
+  font-family:var(--ui);font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--red);
+}
+.search-item__titulo{font-family:var(--serif);font-size:1.08rem;line-height:1.25;font-weight:700}
+.search-item__resumo{font-size:.9rem;line-height:1.5;color:var(--ink-soft);max-width:72ch}
+.search-item__autor{font-family:var(--ui);font-size:12px;color:var(--grey)}
+@media (max-width:640px){
+  .search-resultados{max-height:62svh}
+  .search-item__resumo{display:none}
+}
+
+@media (max-width:640px){
+  /* no celular o "Fechar" caía em cima do botão Buscar */
+  .search-panel__inner{padding-top:50px}
+  .search-panel__close{top:16px}
+}
+
+/* .article-body a vence .mapa na especificidade e trazia de volta a cor
+   e o sublinhado dos links do texto */
+.article-body a.mapa{background-image:none;color:var(--red);text-decoration:none}
+.article-body a.mapa:hover,.article-body a.mapa:focus-visible{color:var(--paper)}
+
+/* capa dos cartões de podcast/multimídia, no mesmo ritmo do ensaio fotográfico */
+.mm__capa{margin-bottom:1.2rem}
+.mm__capa.media{aspect-ratio:16/9}

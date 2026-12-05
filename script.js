@@ -156,16 +156,198 @@
     });
   }
 
+  /* Busca de verdade, no próprio navegador.
+     O índice (busca.json) é gerado junto com as páginas e só é baixado na
+     primeira vez que alguém abre a busca. A consulta é normalizada, reduzida
+     a radicais e expandida por temas, então "eleição" encontra o Mar Vermelho
+     e "IA" encontra a matéria sobre designers. */
   var searchForm = $('#searchForm');
+  var searchResults = $('#searchResults');
+  var searchHint = $('.search-panel__hint');
+  var indice = null;
+  var carregando = null;
+
+  var VAZIAS = (' a o as os um uma de do da dos das em no na nos nas por para pelo pela ' +
+    'com sem sobre entre e ou mas que se como quando onde quem qual quais ja nao sim ' +
+    'muito mais menos tambem ser ter estar foi era sao seu sua ele ela eles elas isso ' +
+    'isto ao aos num numa pra pro apenas ainda depois antes entao assim porque cada ' +
+    'todo toda todos todas outro outra mesmo tao quanto la aqui agora hoje ').split(' ');
+
+  function semAcento(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9\s-]/g, ' ');
+  }
+
+  var SUFIXOS = ['acoes', 'acao', 'mente', 'idade', 'istas', 'ista', 'ismo', 'ores',
+    'oras', 'eiro', 'eira', 'ador', 'ando', 'endo', 'indo', 'ais', 'eis', 'ois',
+    'ns', 'es', 's'];
+
+  function radical(p) {
+    for (var i = 0; i < SUFIXOS.length; i++) {
+      var s = SUFIXOS[i];
+      if (p.length - s.length >= 4 && p.slice(-s.length) === s) return p.slice(0, -s.length);
+    }
+    return p;
+  }
+
+  function termos(txt) {
+    var out = [];
+    var brutos = semAcento(txt).split(/\s+/);
+    for (var i = 0; i < brutos.length; i++) {
+      var bruto = brutos[i];
+      if (!bruto) continue;
+      /* "e-sports" vira e-sports + esports + sports, como no índice */
+      var formas = [bruto];
+      if (bruto.indexOf('-') > -1) {
+        formas.push(bruto.replace(/-/g, ''));
+        formas = formas.concat(bruto.split('-').filter(Boolean));
+      }
+      for (var j = 0; j < formas.length; j++) {
+        var p = formas[j];
+        if (p.length < 2 || VAZIAS.indexOf(p) > -1) continue;
+        out.push(radical(p));
+      }
+    }
+    return out;
+  }
+
+  /* distância de edição até 1: cobre o erro de digitação mais comum */
+  function pertinho(a, b) {
+    if (a === b) return true;
+    var da = a.length - b.length;
+    if (da > 1 || da < -1) return false;
+    var i = 0, j = 0, erros = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++erros > 1) return false;
+      if (a.length > b.length) i++;
+      else if (a.length < b.length) j++;
+      else { i++; j++; }
+    }
+    return erros + (a.length - i) + (b.length - j) <= 1;
+  }
+
+  function carregarIndice() {
+    if (indice) return Promise.resolve(indice);
+    if (carregando) return carregando;
+    carregando = fetch('busca.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { indice = j; return j; });
+    return carregando;
+  }
+
+  function expandir(consulta) {
+    /* cada termo vale 1; os temas relacionados entram valendo bem menos,
+       para ampliar o alcance sem atropelar quem digitou a palavra exata */
+    var pesos = {};
+    consulta.forEach(function (t) { pesos[t] = Math.max(pesos[t] || 0, 1); });
+    if (!indice || !indice.rel) return pesos;
+    indice.rel.forEach(function (grupo) {
+      var radicais = grupo.map(radical);
+      var bateu = radicais.some(function (g) {
+        return consulta.some(function (t) { return g === t || g.indexOf(t) === 0 || t.indexOf(g) === 0; });
+      });
+      if (!bateu) return;
+      radicais.forEach(function (g) { pesos[g] = Math.max(pesos[g] || 0, 0.28); });
+    });
+    return pesos;
+  }
+
+  function buscar(texto) {
+    var consulta = termos(texto);
+    if (!consulta.length) return [];
+    var pesos = expandir(consulta);
+    var chaves = Object.keys(pesos);
+
+    return indice.docs.map(function (doc) {
+      var nota = 0, exatos = 0;
+      chaves.forEach(function (q) {
+        var peso = pesos[q], melhor = 0;
+        for (var tk in doc.p) {
+          var v = 0;
+          if (tk === q) v = doc.p[tk];
+          /* prefixo só a partir de 4 letras e sem esticar demais: senão
+             "mar" casaria com "marques" e bagunçaria a ordem */
+          else if (q.length >= 4 && Math.abs(tk.length - q.length) <= 4 &&
+                   (tk.indexOf(q) === 0 || q.indexOf(tk) === 0)) v = doc.p[tk] * 0.7;
+          else if (q.length >= 5 && pertinho(tk, q)) v = doc.p[tk] * 0.45;
+          if (v > melhor) melhor = v;
+        }
+        if (melhor) {
+          nota += melhor * peso;
+          if (peso === 1) exatos++;
+        }
+      });
+      /* quem cobre mais termos da consulta sobe: evita que uma palavra
+         repetida mil vezes ganhe de um resultado que casa com tudo */
+      if (consulta.length > 1) nota *= 1 + 0.5 * (exatos / consulta.length);
+      return { doc: doc, nota: nota, exatos: exatos };
+    }).filter(function (r) {
+      return r.nota > 0 && (consulta.length === 1 || r.exatos > 0 || r.nota > 18);
+    }).sort(function (a, b) { return b.nota - a.nota; }).slice(0, 12);
+  }
+
+  function escapar(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function pintar(lista, texto) {
+    if (!searchResults) return;
+    if (!lista.length) {
+      searchResults.innerHTML = '<p class="search-vazio">Nada encontrado para <b>' +
+        escapar(texto) + '</b>. Tente um tema mais amplo — cultura, eleições, economia, moda.</p>';
+      return;
+    }
+    var html = '<p class="search-contagem">' + lista.length +
+      (lista.length === 1 ? ' resultado' : ' resultados') + '</p><ul class="search-lista">';
+    lista.forEach(function (r) {
+      var d = r.doc;
+      html += '<li class="search-item"><a href="' + escapar(d.u) + '">' +
+        '<span class="search-item__tag">' + escapar(d.e || d.k) + '</span>' +
+        '<span class="search-item__titulo">' + escapar(d.t) + '</span>' +
+        (d.r ? '<span class="search-item__resumo">' + escapar(d.r) + '…</span>' : '') +
+        (d.a ? '<span class="search-item__autor">' + escapar(d.a) + '</span>' : '') +
+        '</a></li>';
+    });
+    searchResults.innerHTML = html + '</ul>';
+  }
+
+  function rodarBusca() {
+    var texto = searchInput ? searchInput.value.trim() : '';
+    if (!searchResults) return;
+    if (!texto) { searchResults.innerHTML = ''; return; }
+    searchResults.innerHTML = '<p class="search-contagem">Buscando…</p>';
+    carregarIndice().then(function () {
+      pintar(buscar(texto), texto);
+    })['catch'](function () {
+      searchResults.innerHTML = '<p class="search-vazio">Não consegui carregar o índice de busca. Recarregue a página e tente de novo.</p>';
+    });
+  }
+
+  var adiar;
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      clearTimeout(adiar);
+      adiar = setTimeout(rodarBusca, 160);
+    });
+    searchInput.addEventListener('focus', carregarIndice);
+  }
   if (searchForm) {
     searchForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var hint = $('.search-panel__hint');
-      var term = searchInput ? searchInput.value.trim() : '';
-      if (!hint) return;
-      hint.textContent = term
-        ? 'Busca por “' + term + '”: conecte o mecanismo de busca do back-end para exibir resultados.'
-        : 'Digite um termo para buscar.';
+      clearTimeout(adiar);
+      rodarBusca();
+    });
+  }
+  if (searchHint) {
+    searchHint.addEventListener('click', function (e) {
+      var alvo = e.target.closest('[data-busca]');
+      if (!alvo || !searchInput) return;
+      searchInput.value = alvo.getAttribute('data-busca');
+      rodarBusca();
+      searchInput.focus();
     });
   }
 

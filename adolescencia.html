@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Como pensa um adolescente?",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Igor Avilla" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Igor Avilla" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Tendências"
 }
 </script>
@@ -60,7 +60,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -69,7 +69,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -78,7 +77,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -87,7 +85,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -96,7 +94,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -105,7 +102,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -114,7 +111,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -142,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -155,49 +153,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -245,7 +240,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/adolescencia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/adolescencia/capa-400.jpg 400w, assets/adolescencia/capa-800.jpg 800w, assets/adolescencia/capa-1200.jpg 1200w, assets/adolescencia/capa.jpg 1600w" height="900" width="1600" alt="Aquiles, 16 anos, durante a entrevista com estudantes de Psicologia" fetchpriority="high" decoding="async">
+          <img src="assets/adolescencia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/adolescencia/capa-400.jpg 400w, assets/adolescencia/capa-1200.jpg 1200w, assets/adolescencia/capa.jpg 1600w" height="900" width="1600" alt="Aquiles, 16 anos, durante a entrevista com estudantes de Psicologia" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Aquiles é entrevistado por estudantes de Psicologia da UNICID.</b> Foto: NovaArt.</figcaption>
       </figure>
@@ -267,7 +262,7 @@
       <p>Os gostos pessoais também ajudam a contar a história de quem somos. Ao falar sobre suas preferências musicais, Aquiles reconhece a influência da família e dos amigos na construção de sua identidade. Enquanto a mãe tinha o hábito de ouvir MPB e rock dos anos 1970, foram as amizades que o aproximaram de outros estilos e artistas, como MF DOOM e Kanye West.</p>
 
       <figure class="figure figure--retrato">
-        <div class="media"><img src="assets/adolescencia/mf-doom.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 32vw, 460px" srcset="assets/adolescencia/mf-doom-400.jpg 400w, assets/adolescencia/mf-doom-800.jpg 800w, assets/adolescencia/mf-doom.jpg 1200w" height="1200" width="1200" alt="Arte com a capa do disco Mm.. Food, do rapper MF DOOM, ao lado de fones de ouvido" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/adolescencia/mf-doom.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 32vw, 460px" srcset="assets/adolescencia/mf-doom-400.jpg 400w, assets/adolescencia/mf-doom.jpg 1200w" height="1200" width="1200" alt="Arte com a capa do disco Mm.. Food, do rapper MF DOOM, ao lado de fones de ouvido" loading="lazy" decoding="async"></div>
         <figcaption>Arte com a capa do disco <i>Mm.. Food?</i>, do rapper MF DOOM. <b>Arte: NovaArt</b></figcaption>
       </figure>
 
@@ -309,7 +304,7 @@
       <p>A percepção do adolescente encontra paralelo na TIC Kids Online Brasil 2024, pesquisa realizada pelo Centro Regional de Estudos para o Desenvolvimento da Sociedade da Informação (Cetic.br). O levantamento identificou que 93% da população brasileira entre 9 e 17 anos utiliza a internet, o equivalente a aproximadamente 24,5 milhões de pessoas.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/adolescencia/dados-redes.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/adolescencia/dados-redes-400.jpg 400w, assets/adolescencia/dados-redes-800.jpg 800w, assets/adolescencia/dados-redes-1200.jpg 1200w, assets/adolescencia/dados-redes.jpg 1600w" height="900" width="1600" alt="Arte com os dados: 71% acessam o WhatsApp, 66% o YouTube, 60% o Instagram e 50% o TikTok" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/adolescencia/dados-redes.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/adolescencia/dados-redes-400.jpg 400w, assets/adolescencia/dados-redes-1200.jpg 1200w, assets/adolescencia/dados-redes.jpg 1600w" height="900" width="1600" alt="Arte com os dados: 71% acessam o WhatsApp, 66% o YouTube, 60% o Instagram e 50% o TikTok" loading="lazy" decoding="async"></div>
         <figcaption>Plataformas mais acessadas por brasileiros de 9 a 17 anos. <b>Fonte: TIC Kids Online Brasil 2024 / Cetic.br</b></figcaption>
       </figure>
 
@@ -391,7 +386,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="a-pressa-da-noticia.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-800.jpg 800w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/pressa-noticia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/pressa-noticia/capa-400.jpg 400w, assets/pressa-noticia/capa-1200.jpg 1200w, assets/pressa-noticia/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Tendências</p>
           <h3 class="card__title"><a href="a-pressa-da-noticia.html">A pressa da notícia</a></h3>
@@ -399,7 +394,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="cinema-nacional.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cinema-nacional/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cinema-nacional/capa-400.jpg 400w, assets/cinema-nacional/capa-800.jpg 800w, assets/cinema-nacional/capa-1200.jpg 1200w, assets/cinema-nacional/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/cinema-nacional/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cinema-nacional/capa-400.jpg 400w, assets/cinema-nacional/capa-1200.jpg 1200w, assets/cinema-nacional/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h3 class="card__title"><a href="cinema-nacional.html">Os desafios do cinema nacional</a></h3>
@@ -407,7 +402,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h3 class="card__title"><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></h3>

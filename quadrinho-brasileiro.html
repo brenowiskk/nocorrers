@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Os caminhos do quadrinho brasileiro",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Pedro Marques Lopes" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Pedro Marques Lopes" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Arte"
 }
 </script>
@@ -60,7 +60,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -69,7 +69,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -78,7 +77,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -87,7 +85,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -96,7 +94,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -105,7 +102,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -114,7 +111,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -142,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -155,49 +153,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -245,7 +240,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-800.jpg 800w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="Público circulando entre as mesas de expositores na feira Ogra" fetchpriority="high" decoding="async">
+          <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="Público circulando entre as mesas de expositores na feira Ogra" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>A Feira Ogra se torna cada vez mais um evento pilar do quadrinho brasileiro.</b> Foto: divulgação / Ugra Press.</figcaption>
       </figure>
@@ -267,7 +262,7 @@
       <p>Para Atópico, a escolha editorial do material físico faz parte do que a história pretende dizer. Ele relata ter comprado uma impressora com a namorada, Lara, para produzir suas publicações. Em um dos projetos, referências ao skate aparecem no uso de fita adesiva e na relação com a fotografia, métodos de guerrilha do audiovisual do skate. Papel, impressão e acabamento participam da linguagem, em vez de serem decisões tomadas somente depois de o desenho ficar pronto.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/quadrinho/atopico-tv.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/atopico-tv-400.jpg 400w, assets/quadrinho/atopico-tv-800.jpg 800w, assets/quadrinho/atopico-tv-1200.jpg 1200w, assets/quadrinho/atopico-tv.jpg 1600w" width="1600" height="1067" alt="Atópico lê um gibi sentado ao lado de uma TV de tubo antiga" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/quadrinho/atopico-tv.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/atopico-tv-400.jpg 400w, assets/quadrinho/atopico-tv-1200.jpg 1200w, assets/quadrinho/atopico-tv.jpg 1600w" width="1600" height="1067" alt="Atópico lê um gibi sentado ao lado de uma TV de tubo antiga" loading="lazy" decoding="async"></div>
         <figcaption>Atópico é conhecido no circuito pelo seu célebre personagem Fernandinho Cara de Bebê. Hoje, publica <i>Aquamarine</i> em cores. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
       </figure>
 
@@ -292,8 +287,8 @@
 
       <figure class="figrow">
         <div class="figrow__grid">
-          <div><img src="assets/quadrinho/benson-desenha.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/benson-desenha-400.jpg 400w, assets/quadrinho/benson-desenha-800.jpg 800w, assets/quadrinho/benson-desenha-1200.jpg 1200w, assets/quadrinho/benson-desenha.jpg 1600w" width="1600" height="1067" alt="Benson Chin desenha sobre a mesa de trabalho, em ambiente com pouca luz" loading="lazy" decoding="async"></div>
-          <div><img src="assets/quadrinho/benson-arte-final.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/benson-arte-final-400.jpg 400w, assets/quadrinho/benson-arte-final-800.jpg 800w, assets/quadrinho/benson-arte-final-1200.jpg 1200w, assets/quadrinho/benson-arte-final.jpg 1600w" width="1600" height="1067" alt="Mãos arte-finalizando a nanquim uma página de Mutantes Shaolin" loading="lazy" decoding="async"></div>
+          <div><img src="assets/quadrinho/benson-desenha.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/benson-desenha-400.jpg 400w, assets/quadrinho/benson-desenha-1200.jpg 1200w, assets/quadrinho/benson-desenha.jpg 1600w" width="1600" height="1067" alt="Benson Chin desenha sobre a mesa de trabalho, em ambiente com pouca luz" loading="lazy" decoding="async"></div>
+          <div><img src="assets/quadrinho/benson-arte-final.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/benson-arte-final-400.jpg 400w, assets/quadrinho/benson-arte-final-1200.jpg 1200w, assets/quadrinho/benson-arte-final.jpg 1600w" width="1600" height="1067" alt="Mãos arte-finalizando a nanquim uma página de Mutantes Shaolin" loading="lazy" decoding="async"></div>
         </div>
         <figcaption><i>Mutantes Shaolin</i> #1 teve sua tiragem esgotada. Recentemente, ganhou uma reimpressão com capa especial ilustrada por diversos outros quadrinistas. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
       </figure>
@@ -314,8 +309,8 @@
 
       <figure class="figrow figrow--duplo">
         <div class="figrow__grid">
-          <div><img src="assets/quadrinho/lorandi.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/lorandi-400.jpg 400w, assets/quadrinho/lorandi-800.jpg 800w, assets/quadrinho/lorandi-1200.jpg 1200w, assets/quadrinho/lorandi.jpg 1600w" width="1600" height="2400" alt="Guilherme Lorandi sentado de pernas cruzadas, com camiseta estampada" loading="lazy" decoding="async"></div>
-          <div><img src="assets/quadrinho/monstra-porta.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/monstra-porta-400.jpg 400w, assets/quadrinho/monstra-porta-800.jpg 800w, assets/quadrinho/monstra-porta-1200.jpg 1200w, assets/quadrinho/monstra-porta.jpg 1600w" width="1600" height="2400" alt="Porta vermelha da Loja Monstra coberta de adesivos de personagens" loading="lazy" decoding="async"></div>
+          <div><img src="assets/quadrinho/lorandi.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/lorandi-400.jpg 400w, assets/quadrinho/lorandi-1200.jpg 1200w, assets/quadrinho/lorandi.jpg 1600w" width="1600" height="2400" alt="Guilherme Lorandi sentado de pernas cruzadas, com camiseta estampada" loading="lazy" decoding="async"></div>
+          <div><img src="assets/quadrinho/monstra-porta.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/monstra-porta-400.jpg 400w, assets/quadrinho/monstra-porta-1200.jpg 1200w, assets/quadrinho/monstra-porta.jpg 1600w" width="1600" height="2400" alt="Porta vermelha da Loja Monstra coberta de adesivos de personagens" loading="lazy" decoding="async"></div>
         </div>
         <figcaption>A Loja Monstra é uma “continuação espiritual” da Gibiteria, antiga <i>comic shop</i> que ocupava o mesmo ponto antes de Guilherme assumir. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
       </figure>
@@ -338,7 +333,7 @@
       </blockquote>
 
       <figure class="figure">
-        <div class="media"><img src="assets/quadrinho/caixas-hq.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/caixas-hq-400.jpg 400w, assets/quadrinho/caixas-hq-800.jpg 800w, assets/quadrinho/caixas-hq-1200.jpg 1200w, assets/quadrinho/caixas-hq.jpg 1600w" width="1600" height="1067" alt="Caixas de papelão no chão, cheias de gibis e zines organizados em pé" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/quadrinho/caixas-hq.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/quadrinho/caixas-hq-400.jpg 400w, assets/quadrinho/caixas-hq-1200.jpg 1200w, assets/quadrinho/caixas-hq.jpg 1600w" width="1600" height="1067" alt="Caixas de papelão no chão, cheias de gibis e zines organizados em pé" loading="lazy" decoding="async"></div>
         <figcaption><b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
       </figure>
 
@@ -378,73 +373,73 @@
           <ul class="carousel__track" data-carousel-track>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/01-400.jpg 400w, assets/quadrinho/carrossel/01-800.jpg 800w, assets/quadrinho/carrossel/01-1200.jpg 1200w, assets/quadrinho/carrossel/01.jpg 1600w" alt="Páginas internas de Mutantes Shaolin abertas sobre a mesa, em cores saturadas" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/01-400.jpg 400w, assets/quadrinho/carrossel/01-1200.jpg 1200w, assets/quadrinho/carrossel/01.jpg 1600w" alt="Páginas internas de Mutantes Shaolin abertas sobre a mesa, em cores saturadas" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Em <i>Mutantes Shaolin</i>, o quadrinista Benson Chin mistura estética de artes marciais, energia nuclear e imaginário dos anos 1990 em um mundo devastado, com publicação da editora Monstra.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/02-400.jpg 400w, assets/quadrinho/carrossel/02-800.jpg 800w, assets/quadrinho/carrossel/02-1200.jpg 1200w, assets/quadrinho/carrossel/02.jpg 1600w" alt="Três edições de Mutantes Shaolin dispostas lado a lado sobre a mesa" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/02-400.jpg 400w, assets/quadrinho/carrossel/02-1200.jpg 1200w, assets/quadrinho/carrossel/02.jpg 1600w" alt="Três edições de Mutantes Shaolin dispostas lado a lado sobre a mesa" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Planejada originalmente em oito partes pela Monstra, <i>Mutantes Shaolin</i> aposta em cores saturadas e ritmo de ação para revisitar o clima das revistas de banca e dos videogames clássicos.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/03-400.jpg 400w, assets/quadrinho/carrossel/03-800.jpg 800w, assets/quadrinho/carrossel/03-1200.jpg 1200w, assets/quadrinho/carrossel/03.jpg 1600w" alt="Capa do quadrinho Bar, do coletivo Miolo Frito, em rosa e azul" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/03-400.jpg 400w, assets/quadrinho/carrossel/03-1200.jpg 1200w, assets/quadrinho/carrossel/03.jpg 1600w" alt="Capa do quadrinho Bar, do coletivo Miolo Frito, em rosa e azul" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>O coletivo Miolo Frito leva para <i>Bar</i> o ambiente de boteco como espaço de conversa, escuta e respiro, em um volume em preto e branco que privilegia o traço direto e a atmosfera de convivência.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/04-400.jpg 400w, assets/quadrinho/carrossel/04-800.jpg 800w, assets/quadrinho/carrossel/04-1200.jpg 1200w, assets/quadrinho/carrossel/04.jpg 1600w" alt="Pilha de quadrinhos vista de lado, com as lombadas de Know-Haole, Diomedes e Chapa Quente à mostra" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/04-400.jpg 400w, assets/quadrinho/carrossel/04-1200.jpg 1200w, assets/quadrinho/carrossel/04.jpg 1600w" alt="Pilha de quadrinhos vista de lado, com as lombadas de Know-Haole, Diomedes e Chapa Quente à mostra" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Entre lombadas de editoras independentes e edições autorais, o encontro de títulos de nomes como André Kitagawa, Diego Gerlach e Lourenço Mutarelli evidencia a diversidade de formatos e vozes do quadrinho brasileiro contemporâneo.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/05-400.jpg 400w, assets/quadrinho/carrossel/05-800.jpg 800w, assets/quadrinho/carrossel/05-1200.jpg 1200w, assets/quadrinho/carrossel/05.jpg 1600w" alt="Capa de Know-Haole: Completão, de Diego Gerlach" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/05-400.jpg 400w, assets/quadrinho/carrossel/05-1200.jpg 1200w, assets/quadrinho/carrossel/05.jpg 1600w" alt="Capa de Know-Haole: Completão, de Diego Gerlach" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption><i>Know-Haole: Completão</i> reúne a fase de fanzines produzidos por Diego Gerlach entre 2012 e 2018, preservando a energia contracultural e o humor corrosivo que marcaram a circulação independente das obras.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/06-400.jpg 400w, assets/quadrinho/carrossel/06-800.jpg 800w, assets/quadrinho/carrossel/06-1200.jpg 1200w, assets/quadrinho/carrossel/06.jpg 1600w" alt="Páginas internas de Bar abertas, com quadrinhos desenhados em azul" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/06-400.jpg 400w, assets/quadrinho/carrossel/06-1200.jpg 1200w, assets/quadrinho/carrossel/06.jpg 1600w" alt="Páginas internas de Bar abertas, com quadrinhos desenhados em azul" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Nas páginas internas de <i>Bar</i>, o coletivo Miolo Frito explora a economia do diálogo e a ironia cotidiana em cenas que transitam entre o prosaico e o absurdo.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/07-400.jpg 400w, assets/quadrinho/carrossel/07-800.jpg 800w, assets/quadrinho/carrossel/07-1200.jpg 1200w, assets/quadrinho/carrossel/07.jpg 1600w" alt="Capa de Diomedes: a trilogia do acidente, de Lourenço Mutarelli" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/07-400.jpg 400w, assets/quadrinho/carrossel/07-1200.jpg 1200w, assets/quadrinho/carrossel/07.jpg 1600w" alt="Capa de Diomedes: a trilogia do acidente, de Lourenço Mutarelli" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Clássico do quadrinho adulto nacional, o detetive Diomedes, criado por Lourenço Mutarelli entre o fim dos anos 1990 e o início dos 2000, ganha leitura renovada na reunião de sua trilogia inicial.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/08-400.jpg 400w, assets/quadrinho/carrossel/08-800.jpg 800w, assets/quadrinho/carrossel/08-1200.jpg 1200w, assets/quadrinho/carrossel/08.jpg 1600w" alt="Várias edições de No Meio Fio, de Gustavo Magalhães, espalhadas sobre a mesa" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/08-400.jpg 400w, assets/quadrinho/carrossel/08-1200.jpg 1200w, assets/quadrinho/carrossel/08.jpg 1600w" alt="Várias edições de No Meio Fio, de Gustavo Magalhães, espalhadas sobre a mesa" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Em <i>No Meio Fio</i>, Gustavo Magalhães constrói uma crônica afetiva sobre crescer no interior, trabalhando com memória, tédio e pequenas descobertas ao longo das edições.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/09.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/09-400.jpg 400w, assets/quadrinho/carrossel/09-800.jpg 800w, assets/quadrinho/carrossel/09-1200.jpg 1200w, assets/quadrinho/carrossel/09.jpg 1600w" alt="Páginas internas de No Meio Fio abertas, com tirinhas e quadros curtos" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/09.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/09-400.jpg 400w, assets/quadrinho/carrossel/09-1200.jpg 1200w, assets/quadrinho/carrossel/09.jpg 1600w" alt="Páginas internas de No Meio Fio abertas, com tirinhas e quadros curtos" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>A alternância entre tirinhas, quadros curtos e cenas do dia a dia dá o tom de <i>No Meio Fio</i>, de Gustavo Magalhães, apoiando-se em uma narrativa enxuta e próxima da experiência comum.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/10.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/10-400.jpg 400w, assets/quadrinho/carrossel/10-800.jpg 800w, assets/quadrinho/carrossel/10-1200.jpg 1200w, assets/quadrinho/carrossel/10.jpg 1600w" alt="Os zines Aquemarine Regresso e Solstício de Verão sobre edições de No Meio Fio" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/10.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/10-400.jpg 400w, assets/quadrinho/carrossel/10-1200.jpg 1200w, assets/quadrinho/carrossel/10.jpg 1600w" alt="Os zines Aquemarine Regresso e Solstício de Verão sobre edições de No Meio Fio" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>Zines e publicações de tiragem reduzida — como <i>Aquemarine Regresso</i> e <i>Solstício de Verão</i> — mostram a vitalidade do circuito alternativo ao lado de séries como <i>No Meio Fio</i>.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 11 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/11.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/11-400.jpg 400w, assets/quadrinho/carrossel/11-800.jpg 800w, assets/quadrinho/carrossel/11-1200.jpg 1200w, assets/quadrinho/carrossel/11.jpg 1600w" alt="Páginas internas em cores com cenas de skate do personagem Fernandinho Cara de Bebê" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/11.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/11-400.jpg 400w, assets/quadrinho/carrossel/11-1200.jpg 1200w, assets/quadrinho/carrossel/11.jpg 1600w" alt="Páginas internas em cores com cenas de skate do personagem Fernandinho Cara de Bebê" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption><i>Fernandinho Cara de Bebê</i> é o personagem favorito do próprio autor. Dentre as características da obra, o skate é um elemento que ganha destaque.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 12 de 12">
             <figure class="carousel__figure">
-              <img src="assets/quadrinho/carrossel/12.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/12-400.jpg 400w, assets/quadrinho/carrossel/12-800.jpg 800w, assets/quadrinho/carrossel/12-1200.jpg 1200w, assets/quadrinho/carrossel/12.jpg 1600w" alt="Mãos seguram aberto um exemplar do Detetive Diomedes, em preto e branco" width="1600" height="1067" loading="lazy" decoding="async">
+              <img src="assets/quadrinho/carrossel/12.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/quadrinho/carrossel/12-400.jpg 400w, assets/quadrinho/carrossel/12-1200.jpg 1200w, assets/quadrinho/carrossel/12.jpg 1600w" alt="Mãos seguram aberto um exemplar do Detetive Diomedes, em preto e branco" width="1600" height="1067" loading="lazy" decoding="async">
               <figcaption>O <i>Detetive Diomedes</i> marcou o nome de Lourenço Mutarelli como incontornável do quadrinho nacional. Com o passar do tempo, a trilogia se tornou um clássico cult.</figcaption>
             </figure>
           </li>
@@ -504,7 +499,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-800.jpg 800w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte · Podcast</p>
           <h3 class="card__title"><a href="podcast-mutantes-shaolin.html">Benson Chin repensa a produção independente em Mutantes Shaolin</a></h3>
@@ -512,7 +507,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="mulheres-no-futebol.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-800.jpg 800w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”</a></h3>
@@ -520,7 +515,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-800.jpg 800w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="futebol-americano.html">Além da bola redonda</a></h3>

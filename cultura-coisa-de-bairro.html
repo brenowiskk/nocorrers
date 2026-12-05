@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Cultura também é coisa de bairro",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Guilherme Chagas" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Guilherme Chagas" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Direitos"
 }
 </script>
@@ -60,7 +60,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -69,7 +69,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -78,7 +77,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -87,7 +85,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -96,7 +94,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -105,7 +102,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -114,7 +111,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -142,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -155,49 +153,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -247,7 +242,7 @@
         <div class="media">
           <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="Fachada da Ocupação Cultural Mateus Santos, em Ermelino Matarazzo" fetchpriority="high" decoding="async">
         </div>
-        <figcaption><b>A fachada da Ocupação Cultural Mateus Santos.</b> Foto: Guilherme Chagas / NovaArt.</figcaption>
+        <figcaption><b>A fachada da Ocupação Cultural Mateus Santos.</b> Foto: arquivo da companhia.</figcaption>
       </figure>
     </div>
   </header>
@@ -272,8 +267,8 @@
       <p>Dessa vez, sua participação envolvia fotografia, produção de eventos e administração das redes sociais. A aproximação aconteceu entre o fim de 2022 e 2023, período em que também houve uma ruptura com a antiga gestão. O processo levou à formação de uma nova equipe, que atualmente é composta por quatro mulheres: Melissa Flor, Ruthe Rabelo, Jéssica Oliveira e Estefani Moura.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/cultura-bairro/organizadoras.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/organizadoras-400.jpg 400w, assets/cultura-bairro/organizadoras-800.jpg 800w, assets/cultura-bairro/organizadoras.jpg 1080w" height="622" width="1080" alt="Jéssica Oliveira, Melissa Flor, Ruthe Rabelo e Estefani Moura na Festa Literária do Cangaíba" loading="lazy" decoding="async"></div>
-        <figcaption>Jéssica Oliveira (à esquerda), Melissa Flor, Ruthe Rabelo e Estefani Moura (à direita) na Festa Literária do Cangaíba. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+        <div class="media"><img src="assets/cultura-bairro/organizadoras.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/organizadoras-400.jpg 400w, assets/cultura-bairro/organizadoras.jpg 1080w" height="622" width="1080" alt="Jéssica Oliveira, Melissa Flor, Ruthe Rabelo e Estefani Moura na Festa Literária do Cangaíba" loading="lazy" decoding="async"></div>
+        <figcaption>Jéssica Oliveira (à esquerda), Melissa Flor, Ruthe Rabelo e Estefani Moura (à direita) na Festa Literária do Cangaíba. <b>Foto: arquivo da companhia</b></figcaption>
       </figure>
 
       <p>A mudança não aconteceu de maneira planejada. Melissa conta que acabou assumindo responsabilidades de forma inesperada, em meio às dificuldades para manter o prédio e garantir a continuidade das atividades. Ainda assim, sua relação com projetos sociais e coletivos culturais foi um dos motivos para permanecer.</p>
@@ -290,7 +285,7 @@
 
       <p>A história das duas organizadoras ajuda a entender por que a presença de espaços culturais nos bairros é tão importante. Quando atividades artísticas estão próximas da população, o acesso deixa de depender exclusivamente de viagens até outras regiões da cidade. Além de reduzir o tempo e os custos de deslocamento, esses locais permitem que os moradores conheçam e participem da produção cultural do próprio território.</p>
 
-      <p>A distribuição dos equipamentos culturais em São Paulo, porém, ainda apresenta desigualdades. Uma reportagem do Jornal da USP, publicada em agosto de 2026 com base no Mapa da Desigualdade 2025, aponta que 24 distritos da capital não contam com nenhum equipamento público de cultura. Segundo o levantamento, a maior parte deles está nas periferias, principalmente nas zonas sul e leste.</p>
+      <p>A distribuição dos equipamentos culturais em São Paulo, porém, ainda apresenta desigualdades. <a class="link-fonte" href="https://jornal.usp.br/atualidades/mapa-da-desigualdade-2025-mostra-abismo-entre-centro-e-periferia/" target="_blank" rel="noopener">Uma reportagem do Jornal da USP, publicada em agosto de 2026 com base no Mapa da Desigualdade 2025, aponta que 24 distritos da capital não contam com nenhum equipamento público de cultura. Segundo o levantamento, a maior parte deles está nas periferias, principalmente nas zonas sul e leste.</a></p>
 
       <p>O mesmo levantamento destaca que bairros de maior renda concentram mais equipamentos públicos e privados voltados à arte e ao entretenimento. Na prática, isso significa que parte da população precisa gastar mais tempo e dinheiro para participar de atividades culturais que poderiam estar disponíveis perto de casa.</p>
 
@@ -312,13 +307,13 @@
       <p>Atualmente, a Ocupação Cultural Mateus Santos recebe atividades para diferentes faixas etárias. Entre as oficinas oferecidas estão aulas de flauta, violão, pandeiro, cavaquinho e contrabaixo, além de capoeira e dança cigana. A programação também inclui saraus, encontros literários e eventos organizados por artistas e coletivos que procuram o espaço para desenvolver seus próprios projetos.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/cultura-bairro/danca-cigana.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/danca-cigana-400.jpg 400w, assets/cultura-bairro/danca-cigana-800.jpg 800w, assets/cultura-bairro/danca-cigana.jpg 1080w" height="675" width="1080" alt="Grupo reunido na oficina de dança cigana da ocupação" loading="lazy" decoding="async"></div>
-        <figcaption>Grupo da oficina de dança cigana. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+        <div class="media"><img src="assets/cultura-bairro/danca-cigana.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/danca-cigana-400.jpg 400w, assets/cultura-bairro/danca-cigana.jpg 1080w" height="675" width="1080" alt="Grupo reunido na oficina de dança cigana da ocupação" loading="lazy" decoding="async"></div>
+        <figcaption>Grupo da oficina de dança cigana. <b>Foto: arquivo da companhia</b></figcaption>
       </figure>
 
       <p>A proposta é manter as portas abertas para diferentes manifestações. Segundo as organizadoras, grupos externos podem utilizar a estrutura para realizar atividades. Em contrapartida, existe uma troca: os coletivos também ajudam a manter o local funcionando. Os livros disponíveis na ocupação, por exemplo, chegam por meio de doações e podem ser levados pelos frequentadores mediante registro, facilitando o acesso à leitura e permitindo que o acervo circule entre os moradores.</p>
 
-      <p>Outro ponto importante para a atual gestão é fazer com que o espaço seja acolhedor para mulheres e pessoas LGBTQIA+. Ruthe conta que, anteriormente, o ambiente tinha uma presença predominantemente masculina, muito associada à cultura do rap e do skate. Com a mudança na gestão, uma das preocupações passou a ser a construção de um local no qual diferentes públicos se sintam confortáveis.</p>
+      <p>Outro ponto importante para a atual gestão é fazer com que o espaço seja acolhedor para mulheres e pessoas LGBTQIA+. Ruthe conta que, anteriormente, o ambiente tinha uma presença predominantemente masculina, muito associada à <a class="link-fonte" href="favela-vive-ou-sobrevive.html">cultura do rap e do skate.</a> Com a mudança na gestão, uma das preocupações passou a ser a construção de um local no qual diferentes públicos se sintam confortáveis.</p>
 
       <blockquote class="pullquote">
         <p>“O nosso maior objetivo sempre foi mesmo gerar um acolhimento, gerar uma mudança de cara.”</p>
@@ -345,8 +340,8 @@
       </blockquote>
 
       <figure class="figure">
-        <div class="media"><img src="assets/cultura-bairro/samba.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/samba-400.jpg 400w, assets/cultura-bairro/samba-800.jpg 800w, assets/cultura-bairro/samba.jpg 1080w" height="675" width="1080" alt="Grupo Samba em Tempo tocando na Ocupação Cultural" loading="lazy" decoding="async"></div>
-        <figcaption>O grupo Samba em Tempo presente na Ocupação Cultural. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+        <div class="media"><img src="assets/cultura-bairro/samba.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/cultura-bairro/samba-400.jpg 400w, assets/cultura-bairro/samba.jpg 1080w" height="675" width="1080" alt="Grupo Samba em Tempo tocando na Ocupação Cultural" loading="lazy" decoding="async"></div>
+        <figcaption>O grupo Samba em Tempo presente na Ocupação Cultural. <b>Foto: arquivo da companhia</b></figcaption>
       </figure>
 
       <p>A importância de manter esses locais também aparece quando se fala sobre o risco de fechamento de ocupações culturais. As organizadoras acompanham com preocupação as dificuldades enfrentadas por outros espaços da cidade e entendem que a existência de um prédio não garante, por si só, a continuidade de um movimento cultural.</p>
@@ -379,7 +374,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="houston-sao-paulo.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-800.jpg 800w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></h3>
@@ -387,7 +382,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="ia-designers.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-800.jpg 800w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1263w" height="734" width="1263" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="ia-designers.html">IA desafia o espaço dos designers</a></h3>
@@ -395,7 +390,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>

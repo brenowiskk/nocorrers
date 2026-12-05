@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Benson Chin tira figurantes do fundo da cena e repensa a produção independente em Mutantes Shaolin",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Pedro Marques Lopes" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Pedro Marques Lopes" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "description": "Em conversa com o NovaArt, o quadrinista Benson Chin fala sobre os bastidores da publicação independente, a parceria com a editora Monstra e o desafio de equilibrar a criação autoral com o trabalho na publicidade.",
   "articleSection": "Arte"
 }
@@ -61,7 +61,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -70,7 +70,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -79,7 +78,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -88,7 +86,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -97,7 +95,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -106,7 +103,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -115,7 +112,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -143,7 +140,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -156,49 +154,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -246,7 +241,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-800.jpg 800w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="Benson Chin sorri enquanto folheia um exemplar de Mutantes Shaolin em seu estúdio" fetchpriority="high" decoding="async">
+          <img src="assets/podcast-benson/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/podcast-benson/capa-400.jpg 400w, assets/podcast-benson/capa-1200.jpg 1200w, assets/podcast-benson/capa.jpg 1600w" height="1066" width="1600" alt="Benson Chin sorri enquanto folheia um exemplar de Mutantes Shaolin em seu estúdio" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Benson Chin folheia um exemplar de <i>Mutantes Shaolin</i> em seu estúdio.</b> Foto: Pedro Marques / NovaArt.</figcaption>
       </figure>
@@ -289,49 +284,49 @@
           <ul class="carousel__track" data-carousel-track>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-01-400.jpg 400w, assets/podcast-benson/foto-01-800.jpg 800w, assets/podcast-benson/foto-01-1200.jpg 1200w, assets/podcast-benson/foto-01.jpg 1500w" height="1000" width="1500" alt="Mesa de trabalho de Benson Chin, com arte, canetas e óculos amarelos" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-01-400.jpg 400w, assets/podcast-benson/foto-01-1200.jpg 1200w, assets/podcast-benson/foto-01.jpg 1500w" height="1000" width="1500" alt="Mesa de trabalho de Benson Chin, com arte, canetas e óculos amarelos" loading="lazy" decoding="async">
               <figcaption>A mesa de trabalho, entre originais, canetas e referências.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-02-400.jpg 400w, assets/podcast-benson/foto-02-800.jpg 800w, assets/podcast-benson/foto-02-1200.jpg 1200w, assets/podcast-benson/foto-02.jpg 1500w" height="1000" width="1500" alt="Benson Chin desenhando sobre a prancha, visto por cima do ombro" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-02-400.jpg 400w, assets/podcast-benson/foto-02-1200.jpg 1200w, assets/podcast-benson/foto-02.jpg 1500w" height="1000" width="1500" alt="Benson Chin desenhando sobre a prancha, visto por cima do ombro" loading="lazy" decoding="async">
               <figcaption>O traço nasce à mão, sobre a prancha.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-03-400.jpg 400w, assets/podcast-benson/foto-03-800.jpg 800w, assets/podcast-benson/foto-03-1200.jpg 1200w, assets/podcast-benson/foto-03.jpg 1500w" height="1000" width="1500" alt="Detalhe das mãos de Benson Chin finalizando uma página a nanquim" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-03-400.jpg 400w, assets/podcast-benson/foto-03-1200.jpg 1200w, assets/podcast-benson/foto-03.jpg 1500w" height="1000" width="1500" alt="Detalhe das mãos de Benson Chin finalizando uma página a nanquim" loading="lazy" decoding="async">
               <figcaption>Detalhe da arte-final a nanquim.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-04-400.jpg 400w, assets/podcast-benson/foto-04-800.jpg 800w, assets/podcast-benson/foto-04-1200.jpg 1200w, assets/podcast-benson/foto-04.jpg 1500w" height="1000" width="1500" alt="Benson Chin concentrado sob a luminária do estúdio" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-04-400.jpg 400w, assets/podcast-benson/foto-04-1200.jpg 1200w, assets/podcast-benson/foto-04.jpg 1500w" height="1000" width="1500" alt="Benson Chin concentrado sob a luminária do estúdio" loading="lazy" decoding="async">
               <figcaption>No estúdio, sob a luminária.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-05-400.jpg 400w, assets/podcast-benson/foto-05-800.jpg 800w, assets/podcast-benson/foto-05-1200.jpg 1200w, assets/podcast-benson/foto-05.jpg 1500w" height="1000" width="1500" alt="Página finalizada de Mutantes Shaolin sobre a mesa" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-05-400.jpg 400w, assets/podcast-benson/foto-05-1200.jpg 1200w, assets/podcast-benson/foto-05.jpg 1500w" height="1000" width="1500" alt="Página finalizada de Mutantes Shaolin sobre a mesa" loading="lazy" decoding="async">
               <figcaption>Uma página finalizada de <i>Mutantes Shaolin</i>.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-06-400.jpg 400w, assets/podcast-benson/foto-06-800.jpg 800w, assets/podcast-benson/foto-06-1200.jpg 1200w, assets/podcast-benson/foto-06.jpg 1500w" height="2250" width="1500" alt="Caderno de desenho coberto de adesivos" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-06-400.jpg 400w, assets/podcast-benson/foto-06-1200.jpg 1200w, assets/podcast-benson/foto-06.jpg 1500w" height="2250" width="1500" alt="Caderno de desenho coberto de adesivos" loading="lazy" decoding="async">
               <figcaption>O caderno de trabalho, coberto de adesivos.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-07-400.jpg 400w, assets/podcast-benson/foto-07-800.jpg 800w, assets/podcast-benson/foto-07-1200.jpg 1200w, assets/podcast-benson/foto-07.jpg 1500w" height="2250" width="1500" alt="Objeto de arte pintado à mão, com motivos de máscara" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-07-400.jpg 400w, assets/podcast-benson/foto-07-1200.jpg 1200w, assets/podcast-benson/foto-07.jpg 1500w" height="2250" width="1500" alt="Objeto de arte pintado à mão, com motivos de máscara" loading="lazy" decoding="async">
               <figcaption>Peça pintada à mão no estúdio.</figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 8">
             <figure class="carousel__figure">
-              <img src="assets/podcast-benson/foto-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-08-400.jpg 400w, assets/podcast-benson/foto-08-800.jpg 800w, assets/podcast-benson/foto-08-1200.jpg 1200w, assets/podcast-benson/foto-08.jpg 1500w" height="1000" width="1500" alt="Materiais de desenho e os óculos amarelos sobre a mesa" loading="lazy" decoding="async">
+              <img src="assets/podcast-benson/foto-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/podcast-benson/foto-08-400.jpg 400w, assets/podcast-benson/foto-08-1200.jpg 1200w, assets/podcast-benson/foto-08.jpg 1500w" height="1000" width="1500" alt="Materiais de desenho e os óculos amarelos sobre a mesa" loading="lazy" decoding="async">
               <figcaption>Os materiais de trabalho e os óculos que viraram marca.</figcaption>
             </figure>
           </li>
@@ -484,7 +479,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="mulheres-no-futebol.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-800.jpg 800w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="mulheres-no-futebol.html">“Eu apanhava todos os dias”</a></h3>
@@ -492,7 +487,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-800.jpg 800w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="futebol-americano.html">Além da bola redonda</a></h3>
@@ -500,7 +495,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="favela-vive-ou-sobrevive.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa-800.jpg 800w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
+            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></h3>

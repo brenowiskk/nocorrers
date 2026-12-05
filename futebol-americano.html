@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Além da bola redonda: o futebol americano no Brasil",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Matheus Delfino" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Matheus Delfino" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Esporte"
 }
 </script>
@@ -60,7 +60,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -69,7 +69,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -78,7 +77,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -87,7 +85,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -96,7 +94,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -105,7 +102,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -114,7 +111,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -142,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -155,49 +153,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -245,7 +240,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-800.jpg 800w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="Ilustração de um campo de futebol americano com linhas de jarda e uma bola oval ao centro" fetchpriority="high" decoding="async">
+          <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="Ilustração de um campo de futebol americano com linhas de jarda e uma bola oval ao centro" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Da areia de Copacabana aos gramados com marcação oficial.</b> Ilustração: NovaArt.</figcaption>
       </figure>
@@ -301,7 +296,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="favela-vive-ou-sobrevive.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa-800.jpg 800w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
+            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></h3>
@@ -317,7 +312,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="houston-sao-paulo.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-800.jpg 800w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></h3>

@@ -94,6 +94,45 @@ embaixo, com foto redonda, nome e apresentação de cada jornalista. Quem ainda
 não mandou retrato aparece com um monograma das iniciais, de propósito, para a
 vaga não passar despercebida.
 
+## Colunas
+
+As 15 colunas são páginas `coluna-<slug>.html`, geradas por `gerar_colunas.py`
+a partir de `colunas.json`. Elas usam `domingo-nas-periferias.html` como molde,
+então cabeçalho, menu e rodapé saem de lá e continuam iguais aos do resto do
+site. O que distingue uma coluna de uma reportagem: filete vermelho no topo,
+chapéu "Coluna · <Editoria>" e nenhuma foto de capa.
+
+As fotos das colunas de Moda são da Getty Images, com licença confirmada pela
+Agência, e estão creditadas em cada legenda. Na coluna de street style, o Word
+não trazia as fotos posicionadas: o par de cada tendência foi montado pelo
+conteúdo da imagem (zebra, bermuda, transparência, lenço e laranja).
+
+`colunas.html` é a vitrine: foto redonda, área, mini bio e as colunas de cada
+colunista.
+
+No menu suspenso, **Colunas só aparece onde existe coluna cadastrada** — hoje
+Arte, Esporte, Política e Tendências. Direitos, Economia e Lazer mostram só
+Reportagens. Isso é automático: `menu.py` lê a lista `colunas` de cada editoria
+e omite a linha quando está vazia.
+
+| Editoria | Colunista | Colunas |
+|---|---|---|
+| Política | Cauã Dezordi | 4 |
+| Arte (Música) | Bruno Hoffmann | 4 |
+| Esporte | Amanda Alves | 2 |
+| Esporte | João Dalvi | 1 |
+| Tendências (Moda) | Kayan Brito | 4 |
+
+## Infográfico padrão
+
+O bloco `.dado` (seção 23 do `style.css`) substituiu as imagens de infográfico
+em `a-pressa-da-noticia.html`. É HTML, não imagem: escala em qualquer tela, o
+leitor de tela lê os números e dá para traduzir ou copiar. Cada linha tem
+rótulo, valor e uma barra cuja largura vem da variável `--barra` no `style`. A
+última linha usa `.dado__linha--fecho`, que inverte o contraste.
+
+Para reaproveitar em outra matéria, copie o bloco e troque os valores.
+
 ## Carrosséis
 
 O trilho (`.carousel__track`) é um **scroller de verdade** — `overflow-x:auto`
@@ -189,8 +228,8 @@ Quando chegarem fotos reais, basta substituir o arquivo `capa.jpg` da pasta.
 | Crédito da foto de capa | `favela-vive-ou-sobrevive.html` | a foto nova entrou sem nome do fotógrafo; a legenda está sem crédito |
 | Crédito do carrossel | `quadrinho-brasileiro.html` | o documento aponta uma pasta do Drive para os créditos; as 12 legendas estão sem fotógrafo |
 | Legenda de `_MG_0581` | `quadrinho-brasileiro.html` | veio no zip mas não tem legenda, por isso ficou fora do carrossel |
-| Retrato de Guilherme Chagas | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Gui Pavanato”) até a foto chegar |
-| Retrato de Matheus Delfino | `index.html` (Sobre nós) | monograma e nome de brincadeira (“Matheus Campopiano”) até a foto chegar |
+| Retrato e bio de Kayan Brito | `colunas.html` e Sobre nós | monograma no lugar da foto |
+| Bios de Bruno Hoffmann, Amanda Alves e João Dalvi | `colunas.html` e Sobre nós | só o Cauã Dezordi mandou apresentação |
 | Colunas | menu suspenso e páginas | a estrutura está pronta e vazia; falta o conteúdo |
 | Páginas de editoria | — | as editorias são seções da home; quando houver volume, criar `arte.html`, `esporte.html` etc. |
 | Domínio | `canonical` e `og:url` | trocar `https://novaart.com.br/` |

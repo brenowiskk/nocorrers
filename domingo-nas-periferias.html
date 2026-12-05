@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "O domingo como ritual coletivo nas periferias",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Allan Pinheiro" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Allan Pinheiro" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Lazer"
 }
 </script>
@@ -60,7 +60,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#arte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -69,7 +69,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#direitos">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -78,7 +77,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#economia">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -87,7 +85,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#esporte">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -96,7 +94,6 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="index.html#lazer">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
             </ul>
           </div>
         </li>
@@ -105,7 +102,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#politica">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -114,7 +111,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="index.html#tendencias">Reportagens</a></li>
-              <li><span class="submenu__vazio">Colunas<em>em breve</em></span></li>
+              <li><a href="colunas.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -142,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -155,49 +153,46 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="index.html#arte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Direitos</summary>
       <ul>
         <li><a href="index.html#direitos">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Economia</summary>
       <ul>
         <li><a href="index.html#economia">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Esporte</summary>
       <ul>
         <li><a href="index.html#esporte">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Lazer</summary>
       <ul>
         <li><a href="index.html#lazer">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Política</summary>
       <ul>
         <li><a href="index.html#politica">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="index.html#tendencias">Reportagens</a></li>
-        <li><span class="mobile-menu__vazio">Colunas <em>em breve</em></span></li>
+        <li><a href="colunas.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
@@ -245,7 +240,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-800.jpg 800w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="Ilustração de uma mesa posta vista de cima, em forma de sol, com pratos ao redor" fetchpriority="high" decoding="async">
+          <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="Ilustração de uma mesa posta vista de cima, em forma de sol, com pratos ao redor" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Quando a quebrada chega ao domingo.</b> Ilustração: NovaArt.</figcaption>
       </figure>
@@ -336,7 +331,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-800.jpg 800w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Economia · Podcast</p>
           <h3 class="card__title"><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></h3>
@@ -344,7 +339,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/mar-vermelho/foto-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mar-vermelho/foto-07-400.jpg 400w, assets/mar-vermelho/foto-07-800.jpg 800w, assets/mar-vermelho/foto-07-1200.jpg 1200w, assets/mar-vermelho/foto-07.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/mar-vermelho/foto-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mar-vermelho/foto-07-400.jpg 400w, assets/mar-vermelho/foto-07-1200.jpg 1200w, assets/mar-vermelho/foto-07.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Política</p>
           <h3 class="card__title"><a href="mar-vermelho.html">Mar Vermelho</a></h3>
@@ -352,7 +347,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="infancia-era-digital.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/infancia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/infancia/capa-400.jpg 400w, assets/infancia/capa-800.jpg 800w, assets/infancia/capa-1200.jpg 1200w, assets/infancia/capa.jpg 1600w" height="901" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/infancia/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/infancia/capa-400.jpg 400w, assets/infancia/capa-1200.jpg 1200w, assets/infancia/capa.jpg 1600w" height="901" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Tendências</p>
           <h3 class="card__title"><a href="infancia-era-digital.html">Como a infância tem sido modificada com a era digital</a></h3>
