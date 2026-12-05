@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Mar Vermelho",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "NovaArt" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "NovaArt" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Política"
 }
 </script>
@@ -49,20 +49,73 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html">Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#arte">Reportagens</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#direitos">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#economia">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#esporte">Reportagens</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#lazer">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#politica">Reportagens</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#tendencias">Reportagens</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -92,15 +145,54 @@
 
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="index.html#arte">Reportagens</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="index.html#direitos">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="index.html#economia">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="index.html#esporte">Reportagens</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="index.html#lazer">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="index.html#politica">Reportagens</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="index.html#tendencias">Reportagens</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -143,7 +235,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/mar-vermelho/capa.jpg" alt="Multidão com bandeiras na Avenida Paulista, em arte de capa do documentário Mar Vermelho" width="1920" height="1080" fetchpriority="high" decoding="async">
+          <img src="assets/mar-vermelho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/mar-vermelho/capa-400.jpg 400w, assets/mar-vermelho/capa-1200.jpg 1200w, assets/mar-vermelho/capa-1600.jpg 1600w, assets/mar-vermelho/capa.jpg 1920w" alt="Multidão com bandeiras na Avenida Paulista, em arte de capa do documentário Mar Vermelho" width="1920" height="1080" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Mar Vermelho.</b> Uma produção NovaArt. Design gráfico: Allan Pinheiro.</figcaption>
       </figure>
@@ -186,62 +278,62 @@
           <ul class="carousel__track" data-carousel-track>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-01.jpg" alt="Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-01-400.jpg 400w, assets/mar-vermelho/d11-01-1200.jpg 1200w, assets/mar-vermelho/d11-01.jpg 1600w" alt="Multidão na Avenida Paulista com bandeira do Brasil e cartazes feitos à mão" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Multidão na Avenida Paulista com bandeira do Brasil e cartazes feitos à mão. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-02.jpg" alt="Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-02-400.jpg 400w, assets/mar-vermelho/d11-02-1200.jpg 1200w, assets/mar-vermelho/d11-02.jpg 1600w" alt="Manifestante segura cartaz verde com os dizeres “O bolsonarismo matou meu pai”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante segura cartaz verde com os dizeres “O bolsonarismo matou meu pai”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-03.jpg" alt="Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-03-400.jpg 400w, assets/mar-vermelho/d11-03-1200.jpg 1200w, assets/mar-vermelho/d11-03.jpg 1600w" alt="Duas jovens exibem cartazes pintados com “Queencanas pelo Lula” e “6+7=13”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Duas jovens exibem cartazes pintados com “Queencanas pelo Lula” e “6+7=13”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-04.jpg" alt="Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-04-400.jpg 400w, assets/mar-vermelho/d11-04-1200.jpg 1200w, assets/mar-vermelho/d11-04.jpg 1600w" alt="Grupo de mulheres de vermelho com os braços erguidos, uma delas com a palavra “Memória” na camiseta" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Grupo de mulheres de vermelho com os braços erguidos, uma delas com a palavra “Memória” na camiseta. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-05.jpg" alt="Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-05-400.jpg 400w, assets/mar-vermelho/d11-05-1200.jpg 1200w, assets/mar-vermelho/d11-05.jpg 1600w" alt="Bandeirão vermelho estendido sobre a multidão ao longo da avenida" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeirão vermelho estendido sobre a multidão ao longo da avenida. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-06.jpg" alt="Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-06-400.jpg 400w, assets/mar-vermelho/d11-06-1200.jpg 1200w, assets/mar-vermelho/d11-06.jpg 1600w" alt="Adesivo contra o bolsonarismo colado na manga de uma camiseta vermelha" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Adesivo contra o bolsonarismo colado na manga de uma camiseta vermelha. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-07.jpg" alt="Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-07-400.jpg 400w, assets/mar-vermelho/d11-07-1200.jpg 1200w, assets/mar-vermelho/d11-07.jpg 1600w" alt="Casal de manifestantes canta com os braços levantados no alto de um trio" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Casal de manifestantes canta com os braços levantados no alto de um trio. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-08.jpg" alt="Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-08-400.jpg 400w, assets/mar-vermelho/d11-08-1200.jpg 1200w, assets/mar-vermelho/d11-08.jpg 1600w" alt="Dois manifestantes fazem o “L” com as mãos atrás de uma bandeira da CUT Juventude" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Dois manifestantes fazem o “L” com as mãos atrás de uma bandeira da CUT Juventude. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-09.jpg" alt="No alto da estrutura, fotógrafos registram a avenida tomada." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>No alto da estrutura, fotógrafos registram a avenida tomada. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-09.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-09-400.jpg 400w, assets/mar-vermelho/d11-09-1200.jpg 1200w, assets/mar-vermelho/d11-09.jpg 1600w" alt="Manifestantes seguram cartazes com “Cota não é esmola” e “Brasil soberano”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestantes seguram cartazes com “Cota não é esmola” e “Brasil soberano”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-10.jpg" alt="Cartazes de protesto colados em um tapume durante a campanha do segundo turno." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartazes de protesto colados em um tapume durante a campanha do segundo turno. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d11-10.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d11-10-400.jpg 400w, assets/mar-vermelho/d11-10-1200.jpg 1200w, assets/mar-vermelho/d11-10.jpg 1600w" alt="Cartazes na multidão com os dizeres “O que mata é o preconceito” e “6+7=13”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Cartazes na multidão com os dizeres “O que mata é o preconceito” e “6+7=13”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           </ul>
@@ -293,62 +385,62 @@
           <ul class="carousel__track" data-carousel-track>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-01.jpg" alt="Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-01-400.jpg 400w, assets/mar-vermelho/d18-01-1200.jpg 1200w, assets/mar-vermelho/d18-01.jpg 1600w" alt="Manifestantes ocupam o alto de uma estrutura metálica com bandeiras do PT" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestantes ocupam o alto de uma estrutura metálica com bandeiras do PT. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-02.jpg" alt="Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-02-400.jpg 400w, assets/mar-vermelho/d18-02-1200.jpg 1200w, assets/mar-vermelho/d18-02.jpg 1600w" alt="Vista do alto da avenida tomada por bandeiras vermelhas e faixas" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Vista do alto da avenida tomada por bandeiras vermelhas e faixas. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-03.jpg" alt="Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-03-400.jpg 400w, assets/mar-vermelho/d18-03-1200.jpg 1200w, assets/mar-vermelho/d18-03.jpg 1600w" alt="Jovens sentados no chão com bandeiras LGBT e cartazes durante o ato" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Jovens sentados no chão com bandeiras LGBT e cartazes durante o ato. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-04.jpg" alt="Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-04-400.jpg 400w, assets/mar-vermelho/d18-04-1200.jpg 1200w, assets/mar-vermelho/d18-04.jpg 1600w" alt="Bandeiras vermelhas e uma bandeira comunista erguidas entre os prédios" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeiras vermelhas e uma bandeira comunista erguidas entre os prédios. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-05.jpg" alt="Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-05-400.jpg 400w, assets/mar-vermelho/d18-05-1200.jpg 1200w, assets/mar-vermelho/d18-05.jpg 1600w" alt="Manifestante de lenço no rosto segura cartaz pedindo voto consciente" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante de lenço no rosto segura cartaz pedindo voto consciente. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-06.jpg" alt="Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-06-400.jpg 400w, assets/mar-vermelho/d18-06-1200.jpg 1200w, assets/mar-vermelho/d18-06.jpg 1600w" alt="Grupo de jovens com lenços vermelhos no rosto segura uma bandeira comunista" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Grupo de jovens com lenços vermelhos no rosto segura uma bandeira comunista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-07.jpg" alt="Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-07-400.jpg 400w, assets/mar-vermelho/d18-07-1200.jpg 1200w, assets/mar-vermelho/d18-07.jpg 1600w" alt="Manifestante segura cartaz: “Ser jovem e não ser revolucionário é uma contradição genética”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante segura cartaz: “Ser jovem e não ser revolucionário é uma contradição genética”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-08.jpg" alt="Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-08-400.jpg 400w, assets/mar-vermelho/d18-08-1200.jpg 1200w, assets/mar-vermelho/d18-08.jpg 1600w" alt="Bandeira do Corinthians estendida no alto de um trio elétrico" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeira do Corinthians estendida no alto de um trio elétrico. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-09.jpg" alt="No alto da estrutura, fotógrafos registram a avenida tomada." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>No alto da estrutura, fotógrafos registram a avenida tomada. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-09.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-09-400.jpg 400w, assets/mar-vermelho/d18-09-1200.jpg 1200w, assets/mar-vermelho/d18-09.jpg 1600w" alt="Jovem ergue a bandeira do arco-íris em meio ao ato" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Jovem ergue a bandeira do arco-íris em meio ao ato. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 10">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-10.jpg" alt="Cartazes de protesto colados em um tapume durante a campanha do segundo turno." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartazes de protesto colados em um tapume durante a campanha do segundo turno. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d18-10.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d18-10-400.jpg 400w, assets/mar-vermelho/d18-10-1200.jpg 1200w, assets/mar-vermelho/d18-10.jpg 1600w" alt="Casal de boné vermelho do Lula observa o palanque" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Casal de boné vermelho do Lula observa o palanque. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           </ul>
@@ -398,64 +490,70 @@
       <div class="carousel" data-carousel data-interval="5000" aria-roledescription="carrossel" aria-label="Ensaio fotográfico — 24 de outubro, Avenida Paulista">
         <div class="carousel__viewport">
           <ul class="carousel__track" data-carousel-track>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-01.jpg" alt="Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-01-400.jpg 400w, assets/mar-vermelho/d24-01-1200.jpg 1200w, assets/mar-vermelho/d24-01.jpg 1600w" alt="Duas manifestantes se abraçam em meio ao ato" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Duas manifestantes se abraçam em meio ao ato. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-02.jpg" alt="Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-02-400.jpg 400w, assets/mar-vermelho/d24-02-1200.jpg 1200w, assets/mar-vermelho/d24-02.jpg 1600w" alt="Manifestante de chapéu faz o gesto do coração com as mãos" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante de chapéu faz o gesto do coração com as mãos. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-03.jpg" alt="Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-03-400.jpg 400w, assets/mar-vermelho/d24-03-1200.jpg 1200w, assets/mar-vermelho/d24-03.jpg 1600w" alt="Bandeira com o rosto de Lula tremula entre a fumaça de sinalizadores" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeira com o rosto de Lula tremula entre a fumaça de sinalizadores. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-04.jpg" alt="Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-04-400.jpg 400w, assets/mar-vermelho/d24-04-1200.jpg 1200w, assets/mar-vermelho/d24-04.jpg 1600w" alt="Multidão de vermelho e verde-amarelo lotando a avenida" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Multidão de vermelho e verde-amarelo lotando a avenida. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-05.jpg" alt="Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-05-400.jpg 400w, assets/mar-vermelho/d24-05-1200.jpg 1200w, assets/mar-vermelho/d24-05.jpg 1600w" alt="Manifestante de camisa da seleção acena com uma bandeirinha rosa" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante de camisa da seleção acena com uma bandeirinha rosa. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-06.jpg" alt="Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-07-400.jpg 400w, assets/mar-vermelho/d24-07-1200.jpg 1200w, assets/mar-vermelho/d24-07.jpg 1600w" alt="Duas manifestantes sorriem e fazem o “L” com as mãos" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Duas manifestantes sorriem e fazem o “L” com as mãos. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-07.jpg" alt="Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-08-400.jpg 400w, assets/mar-vermelho/d24-08-1200.jpg 1200w, assets/mar-vermelho/d24-08.jpg 1600w" alt="Faixa pendurada em uma marquise: “América Latina contra o fascismo”" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Faixa pendurada em uma marquise: “América Latina contra o fascismo”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-08.jpg" alt="Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-11.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-11-400.jpg 400w, assets/mar-vermelho/d24-11-1200.jpg 1200w, assets/mar-vermelho/d24-11.jpg 1600w" alt="Manifestantes de diferentes gerações acompanham o ato debaixo das árvores" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestantes de diferentes gerações acompanham o ato debaixo das árvores. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-09.jpg" alt="No alto da estrutura, fotógrafos registram a avenida tomada." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>No alto da estrutura, fotógrafos registram a avenida tomada. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-12.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-12-400.jpg 400w, assets/mar-vermelho/d24-12-1200.jpg 1200w, assets/mar-vermelho/d24-12.jpg 1600w" alt="Dois manifestantes sorriem cobertos de adesivos de campanha" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Dois manifestantes sorriem cobertos de adesivos de campanha. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 11">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-10.jpg" alt="Cartazes de protesto colados em um tapume durante a campanha do segundo turno." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartazes de protesto colados em um tapume durante a campanha do segundo turno. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d24-13.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-13-400.jpg 400w, assets/mar-vermelho/d24-13-1200.jpg 1200w, assets/mar-vermelho/d24-13.jpg 1600w" alt="Bandeiras da UNE e de movimentos estudantis sobre a multidão" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeiras da UNE e de movimentos estudantis sobre a multidão. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 11 de 11">
+            <figure class="carousel__figure">
+              <img src="assets/mar-vermelho/d24-16.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d24-16-400.jpg 400w, assets/mar-vermelho/d24-16-1200.jpg 1200w, assets/mar-vermelho/d24-16.jpg 1600w" alt="Duas manifestantes enroladas em bandeiras vermelhas observam o ato" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Duas manifestantes enroladas em bandeiras vermelhas observam o ato. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           </ul>
@@ -469,7 +567,7 @@
         </button>
 
         <div class="carousel__bar">
-          <p class="carousel__counter"><span data-carousel-current>1</span> <i>/</i> <span data-carousel-total>10</span></p>
+          <p class="carousel__counter"><span data-carousel-current>1</span> <i>/</i> <span data-carousel-total>11</span></p>
           <div class="carousel__dots">
           <button class="carousel__dot is-active" type="button" data-carousel-go="0" aria-label="Ir para a foto 1" aria-current="true"></button>
           <button class="carousel__dot" type="button" data-carousel-go="1" aria-label="Ir para a foto 2"></button>
@@ -481,6 +579,7 @@
           <button class="carousel__dot" type="button" data-carousel-go="7" aria-label="Ir para a foto 8"></button>
           <button class="carousel__dot" type="button" data-carousel-go="8" aria-label="Ir para a foto 9"></button>
           <button class="carousel__dot" type="button" data-carousel-go="9" aria-label="Ir para a foto 10"></button>
+          <button class="carousel__dot" type="button" data-carousel-go="10" aria-label="Ir para a foto 11"></button>
           </div>
           <button class="carousel__toggle" type="button" data-carousel-toggle aria-label="Pausar passagem automática">
             <svg class="carousel__icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg>
@@ -505,64 +604,88 @@
       <div class="carousel" data-carousel data-interval="5000" aria-roledescription="carrossel" aria-label="Ensaio fotográfico — 25 de outubro, Avenida Paulista">
         <div class="carousel__viewport">
           <ul class="carousel__track" data-carousel-track>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 1 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-01.jpg" alt="Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Bandeiras da Unidade Classista e de centrais sindicais sobre a multidão, na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-01.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-01-400.jpg 400w, assets/mar-vermelho/d25-01-1200.jpg 1200w, assets/mar-vermelho/d25-01.jpg 1600w" alt="Bandeira “Presidente Lula” erguida à noite na Avenida Paulista" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeira “Presidente Lula” erguida à noite na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 2 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-02.jpg" alt="Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Pai carrega a filha em um canguru durante a caminhada; famílias inteiras participaram dos atos. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-02.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-02-400.jpg 400w, assets/mar-vermelho/d25-02-1200.jpg 1200w, assets/mar-vermelho/d25-02.jpg 1600w" alt="Grupo de jovens comemora fazendo o “L” com as mãos" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Grupo de jovens comemora fazendo o “L” com as mãos. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 3 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-03.jpg" alt="Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Manifestantes exibem cartazes feitos à mão: “Cota não é esmola” e “Brasil soberano”. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-03.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-03-400.jpg 400w, assets/mar-vermelho/d25-03-1200.jpg 1200w, assets/mar-vermelho/d25-03.jpg 1600w" alt="Boné vermelho com a estrela do PT em meio à comemoração" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Boné vermelho com a estrela do PT em meio à comemoração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 4 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-04.jpg" alt="Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartaz “O que mata é o preconceito”, erguido por uma adolescente em meio ao ato. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-04.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-04-400.jpg 400w, assets/mar-vermelho/d25-04-1200.jpg 1200w, assets/mar-vermelho/d25-04.jpg 1600w" alt="Camiseta com o número 13 nas costas de uma manifestante" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Camiseta com o número 13 nas costas de uma manifestante. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 5 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-05.jpg" alt="Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Militante ergue os braços no alto do trio elétrico, à noite, durante a concentração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-05.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-05-400.jpg 400w, assets/mar-vermelho/d25-05-1200.jpg 1200w, assets/mar-vermelho/d25-05.jpg 1600w" alt="Manifestante ergue uma lata diante de um mural coberto de adesivos" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Manifestante ergue uma lata diante de um mural coberto de adesivos. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 6 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-06.jpg" alt="Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Eduardo Suplicy e Guilherme Cortez fazem o gesto do “L” atrás de bandeiras da CUT e da juventude. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-06.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-06-400.jpg 400w, assets/mar-vermelho/d25-06-1200.jpg 1200w, assets/mar-vermelho/d25-06.jpg 1600w" alt="Mural tomado por adesivos de campanha, com o número 13 em destaque" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Mural tomado por adesivos de campanha, com o número 13 em destaque. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 7 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-07.jpg" alt="Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Mãos erguidas na multidão: bonés do MST, bandeiras da Palestina e do Brasil dividem o mesmo quadro. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-07-400.jpg 400w, assets/mar-vermelho/d25-07-1200.jpg 1200w, assets/mar-vermelho/d25-07.jpg 1600w" alt="Sinalizador vermelho aceso sobre a multidão" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Sinalizador vermelho aceso sobre a multidão. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 8 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-08.jpg" alt="Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Entre as mais velhas do ato, uma manifestante acompanha os discursos cercada por apoiadores. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-08.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-08-400.jpg 400w, assets/mar-vermelho/d25-08-1200.jpg 1200w, assets/mar-vermelho/d25-08.jpg 1600w" alt="Multidão lota a avenida sob a luz dos postes" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Multidão lota a avenida sob a luz dos postes. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 9 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-09.jpg" alt="No alto da estrutura, fotógrafos registram a avenida tomada." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>No alto da estrutura, fotógrafos registram a avenida tomada. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-09.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-09-400.jpg 400w, assets/mar-vermelho/d25-09-1200.jpg 1200w, assets/mar-vermelho/d25-09.jpg 1600w" alt="Comemoração em frente aos prédios iluminados da Paulista" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Comemoração em frente aos prédios iluminados da Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
-          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 10">
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 10 de 14">
             <figure class="carousel__figure">
-              <img src="assets/mar-vermelho/foto-10.jpg" alt="Cartazes de protesto colados em um tapume durante a campanha do segundo turno." width="1600" height="1066" loading="lazy" decoding="async">
-              <figcaption>Cartazes de protesto colados em um tapume durante a campanha do segundo turno. <b>Foto: Pedro Marques / NovaArt</b></figcaption>
+              <img src="assets/mar-vermelho/d25-10.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-10-400.jpg 400w, assets/mar-vermelho/d25-10-1200.jpg 1200w, assets/mar-vermelho/d25-10.jpg 1600w" alt="Bandeiras agitadas pela multidão durante a comemoração" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Bandeiras agitadas pela multidão durante a comemoração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 11 de 14">
+            <figure class="carousel__figure">
+              <img src="assets/mar-vermelho/d25-11.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-11-400.jpg 400w, assets/mar-vermelho/d25-11-1200.jpg 1200w, assets/mar-vermelho/d25-11.jpg 1600w" alt="Silhuetas de manifestantes no alto de um monumento, à noite" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Silhuetas de manifestantes no alto de um monumento, à noite. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 12 de 14">
+            <figure class="carousel__figure">
+              <img src="assets/mar-vermelho/d25-12.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-12-400.jpg 400w, assets/mar-vermelho/d25-12-1200.jpg 1200w, assets/mar-vermelho/d25-12.jpg 1600w" alt="Mãos erguidas e bandeiras em meio à fumaça da comemoração" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Mãos erguidas e bandeiras em meio à fumaça da comemoração. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 13 de 14">
+            <figure class="carousel__figure">
+              <img src="assets/mar-vermelho/d25-13.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-13-400.jpg 400w, assets/mar-vermelho/d25-13-1200.jpg 1200w, assets/mar-vermelho/d25-13.jpg 1600w" alt="Trio elétrico cercado pela multidão na Avenida Paulista" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Trio elétrico cercado pela multidão na Avenida Paulista. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
+            </figure>
+          </li>
+          <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="Foto 14 de 14">
+            <figure class="carousel__figure">
+              <img src="assets/mar-vermelho/d25-14.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 82vw, 1180px" srcset="assets/mar-vermelho/d25-14-400.jpg 400w, assets/mar-vermelho/d25-14-1200.jpg 1200w, assets/mar-vermelho/d25-14.jpg 1600w" alt="Menina observa as luzes da comemoração no colo de um adulto" width="1600" height="1067" loading="lazy" decoding="async">
+              <figcaption>Menina observa as luzes da comemoração no colo de um adulto. <b>Foto: Guilherme Chagas / NovaArt</b></figcaption>
             </figure>
           </li>
           </ul>
@@ -576,7 +699,7 @@
         </button>
 
         <div class="carousel__bar">
-          <p class="carousel__counter"><span data-carousel-current>1</span> <i>/</i> <span data-carousel-total>10</span></p>
+          <p class="carousel__counter"><span data-carousel-current>1</span> <i>/</i> <span data-carousel-total>14</span></p>
           <div class="carousel__dots">
           <button class="carousel__dot is-active" type="button" data-carousel-go="0" aria-label="Ir para a foto 1" aria-current="true"></button>
           <button class="carousel__dot" type="button" data-carousel-go="1" aria-label="Ir para a foto 2"></button>
@@ -588,6 +711,10 @@
           <button class="carousel__dot" type="button" data-carousel-go="7" aria-label="Ir para a foto 8"></button>
           <button class="carousel__dot" type="button" data-carousel-go="8" aria-label="Ir para a foto 9"></button>
           <button class="carousel__dot" type="button" data-carousel-go="9" aria-label="Ir para a foto 10"></button>
+          <button class="carousel__dot" type="button" data-carousel-go="10" aria-label="Ir para a foto 11"></button>
+          <button class="carousel__dot" type="button" data-carousel-go="11" aria-label="Ir para a foto 12"></button>
+          <button class="carousel__dot" type="button" data-carousel-go="12" aria-label="Ir para a foto 13"></button>
+          <button class="carousel__dot" type="button" data-carousel-go="13" aria-label="Ir para a foto 14"></button>
           </div>
           <button class="carousel__toggle" type="button" data-carousel-toggle aria-label="Pausar passagem automática">
             <svg class="carousel__icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg>
@@ -637,7 +764,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="quadrinho-brasileiro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/quadrinho/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/quadrinho/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/quadrinho/capa-400.jpg 400w, assets/quadrinho/capa-1200.jpg 1200w, assets/quadrinho/capa.jpg 1450w" height="967" width="1450" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Arte</p>
           <h3 class="card__title"><a href="quadrinho-brasileiro.html">Os caminhos do quadrinho brasileiro</a></h3>
@@ -645,7 +772,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
@@ -653,7 +780,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -669,7 +796,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
@@ -691,7 +818,7 @@
       <ul>
         <li><a href="index.html#multimidia">Multimídia</a></li>
         <li><a href="index.html#reportagens">Reportagens</a></li>
-        <li><a href="index.html#manifesto">Sobre</a></li>
+        <li><a href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -700,7 +827,6 @@
       <ul>
         <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
         <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
-        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
       </ul>
     </nav>
   </div>

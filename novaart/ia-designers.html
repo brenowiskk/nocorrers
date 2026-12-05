@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "IA desafia o espaço dos designers",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Organization", "name": "Redação NovaArt" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Organization","name": "Redação NovaArt" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Direitos"
 }
 </script>
@@ -49,20 +49,73 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#arte">Reportagens</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#direitos">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#economia">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#esporte">Reportagens</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#lazer">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#politica">Reportagens</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#tendencias">Reportagens</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -86,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -94,15 +148,54 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="index.html#arte">Reportagens</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="index.html#direitos">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="index.html#economia">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="index.html#esporte">Reportagens</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="index.html#lazer">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="index.html#politica">Reportagens</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="index.html#tendencias">Reportagens</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -146,10 +239,8 @@
       </div>
 
       <figure class="cover">
-        <div class="media">
-          <img src="assets/ia-designers/capa.jpg" alt="Ilustração de uma grade regular de quadrados que se desfaz em ruído à direita" fetchpriority="high" decoding="async">
-        </div>
-        <figcaption><b>Da grade ao ruído.</b> Ilustração: NovaArt.</figcaption>
+        <div class="media"><img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1263w" width="1263" height="734" alt="Tela de computador com software de design aberto durante o trabalho" fetchpriority="high" decoding="async"></div>
+        <figcaption><b>O que ainda pertence ao profissional que cria.</b></figcaption>
       </figure>
     </div>
   </header>
@@ -162,9 +253,14 @@
 
       <p>Encontrar propagandas, panfletos e publicações em redes sociais produzidas com o auxílio de inteligência artificial se tornou cada vez mais comum. No entanto, a ideia de que anúncios produzidos por IA necessariamente não agradam ao público pode ser um equívoco. Uma análise realizada pela Taboola em colaboração com pesquisadores da Columbia, Harvard, Universidade Técnica de Munique e Carnegie Mellon mostrou que anúncios produzidos com IA apresentaram desempenho superior aos criados por humanos em determinados indicadores.</p>
 
-      <p>O levantamento analisou campanhas reais na plataforma Taboola. Nos dados apresentados, os anúncios feitos com IA receberam uma taxa de cliques (CTR) média ligeiramente superior, de 0,76%, em comparação aos anúncios produzidos por humanos, que registraram 0,65%. Diante desse cenário, e levando em consideração que uma máquina consegue produzir uma imagem em poucos segundos, qual é o espaço que ainda pertence ao profissional responsável por criá-la?</p>
+      <p><a class="link-fonte" href="https://www.columbia.edu/~on2110/Papers/AI_in_disguise.pdf" target="_blank" rel="noopener">O levantamento analisou campanhas reais na plataforma Taboola. Nos dados apresentados, os anúncios feitos com IA receberam uma taxa de cliques (CTR) média ligeiramente superior, de 0,76%, em comparação aos anúncios produzidos por humanos, que registraram 0,65%.</a> Diante desse cenário, e levando em consideração que uma máquina consegue produzir uma imagem em poucos segundos, qual é o espaço que ainda pertence ao profissional responsável por criá-la?</p>
 
-      <p>Para Laura Alves, designer do Instituto CE, a inteligência artificial é uma ferramenta, tal como o Photoshop ou o Illustrator, capaz de fazer alterações rápidas em momentos de necessidade ou gerar elementos que serão utilizados no produto final, diminuindo o tempo e o trabalho gastos em um processo que poderia levar horas.</p>
+      <figure class="figure">
+        <div class="media"><img src="assets/ia-designers/laura-alves.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/ia-designers/laura-alves-400.jpg 400w, assets/ia-designers/laura-alves.jpg 960w" width="960" height="1280" alt="Retrato de Laura Alves, designer do Instituto CE" loading="lazy" decoding="async"></div>
+        <figcaption>Laura Alves, designer do Instituto CE. <b>Foto: arquivo pessoal</b></figcaption>
+      </figure>
+
+      <p><a class="link-fonte" href="podcast-mutantes-shaolin.html">Para Laura Alves, designer do Instituto CE, a inteligência artificial é uma ferramenta, tal como o Photoshop ou o Illustrator,</a> capaz de fazer alterações rápidas em momentos de necessidade ou gerar elementos que serão utilizados no produto final, diminuindo o tempo e o trabalho gastos em um processo que poderia levar horas.</p>
 
       <h2>Quando tudo começa a parecer igual</h2>
 
@@ -190,9 +286,14 @@
 
       <p>Apesar das discussões sobre criatividade e pensamento crítico, os resultados da análise da Taboola mostram que imagens produzidas com IA podem apresentar bons resultados quando utilizadas em publicidade. A capacidade de reproduzir características visuais capazes de chamar a atenção do público também amplia uma discussão que já envolve artistas e profissionais da área criativa: a autoria.</p>
 
-      <p>Em 22 de janeiro de 2026, um manifesto foi assinado por mais de 700 artistas, declarando que empresas de inteligência artificial estão utilizando trabalhos protegidos por direitos autorais para treinar modelos de IA sem permissão ou pagamento. O movimento <i>Stealing Isn’t Innovation</i> (Roubar Não é Inovação) defende que os artistas não devem ter suas obras utilizadas para o aperfeiçoamento das IAs.</p>
+      <p>Em 22 de janeiro de 2026, <a class="link-fonte" href="https://rollingstone.com.br/cinema/scarlett-johansson-e-mais-de-700-artistas-lancam-campanha-contra-roubo-por-ia-roubar-nao-e-inovacao/" target="_blank" rel="noopener">um manifesto foi assinado por mais de 700 artistas, declarando que empresas de inteligência artificial estão utilizando trabalhos protegidos por direitos autorais para treinar modelos de IA sem permissão ou pagamento.</a> O movimento <i>Stealing Isn’t Innovation</i> (Roubar Não é Inovação) defende que os artistas não devem ter suas obras utilizadas para o aperfeiçoamento das IAs.</p>
 
       <p>A discussão sobre autoria se torna ainda mais relevante à medida que os modelos de IA se aproximam da produção humana. Quanto mais difícil for diferenciar uma imagem criada por uma pessoa de outra produzida por uma máquina, maior será o debate sobre quem é responsável pela criação e quais direitos devem ser atribuídos a ela.</p>
+
+      <figure class="figure">
+        <div class="media"><img src="assets/ia-designers/observatorio-plastico.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/ia-designers/observatorio-plastico-400.jpg 400w, assets/ia-designers/observatorio-plastico.jpg 1250w" width="1250" height="690" alt="Sacola e cards com a identidade visual do Observatório do Plástico, em azul" loading="lazy" decoding="async"></div>
+        <figcaption>Identidade visual do Observatório do Plástico. <b>Foto: arquivo pessoal</b></figcaption>
+      </figure>
 
       <p>O avanço da tecnologia, portanto, também gera incertezas sobre o futuro do mercado de trabalho. A possibilidade de perda de empregos e de desvalorização de profissionais criativos faz parte do debate, mas a transformação provocada pela IA ainda está em andamento e seus efeitos podem mudar conforme as ferramentas e a forma como são utilizadas evoluem.</p>
 
@@ -226,7 +327,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -234,7 +335,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Economia · Podcast</p>
           <h3 class="card__title"><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></h3>
@@ -242,7 +343,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/mar-vermelho/foto-07.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/mar-vermelho/foto-07.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/mar-vermelho/foto-07-400.jpg 400w, assets/mar-vermelho/foto-07-1200.jpg 1200w, assets/mar-vermelho/foto-07.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Política</p>
           <h3 class="card__title"><a href="mar-vermelho.html">Mar Vermelho</a></h3>
@@ -258,7 +359,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
@@ -280,7 +381,7 @@
       <ul>
         <li><a href="index.html#multimidia">Multimídia</a></li>
         <li><a href="#reportagens">Reportagens</a></li>
-        <li><a href="index.html#manifesto">Sobre</a></li>
+        <li><a href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -289,7 +390,6 @@
       <ul>
         <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
         <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
-        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
       </ul>
     </nav>
   </div>

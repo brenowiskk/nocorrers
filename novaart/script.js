@@ -9,19 +9,95 @@
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
-  /* ---------- Header: estado ao rolar ---------- */
+  /* ---------- Header: estado ao rolar ----------
+     O header é fixo, então mudar a altura dele não mexe no fluxo da página.
+     A faixa morta entre 30 e 90px evita que ele pisque ao cruzar o limite. */
   var header = $('#siteHeader');
   if (header) {
-    var lastStuck = false;
-    var onScrollHeader = function () {
-      var stuck = window.scrollY > 24;
-      if (stuck !== lastStuck) {
-        header.classList.toggle('is-stuck', stuck);
-        lastStuck = stuck;
-      }
+    var ENTRA = 90, SAI = 30;
+    var stuck = false, agendado = false;
+
+    var aplicar = function () {
+      agendado = false;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var novo = stuck ? (y > SAI) : (y > ENTRA);
+      if (novo === stuck) return;
+      stuck = novo;
+      header.classList.toggle('is-stuck', stuck);
+      var altura = header.getBoundingClientRect().height;
+      document.documentElement.style.setProperty('--header-now', Math.round(altura) + 'px');
     };
-    window.addEventListener('scroll', onScrollHeader, { passive: true });
-    onScrollHeader();
+
+    var aoRolar = function () {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(aplicar);
+    };
+
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    window.addEventListener('resize', function () {
+      document.documentElement.style.setProperty(
+        '--header-now', Math.round(header.getBoundingClientRect().height) + 'px');
+    });
+    aplicar();
+    document.documentElement.style.setProperty(
+      '--header-now', Math.round(header.getBoundingClientRect().height) + 'px');
+  }
+
+
+  /* ---------- Menu suspenso ----------
+     No desktop o CSS abre no hover e no foco. Aqui cuidamos do que o CSS
+     não alcança: aria-expanded, Escape e o primeiro toque em tela sensível. */
+  var itensMenu = $$('.nav__item--menu');
+  if (itensMenu.length) {
+    var temHover = window.matchMedia('(hover: hover)').matches;
+
+    var fecharTodos = function (exceto) {
+      itensMenu.forEach(function (li) {
+        if (li === exceto) return;
+        li.classList.remove('is-aberto');
+        var a = $('.nav__link', li);
+        if (a) a.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    itensMenu.forEach(function (li) {
+      var gatilho = $('.nav__link', li);
+      if (!gatilho) return;
+
+      var marcar = function (aberto) {
+        gatilho.setAttribute('aria-expanded', String(aberto));
+      };
+
+      if (temHover) {
+        li.addEventListener('mouseenter', function () { marcar(true); fecharTodos(li); });
+        li.addEventListener('mouseleave', function () { marcar(false); });
+        li.addEventListener('focusin', function () { marcar(true); fecharTodos(li); });
+        li.addEventListener('focusout', function (e) {
+          if (!li.contains(e.relatedTarget)) marcar(false);
+        });
+      } else {
+        // sem hover: o primeiro toque abre o submenu, o segundo segue o link
+        gatilho.addEventListener('click', function (e) {
+          if (!li.classList.contains('is-aberto')) {
+            e.preventDefault();
+            fecharTodos(li);
+            li.classList.add('is-aberto');
+            marcar(true);
+          }
+        });
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav__item--menu')) fecharTodos(null);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var dentro = document.activeElement && document.activeElement.closest('.nav__item--menu');
+      fecharTodos(null);
+      if (dentro) { var l = $('.nav__link', dentro); if (l) l.focus(); }
+    });
   }
 
   /* ---------- Menu mobile ---------- */
@@ -80,16 +156,198 @@
     });
   }
 
+  /* Busca de verdade, no próprio navegador.
+     O índice (busca.json) é gerado junto com as páginas e só é baixado na
+     primeira vez que alguém abre a busca. A consulta é normalizada, reduzida
+     a radicais e expandida por temas, então "eleição" encontra o Mar Vermelho
+     e "IA" encontra a matéria sobre designers. */
   var searchForm = $('#searchForm');
+  var searchResults = $('#searchResults');
+  var searchHint = $('.search-panel__hint');
+  var indice = null;
+  var carregando = null;
+
+  var VAZIAS = (' a o as os um uma de do da dos das em no na nos nas por para pelo pela ' +
+    'com sem sobre entre e ou mas que se como quando onde quem qual quais ja nao sim ' +
+    'muito mais menos tambem ser ter estar foi era sao seu sua ele ela eles elas isso ' +
+    'isto ao aos num numa pra pro apenas ainda depois antes entao assim porque cada ' +
+    'todo toda todos todas outro outra mesmo tao quanto la aqui agora hoje ').split(' ');
+
+  function semAcento(t) {
+    return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[^a-z0-9\s-]/g, ' ');
+  }
+
+  var SUFIXOS = ['acoes', 'acao', 'mente', 'idade', 'istas', 'ista', 'ismo', 'ores',
+    'oras', 'eiro', 'eira', 'ador', 'ando', 'endo', 'indo', 'ais', 'eis', 'ois',
+    'ns', 'es', 's'];
+
+  function radical(p) {
+    for (var i = 0; i < SUFIXOS.length; i++) {
+      var s = SUFIXOS[i];
+      if (p.length - s.length >= 4 && p.slice(-s.length) === s) return p.slice(0, -s.length);
+    }
+    return p;
+  }
+
+  function termos(txt) {
+    var out = [];
+    var brutos = semAcento(txt).split(/\s+/);
+    for (var i = 0; i < brutos.length; i++) {
+      var bruto = brutos[i];
+      if (!bruto) continue;
+      /* "e-sports" vira e-sports + esports + sports, como no índice */
+      var formas = [bruto];
+      if (bruto.indexOf('-') > -1) {
+        formas.push(bruto.replace(/-/g, ''));
+        formas = formas.concat(bruto.split('-').filter(Boolean));
+      }
+      for (var j = 0; j < formas.length; j++) {
+        var p = formas[j];
+        if (p.length < 2 || VAZIAS.indexOf(p) > -1) continue;
+        out.push(radical(p));
+      }
+    }
+    return out;
+  }
+
+  /* distância de edição até 1: cobre o erro de digitação mais comum */
+  function pertinho(a, b) {
+    if (a === b) return true;
+    var da = a.length - b.length;
+    if (da > 1 || da < -1) return false;
+    var i = 0, j = 0, erros = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++erros > 1) return false;
+      if (a.length > b.length) i++;
+      else if (a.length < b.length) j++;
+      else { i++; j++; }
+    }
+    return erros + (a.length - i) + (b.length - j) <= 1;
+  }
+
+  function carregarIndice() {
+    if (indice) return Promise.resolve(indice);
+    if (carregando) return carregando;
+    carregando = fetch('busca.json')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (j) { indice = j; return j; });
+    return carregando;
+  }
+
+  function expandir(consulta) {
+    /* cada termo vale 1; os temas relacionados entram valendo bem menos,
+       para ampliar o alcance sem atropelar quem digitou a palavra exata */
+    var pesos = {};
+    consulta.forEach(function (t) { pesos[t] = Math.max(pesos[t] || 0, 1); });
+    if (!indice || !indice.rel) return pesos;
+    indice.rel.forEach(function (grupo) {
+      var radicais = grupo.map(radical);
+      var bateu = radicais.some(function (g) {
+        return consulta.some(function (t) { return g === t || g.indexOf(t) === 0 || t.indexOf(g) === 0; });
+      });
+      if (!bateu) return;
+      radicais.forEach(function (g) { pesos[g] = Math.max(pesos[g] || 0, 0.28); });
+    });
+    return pesos;
+  }
+
+  function buscar(texto) {
+    var consulta = termos(texto);
+    if (!consulta.length) return [];
+    var pesos = expandir(consulta);
+    var chaves = Object.keys(pesos);
+
+    return indice.docs.map(function (doc) {
+      var nota = 0, exatos = 0;
+      chaves.forEach(function (q) {
+        var peso = pesos[q], melhor = 0;
+        for (var tk in doc.p) {
+          var v = 0;
+          if (tk === q) v = doc.p[tk];
+          /* prefixo só a partir de 4 letras e sem esticar demais: senão
+             "mar" casaria com "marques" e bagunçaria a ordem */
+          else if (q.length >= 4 && Math.abs(tk.length - q.length) <= 4 &&
+                   (tk.indexOf(q) === 0 || q.indexOf(tk) === 0)) v = doc.p[tk] * 0.7;
+          else if (q.length >= 5 && pertinho(tk, q)) v = doc.p[tk] * 0.45;
+          if (v > melhor) melhor = v;
+        }
+        if (melhor) {
+          nota += melhor * peso;
+          if (peso === 1) exatos++;
+        }
+      });
+      /* quem cobre mais termos da consulta sobe: evita que uma palavra
+         repetida mil vezes ganhe de um resultado que casa com tudo */
+      if (consulta.length > 1) nota *= 1 + 0.5 * (exatos / consulta.length);
+      return { doc: doc, nota: nota, exatos: exatos };
+    }).filter(function (r) {
+      return r.nota > 0 && (consulta.length === 1 || r.exatos > 0 || r.nota > 18);
+    }).sort(function (a, b) { return b.nota - a.nota; }).slice(0, 12);
+  }
+
+  function escapar(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  function pintar(lista, texto) {
+    if (!searchResults) return;
+    if (!lista.length) {
+      searchResults.innerHTML = '<p class="search-vazio">Nada encontrado para <b>' +
+        escapar(texto) + '</b>. Tente um tema mais amplo — cultura, eleições, economia, moda.</p>';
+      return;
+    }
+    var html = '<p class="search-contagem">' + lista.length +
+      (lista.length === 1 ? ' resultado' : ' resultados') + '</p><ul class="search-lista">';
+    lista.forEach(function (r) {
+      var d = r.doc;
+      html += '<li class="search-item"><a href="' + escapar(d.u) + '">' +
+        '<span class="search-item__tag">' + escapar(d.e || d.k) + '</span>' +
+        '<span class="search-item__titulo">' + escapar(d.t) + '</span>' +
+        (d.r ? '<span class="search-item__resumo">' + escapar(d.r) + '…</span>' : '') +
+        (d.a ? '<span class="search-item__autor">' + escapar(d.a) + '</span>' : '') +
+        '</a></li>';
+    });
+    searchResults.innerHTML = html + '</ul>';
+  }
+
+  function rodarBusca() {
+    var texto = searchInput ? searchInput.value.trim() : '';
+    if (!searchResults) return;
+    if (!texto) { searchResults.innerHTML = ''; return; }
+    searchResults.innerHTML = '<p class="search-contagem">Buscando…</p>';
+    carregarIndice().then(function () {
+      pintar(buscar(texto), texto);
+    })['catch'](function () {
+      searchResults.innerHTML = '<p class="search-vazio">Não consegui carregar o índice de busca. Recarregue a página e tente de novo.</p>';
+    });
+  }
+
+  var adiar;
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      clearTimeout(adiar);
+      adiar = setTimeout(rodarBusca, 160);
+    });
+    searchInput.addEventListener('focus', carregarIndice);
+  }
   if (searchForm) {
     searchForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var hint = $('.search-panel__hint');
-      var term = searchInput ? searchInput.value.trim() : '';
-      if (!hint) return;
-      hint.textContent = term
-        ? 'Busca por “' + term + '”: conecte o mecanismo de busca do back-end para exibir resultados.'
-        : 'Digite um termo para buscar.';
+      clearTimeout(adiar);
+      rodarBusca();
+    });
+  }
+  if (searchHint) {
+    searchHint.addEventListener('click', function (e) {
+      var alvo = e.target.closest('[data-busca]');
+      if (!alvo || !searchInput) return;
+      searchInput.value = alvo.getAttribute('data-busca');
+      rodarBusca();
+      searchInput.focus();
     });
   }
 
@@ -145,32 +403,6 @@
     updateParallax();
   }
 
-  /* ---------- Newsletter ---------- */
-  var newsletter = $('#newsletterForm');
-  if (newsletter) {
-    var emailField = $('#newsletterEmail');
-    var status = $('#newsletterStatus');
-    newsletter.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var value = emailField.value.trim();
-      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
-      status.classList.toggle('is-ok', valid);
-      emailField.classList.toggle('is-invalid', !valid);
-      emailField.setAttribute('aria-invalid', String(!valid));
-      if (!valid) {
-        status.textContent = 'Informe um e-mail válido, no formato nome@dominio.com.';
-        emailField.focus();
-        return;
-      }
-      status.textContent = 'Pronto. Confirme a inscrição no e-mail que acabamos de enviar.';
-      newsletter.reset();
-    });
-    emailField.addEventListener('input', function () {
-      emailField.classList.remove('is-invalid');
-      emailField.removeAttribute('aria-invalid');
-    });
-  }
-
   /* ---------- Player de áudio (maquete visual) ---------- */
   $$('[data-player]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -218,6 +450,12 @@
   });
 
   /* ---------- Carrossel ---------- */
+  /* O trilho é um scroller: navegar é rolar. A posição manda em tudo — índice,
+     bolinhas e contador saem do scrollLeft —, então arrastar com o dedo e
+     clicar na seta passam pelo mesmo caminho e nunca saem de sincronia. */
+  var suportaRolagemAnimada =
+    window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+
   $$('[data-carousel]').forEach(function (root) {
     var track = $('[data-carousel-track]', root);
     if (!track) return;
@@ -235,13 +473,23 @@
     var timer = null;
     var paused = reduceMotion;      // sem autoplay para quem pede menos movimento
     var visible = false;
+    var agendado = false;
 
-    function render() {
-      track.style.transform = 'translate3d(' + (-index * 100) + '%,0,0)';
+    function larguraSlide() {
+      return slides[0].getBoundingClientRect().width || track.clientWidth || 1;
+    }
+
+    function indiceAtual() {
+      var i = Math.round(track.scrollLeft / larguraSlide());
+      return Math.max(0, Math.min(total - 1, i));
+    }
+
+    function pintar() {
       slides.forEach(function (s, i) {
-        s.setAttribute('aria-hidden', String(i !== index));
+        var atual = i === index;
+        s.setAttribute('aria-hidden', String(!atual));
         $$('a, button', s).forEach(function (f) {
-          if (i === index) { f.removeAttribute('tabindex'); } else { f.setAttribute('tabindex', '-1'); }
+          if (atual) { f.removeAttribute('tabindex'); } else { f.setAttribute('tabindex', '-1'); }
         });
       });
       dots.forEach(function (d, i) {
@@ -251,9 +499,25 @@
       if (elCurrent) elCurrent.textContent = String(index + 1);
     }
 
-    function go(to) {
-      index = (to + total) % total;
-      render();
+    function aoRolar() {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(function () {
+        agendado = false;
+        var i = indiceAtual();
+        if (i !== index) { index = i; pintar(); }
+      });
+    }
+    track.addEventListener('scroll', aoRolar, { passive: true });
+
+    function go(para, instantaneo) {
+      var i = (para + total) % total;
+      track.scrollTo({
+        left: i * larguraSlide(),
+        behavior: (instantaneo || reduceMotion) ? 'auto' : 'smooth'
+      });
+      index = i;
+      pintar();
     }
     function next() { go(index + 1); }
     function prev() { go(index - 1); }
@@ -292,6 +556,9 @@
     root.addEventListener('focusout', function (e) {
       if (!root.contains(e.relatedTarget)) start();
     });
+    // arrastar com o dedo é rolagem nativa; só seguramos a passagem automática
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('touchend', start, { passive: true });
 
     // setas do teclado
     root.addEventListener('keydown', function (e) {
@@ -299,16 +566,13 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); start(); }
     });
 
-    // arrastar no celular
-    var x0 = null;
-    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
-    track.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 42) { if (dx < 0) { next(); } else { prev(); } }
-      x0 = null;
-      start();
-    }, { passive: true });
+    // ao mudar a largura, o slide atual tem de continuar encaixado
+    var larguraAnterior = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === larguraAnterior) return;
+      larguraAnterior = window.innerWidth;
+      go(index, true);
+    });
 
     // só roda enquanto está na tela
     if ('IntersectionObserver' in window) {
@@ -323,13 +587,46 @@
       if (document.hidden) { stop(); } else { start(); }
     });
 
+    /* Navegador sem animação dirigida por rolagem: refazemos o esmaecimento
+       na mão, com uma animação pausada por slide cujo tempo acompanha a
+       posição. Mesma curva do CSS, para não haver duas aparências. */
+    if (!suportaRolagemAnimada && !reduceMotion) {
+      var figuras = $$('.carousel__figure', track);
+      var animacoes = figuras.map(function (fig) {
+        var a = fig.animate(
+          [
+            { opacity: 0, transform: 'translateX(16%)', offset: 0 },
+            { opacity: 1, transform: 'none', offset: 0.42 },
+            { opacity: 1, transform: 'none', offset: 0.58 },
+            { opacity: 0, transform: 'translateX(-16%)', offset: 1 }
+          ],
+          { duration: 1000, fill: 'both', easing: 'linear' }
+        );
+        a.pause();
+        return a;
+      });
+      var sincronizar = function () {
+        var caixa = track.getBoundingClientRect();
+        figuras.forEach(function (fig, i) {
+          var r = fig.getBoundingClientRect();
+          // 0 quando o slide ainda está à direita, 1 quando já saiu pela esquerda
+          var progresso = (caixa.right - r.left) / (caixa.width + r.width);
+          animacoes[i].currentTime = Math.max(0, Math.min(1, progresso)) * 1000;
+        });
+      };
+      track.addEventListener('scroll', function () {
+        window.requestAnimationFrame(sincronizar);
+      }, { passive: true });
+      window.addEventListener('resize', sincronizar);
+      sincronizar();
+    }
+
     root.classList.toggle('is-paused', paused);
-    render();
+    pintar();
     start();
   });
 
-
-  /* ---------- Vídeos externos: só carregam ao clicar ---------- */
+/* ---------- Vídeos externos: só carregam ao clicar ---------- */
   $$('[data-embed-start]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var frame = btn.closest('[data-embed]');

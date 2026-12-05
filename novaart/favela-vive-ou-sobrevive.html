@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "A favela vive ou sobrevive?",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Allan Pinheiro" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Allan Pinheiro" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Direitos"
 }
 </script>
@@ -49,20 +49,73 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#arte">Reportagens</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#direitos">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#economia">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#esporte">Reportagens</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#lazer">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#politica">Reportagens</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#tendencias">Reportagens</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -86,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -94,15 +148,54 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="index.html#arte">Reportagens</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="index.html#direitos">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="index.html#economia">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="index.html#esporte">Reportagens</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="index.html#lazer">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="index.html#politica">Reportagens</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="index.html#tendencias">Reportagens</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -119,7 +212,7 @@
       <div class="article-head__inner">
         <p class="kicker">Direitos · Cultura periférica</p>
         <h1 class="article-title">A favela vive ou sobrevive? Analogia do projeto Favela Vive</h1>
-        <p class="article-standfirst">Rap e funk denunciam desigualdade, violência policial e descaso — mas também contam trajetórias de ascensão que servem de motivação para quem sonha com uma vida melhor.</p>
+        <p class="article-standfirst">Rap e funk denunciam desigualdade, violência policial e descaso, mas também contam trajetórias de ascensão que servem de motivação para quem sonha com uma vida melhor.</p>
       </div>
 
       <div class="byline">
@@ -147,18 +240,18 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/favela-vive/capa.jpg" alt="Ilustração de um conjunto de lajes e janelas acesas sob ondas sonoras" fetchpriority="high" decoding="async">
+          <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="De costas, homem veste camiseta preta com a logomarca Favela Vive estampada em letras brancas; ao fundo, outra pessoa de boné" fetchpriority="high" decoding="async">
         </div>
-        <figcaption><b>Sonhos tão a quilômetros, a morte tá a milímetros.</b> Ilustração: NovaArt.</figcaption>
+        <figcaption><b>Sonhos tão a quilômetros, a morte tá a milímetros.</b></figcaption>
       </figure>
     </div>
   </header>
 
   <div class="shell">
     <div class="article-body">
-      <p>O rap e o funk desempenham um papel cultural fundamental na representatividade das periferias. Eles não só mostram a resistência dessas comunidades, mas também retratam as vivências e as lutas diárias pela sobrevivência. Como diz a letra “Favela vive coisas que só quem é favela vive. Sonhos tão a quilômetros, a morte tá a milímetros”, do cantor MC Hariel, a vida na favela é repleta de desafios intensos. É uma jornada de mão única, onde as pessoas enfrentam a proximidade constante da morte enquanto continuam a lutar pelos seus sonhos, que parecem distantes, mas sempre presentes na busca por uma vida melhor.</p>
+      <p>O rap e o funk desempenham um papel cultural fundamental na representatividade das periferias. Eles não só mostram a resistência dessas comunidades, mas também retratam as vivências e as lutas diárias pela sobrevivência. Como diz a letra <a class="link-fonte" href="https://youtu.be/R_4Clufmtq8?t=171" target="_blank" rel="noopener" title="Favela Vive 5, trecho de MC Hariel, no YouTube">“Favela vive coisas que só quem é favela vive. Sonhos tão a quilômetros, a morte tá a milímetros”, do cantor MC Hariel</a>, a vida na favela é repleta de desafios intensos. É uma jornada de mão única, onde as pessoas enfrentam a proximidade constante da morte enquanto continuam a lutar pelos seus sonhos, que parecem distantes, mas sempre presentes na busca por uma vida melhor.</p>
 
-      <p>Promover visibilidade para a favela denunciando as desigualdades, o descaso e o preconceito enfrentados é uma ação fundamental para a sociedade. A marginalização imposta pela mídia e a violência policial são alguns dos temas mais abordados nas letras de rap e funk. Como o rapper Funkero expressa em <i>Favela Vive 2</i>: “somos a tribo perdida, trazida de longe, somos filhos da lama, Brasil que a mídia esconde. Nos empurram todo dia goela abaixo, ódio, medo, desespero e incentivo à violência. Dizem que somos bandidos, mas quem mata usa farda e exala despreparo e truculência”. Essas palavras denunciam a forma como a favela é estigmatizada, enquanto a verdadeira violência muitas vezes vem de quem deveria proteger a população.</p>
+      <p>Promover visibilidade para a favela denunciando as desigualdades, o descaso e o preconceito enfrentados é uma ação fundamental para a sociedade. A marginalização imposta pela mídia e a violência policial são alguns dos temas mais abordados nas letras de rap e funk. Como o rapper Funkero expressa em <a class="link-fonte" href="https://youtu.be/XYvrwZmjXJY?t=204" target="_blank" rel="noopener" title="Favela Vive 2, trecho de Funkero, no YouTube"><i>Favela Vive 2</i>: “somos a tribo perdida, trazida de longe, somos filhos da lama, Brasil que a mídia esconde. Nos empurram todo dia goela abaixo, ódio, medo, desespero e incentivo à violência. Dizem que somos bandidos, mas quem mata usa farda e exala despreparo e truculência”</a>. Essas palavras denunciam a forma como a favela é estigmatizada, enquanto a verdadeira violência muitas vezes vem de quem deveria proteger a população.</p>
 
       <h3>A dor que só comove quando é importada</h3>
 
@@ -166,14 +259,14 @@
 
       <blockquote class="pullquote">
         <p>“A cada 23 minutos morre um jovem negro, mais um nego drama, tipo João Pedro, mas por aqui a dor só gera comoção quando a manchete é americana.”</p>
-        <cite>Cesar MC, em <i>Favela Vive 4</i></cite>
+        <cite><a class="link-fonte" href="https://youtu.be/SZ1H5lIOIuU?t=636" target="_blank" rel="noopener">Cesar MC, em <i>Favela Vive 4</i></a></cite>
       </blockquote>
 
       <p>O verso destaca como, no Brasil, tragédias como a de João Pedro, também vítima de violência policial, só geram comoção quando ganham repercussão internacional, mostrando a indiferença social ao sofrimento do povo negro brasileiro, que só se torna visível quando está no discurso global.</p>
 
       <h3>O abismo entre as classes</h3>
 
-      <p>Além disso, a desigualdade estrutural também é um tema recorrente, em que o estado favorece os ricos e poderosos enquanto negligencia serviços essenciais para a população mais pobre, como educação e saúde, como denuncia DK47 em sua participação em <i>Favela Vive 5</i>: “tem um médico de plantão pra 27 pacientes, e 27 assessores pra apenas um deputado. É o país dentro do buraco, tu vê o professor humilhado dentro da sala de aula por um salário de esmola.” Essa reflexão traz à tona o abismo entre as condições de vida das classes sociais e a falta de investimento em áreas cruciais, que deveriam ser direitos básicos de todos.</p>
+      <p>Além disso, a desigualdade estrutural também é um tema recorrente, em que o estado favorece os ricos e poderosos enquanto negligencia serviços essenciais para a população mais pobre, como educação e saúde, <a class="link-fonte" href="https://youtu.be/R_4Clufmtq8?t=31" target="_blank" rel="noopener" title="Favela Vive 5, trecho de DK47, no YouTube">como denuncia DK47 em sua participação em <i>Favela Vive 5</i>: “tem um médico de plantão pra 27 pacientes, e 27 assessores pra apenas um deputado. É o país dentro do buraco, tu vê o professor humilhado dentro da sala de aula por um salário de esmola.”</a> Essa reflexão traz à tona o abismo entre as condições de vida das classes sociais e a falta de investimento em áreas cruciais, que deveriam ser direitos básicos de todos.</p>
 
       <h3>Mais do que denúncia</h3>
 
@@ -183,10 +276,22 @@
 
       <blockquote class="pullquote">
         <p>“Eu sou daqueles que acredita que pensar sobre a vitória vai fazer que você vença. […] Um poeta no topo, um favelado rico. Os humilhados serão exaltados!”</p>
-        <cite>Choice, em <i>Favela Vive 3</i></cite>
+        <cite><a class="link-fonte" href="https://youtu.be/avbOUVHr0QI?t=431" target="_blank" rel="noopener">Choice, em <i>Favela Vive 3</i></a></cite>
       </blockquote>
     </div>
   </div>
+
+
+  <aside class="autor" aria-label="Autoria">
+    <div class="shell autor__inner">
+      <img class="autor__foto"
+           src="assets/autores/allan-pinheiro.jpg"
+           srcset="assets/autores/allan-pinheiro-160.jpg 160w, assets/autores/allan-pinheiro.jpg 320w"
+           sizes="(max-width:700px) 72px, 92px"
+           alt="Retrato de Allan Pinheiro" width="320" height="320" loading="lazy" decoding="async">
+      <p class="autor__nome">Allan Pinheiro</p>
+    </div>
+  </aside>
 
   <section class="related" aria-labelledby="related-titulo">
     <div class="shell">
@@ -197,7 +302,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
@@ -205,7 +310,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="houston-sao-paulo.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/houston/steven.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="houston-sao-paulo.html">Entre Houston e São Paulo</a></h3>
@@ -213,7 +318,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="ia-designers.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/ia-designers/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1263w" height="734" width="1263" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="ia-designers.html">IA desafia o espaço dos designers</a></h3>
@@ -229,7 +334,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
@@ -251,7 +356,7 @@
       <ul>
         <li><a href="index.html#multimidia">Multimídia</a></li>
         <li><a href="#reportagens">Reportagens</a></li>
-        <li><a href="index.html#manifesto">Sobre</a></li>
+        <li><a href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -260,7 +365,6 @@
       <ul>
         <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
         <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
-        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
       </ul>
     </nav>
   </div>

@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "Entre Houston e São Paulo",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Person", "name": "Guilherme Chagas" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Person","name": "Guilherme Chagas" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Direitos"
 }
 </script>
@@ -49,20 +49,73 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#arte">Reportagens</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#direitos">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#economia">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#esporte">Reportagens</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#lazer">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#politica">Reportagens</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#tendencias">Reportagens</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -86,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -94,15 +148,54 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="index.html#arte">Reportagens</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="index.html#direitos">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="index.html#economia">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="index.html#esporte">Reportagens</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="index.html#lazer">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="index.html#politica">Reportagens</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="index.html#tendencias">Reportagens</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -147,7 +240,7 @@
 
       <figure class="cover">
         <div class="media">
-          <img src="assets/houston/steven.jpg" alt="Steven Burgess durante sua visita ao Brasil" fetchpriority="high" decoding="async">
+          <img src="assets/houston/steven.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/houston/steven-400.jpg 400w, assets/houston/steven-1200.jpg 1200w, assets/houston/steven.jpg 1600w" height="1403" width="1600" alt="Steven Burgess durante sua visita ao Brasil" fetchpriority="high" decoding="async">
         </div>
         <figcaption><b>Steven Burgess em sua visita ao Brasil.</b> Foto: arquivo pessoal.</figcaption>
       </figure>
@@ -160,7 +253,7 @@
 
       <p>Foi o caso de Steven Burgess, estudante americano de 21 anos que vive em Houston, no Texas. Aos poucos, ele construiu uma relação com o Brasil que começou muito antes de desembarcar em São Paulo. A música, o cinema e a vontade de conhecer novas culturas despertaram seu interesse pelo país e fizeram com que buscasse uma oportunidade de estudar português por aqui.</p>
 
-      <p>Filho de mãe mexicana, Steven cresceu tendo contato com o espanhol. Para ele, aprender português seria um próximo passo natural, já que os dois idiomas podem ser considerados primos. A motivação, no entanto, não estava restrita ao aprendizado de uma nova língua. O interesse pela cultura brasileira já fazia parte de sua rotina por meio da música e do cinema.</p>
+      <p>Filho de mãe mexicana, Steven cresceu tendo contato com o espanhol. Para ele, aprender português seria um próximo passo natural, já que os dois idiomas podem ser considerados primos. A motivação, no entanto, não estava restrita ao aprendizado de uma nova língua. <a class="link-fonte" href="cinema-nacional.html">O interesse pela cultura brasileira já fazia parte de sua rotina por meio da música e do cinema.</a></p>
 
       <blockquote class="pullquote">
         <p>“A minha grande razão para aprender português é que eu amo a música brasileira, como MPB, bossa nova e tropicália. Também gosto muito dos filmes brasileiros, de diretores como Hector Babenco e Glauber Rocha. Eu amo toda essa arte.”</p>
@@ -176,7 +269,7 @@
       <p>O que mais chamou sua atenção foi a quantidade de possibilidades oferecidas pela metrópole. Para alguém que se considera curioso e gosta de conhecer pessoas, São Paulo parecia reunir diferentes culturas, manifestações artísticas e espaços de convivência em um mesmo território. “Eu gosto muito de cidades grandes. Sou uma pessoa muito curiosa e gosto de ter muitas coisas para fazer, conhecer muitas pessoas e descobrir lugares diferentes”, afirmou.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/paulista.jpg" alt="Steven e amigos na Avenida Paulista" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/paulista.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/paulista-400.jpg 400w, assets/houston/paulista-1200.jpg 1200w, assets/houston/paulista.jpg 1500w" height="1312" width="1500" alt="Steven e amigos na Avenida Paulista" loading="lazy" decoding="async"></div>
         <figcaption>Steven e amigos na Avenida Paulista. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -195,7 +288,7 @@
       <p>Mais do que visitar pontos turísticos ou conhecer lugares famosos, Steven procurou estabelecer relações com as pessoas que encontrou pelo caminho. Essa vontade, segundo ele, surgiu ainda na infância, influenciada pelas experiências de viver em diferentes países.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/amigos.jpg" alt="Steven reunido com amigos durante a estadia em São Paulo" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/amigos.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/amigos-400.jpg 400w, assets/houston/amigos-1200.jpg 1200w, assets/houston/amigos.jpg 1500w" height="1312" width="1500" alt="Steven reunido com amigos durante a estadia em São Paulo" loading="lazy" decoding="async"></div>
         <figcaption>Steven e seus amigos durante a estadia em São Paulo. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -211,7 +304,7 @@
       <p>Uma das formas que encontrou para iniciar essas relações foi por meio da música. Ao conhecer alguém, costumava perguntar sobre seus artistas e canções favoritos. A partir das respostas, montava playlists com músicas indicadas pelas pessoas que encontrava em cada país.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/fotografia.jpg" alt="Steven com uma amiga, registrando o momento em fotografia" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/fotografia.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/fotografia-400.jpg 400w, assets/houston/fotografia-1200.jpg 1200w, assets/houston/fotografia.jpg 1500w" height="1312" width="1500" alt="Steven com uma amiga, registrando o momento em fotografia" loading="lazy" decoding="async"></div>
         <figcaption>Steven, uma amiga e sua paixão pela fotografia. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -221,7 +314,7 @@
 
       <p>“Quando assisti aos filmes brasileiros, percebi que havia muitos atores que não eram famosos. Em filmes como <i>Cidade de Deus</i>, encontrei histórias muito realistas, com personagens que poderiam ser pessoas como eu e você”, disse. Ele também associa parte dessa diferença à busca pelo escapismo, característica que identifica no consumo de entretenimento dos Estados Unidos: “Eu acho que uma parte muito grande dos Estados Unidos é o escapismo. As pessoas não querem pensar nos problemas sociais. Às vezes, procuram uma fantasia para escapar de problemas que não conseguem controlar”.</p>
 
-      <p>Nota-se que a grande fase do pão e circo ainda permanece na sociedade, não se limitando apenas aos Estados Unidos. Uma pesquisa do Global Soft Power 2026 revelou as dez maiores potências de soft power do planeta, medindo como os países são percebidos em termos de reputação, influência, cultura, diplomacia, inovação, governança e capacidade de atrair investimentos, turismo e talentos. Ao analisar a tabela, nota-se que o primeiro colocado é a terra do Tio Sam.</p>
+      <p>Nota-se que a grande fase do pão e circo ainda permanece na sociedade, não se limitando apenas aos Estados Unidos. <a class="link-fonte" href="https://brandfinance.com/insights/global-soft-power-index-2026-executive-summary" target="_blank" rel="noopener">Uma pesquisa do Global Soft Power 2026 revelou as dez maiores potências de soft power do planeta, medindo como os países são percebidos em termos de reputação, influência, cultura, diplomacia, inovação, governança e capacidade de atrair investimentos, turismo e talentos.</a> Ao analisar a tabela, nota-se que o primeiro colocado é a terra do Tio Sam.</p>
 
       <p>A opinião não significa que todo o cinema americano siga uma única fórmula ou que o brasileiro esteja livre de produções comerciais. Mas revela como o contato com outras cinematografias pode ampliar a percepção sobre a maneira como cada país conta suas próprias histórias.</p>
 
@@ -272,7 +365,7 @@
       <p>Outro estereótipo que questionou foi a ideia de que todo estrangeiro que viaja ao Brasil possui uma condição financeira confortável. “Eu acho que existe um estereótipo de que os americanos que visitam o Brasil têm muito dinheiro e não precisam se preocupar com os gastos. Mas eu não venho de uma família rica. Se não fosse pela oportunidade que recebi da minha faculdade, provavelmente não conseguiria ter vindo ao Brasil”, explicou.</p>
 
       <figure class="figure">
-        <div class="media"><img src="assets/houston/bob-esponja.jpg" alt="Steven com uma amiga durante um passeio em São Paulo" loading="lazy" decoding="async"></div>
+        <div class="media"><img src="assets/houston/bob-esponja.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/houston/bob-esponja-400.jpg 400w, assets/houston/bob-esponja-1200.jpg 1200w, assets/houston/bob-esponja.jpg 1500w" height="1315" width="1500" alt="Steven com uma amiga durante um passeio em São Paulo" loading="lazy" decoding="async"></div>
         <figcaption>Steven com uma amiga durante um passeio pela cidade. <b>Foto: arquivo pessoal</b></figcaption>
       </figure>
 
@@ -280,7 +373,7 @@
 
       <h2>Um novo olhar sobre o próprio país</h2>
 
-      <p>Ao comparar Brasil e Estados Unidos, Steven também percebeu semelhanças que não esperava encontrar. A diversidade de São Paulo, a variedade gastronômica e a quantidade de atividades culturais fizeram com que enxergasse a cidade de uma maneira próxima à de Houston. A política foi outro assunto que apareceu na conversa: para ele, os debates entre direita e esquerda nos dois países apresentam semelhanças, principalmente na maneira como determinadas pautas são discutidas.</p>
+      <p>Ao comparar Brasil e Estados Unidos, Steven também percebeu semelhanças que não esperava encontrar. A diversidade de São Paulo, a variedade gastronômica e <a class="link-fonte" href="cultura-nao-tem-preco.html">a quantidade de atividades culturais</a> fizeram com que enxergasse a cidade de uma maneira próxima à de Houston. A política foi outro assunto que apareceu na conversa: para ele, os debates entre direita e esquerda nos dois países apresentam semelhanças, principalmente na maneira como determinadas pautas são discutidas.</p>
 
       <p>A experiência de Steven não apaga os problemas enfrentados diariamente pela população brasileira. A violência, as desigualdades sociais, as dificuldades no acesso a serviços públicos e as limitações econômicas continuam fazendo parte da realidade do país. Também não significa que o Brasil ofereça melhores condições de vida do que os Estados Unidos em todos os aspectos.</p>
 
@@ -311,7 +404,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="ia-designers.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/ia-designers/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/ia-designers/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/ia-designers/capa-400.jpg 400w, assets/ia-designers/capa-1200.jpg 1200w, assets/ia-designers/capa.jpg 1263w" height="734" width="1263" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="ia-designers.html">IA desafia o espaço dos designers</a></h3>
@@ -319,7 +412,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -327,7 +420,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Economia · Podcast</p>
           <h3 class="card__title"><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></h3>
@@ -343,7 +436,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
@@ -365,7 +458,7 @@
       <ul>
         <li><a href="index.html#multimidia">Multimídia</a></li>
         <li><a href="#reportagens">Reportagens</a></li>
-        <li><a href="index.html#manifesto">Sobre</a></li>
+        <li><a href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -374,7 +467,6 @@
       <ul>
         <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
         <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
-        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
       </ul>
     </nav>
   </div>

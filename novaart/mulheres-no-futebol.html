@@ -34,8 +34,8 @@
   "@type": "NewsArticle",
   "headline": "“Eu apanhava todos os dias”: os obstáculos das mulheres no futebol",
   "datePublished": "2026-11-22",
-  "author": { "@type": "Organization", "name": "Redação NovaArt" },
-  "publisher": { "@type": "Organization", "name": "NovaArt" },
+  "author": { "@type": "Organization","name": "Redação NovaArt" },
+  "publisher": { "@type": "Organization","name": "NovaArt" },
   "articleSection": "Esporte"
 }
 </script>
@@ -49,20 +49,73 @@
 <header class="site-header" id="siteHeader">
   <div class="site-header__bar shell">
     <a class="wordmark" href="index.html" data-home aria-label="Portal NovaArt, página inicial">
-      <img class="logo logo--h" src="assets/novaart-horizontal.png" alt="Portal NovaArt" width="1100" height="326" fetchpriority="high">
+      <img class="logo logo--h" src="assets/novaart-horizontal.png" decoding="async" alt="Portal NovaArt" width="760" height="225" fetchpriority="high">
     </a>
 
     <nav class="nav" aria-label="Navegação principal">
       <ul class="nav__list">
-        <li><a class="nav__link" href="index.html" data-home>Início</a></li>
-        <li><a class="nav__link" href="index.html#arte">Arte</a></li>
-        <li><a class="nav__link" href="index.html#direitos">Direitos</a></li>
-        <li><a class="nav__link" href="index.html#economia">Economia</a></li>
-        <li><a class="nav__link" href="index.html#esporte">Esporte</a></li>
-        <li><a class="nav__link" href="index.html#lazer">Lazer</a></li>
-        <li><a class="nav__link" href="index.html#politica">Política</a></li>
-        <li><a class="nav__link" href="index.html#tendencias">Tendências</a></li>
-        <li><a class="nav__link" href="index.html#manifesto">Sobre</a></li>
+        <li class="nav__item"><a class="nav__link" href="index.html" data-home>Início</a></li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#arte" aria-haspopup="true" aria-expanded="false">Arte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#arte">Reportagens</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#direitos" aria-haspopup="true" aria-expanded="false">Direitos<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#direitos">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#economia" aria-haspopup="true" aria-expanded="false">Economia<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#economia">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#esporte" aria-haspopup="true" aria-expanded="false">Esporte<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#esporte">Reportagens</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#lazer" aria-haspopup="true" aria-expanded="false">Lazer<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul class="submenu__lista">
+              <li><a href="index.html#lazer">Reportagens</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#politica" aria-haspopup="true" aria-expanded="false">Política<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#politica">Reportagens</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item nav__item--menu">
+          <a class="nav__link" href="index.html#tendencias" aria-haspopup="true" aria-expanded="false">Tendências<span class="nav__seta" aria-hidden="true"></span></a>
+          <div class="submenu submenu--direita">
+            <ul class="submenu__lista">
+              <li><a href="index.html#tendencias">Reportagens</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="nav__item"><a class="nav__link" href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -86,7 +139,8 @@
       <input class="search-form__input" id="searchInput" type="search" name="q" placeholder="Busque por reportagens, temas ou autores" autocomplete="off">
       <button class="search-form__submit" type="submit">Buscar</button>
     </form>
-    <p class="search-panel__hint">Sugestões: algoritmos, atenção, cidades, várzea, trabalho</p>
+    <p class="search-panel__hint">Sugestões: <button type="button" data-busca="eleições">eleições</button><button type="button" data-busca="inteligência artificial">inteligência artificial</button><button type="button" data-busca="futebol feminino">futebol feminino</button><button type="button" data-busca="periferia">periferia</button><button type="button" data-busca="economia">economia</button><button type="button" data-busca="cultura">cultura</button></p>
+    <div class="search-resultados" id="searchResults" aria-live="polite"></div>
     <button class="search-panel__close" id="searchClose" aria-label="Fechar busca">Fechar</button>
   </div>
 </div>
@@ -94,15 +148,54 @@
 <!-- Menu mobile -->
 <div class="mobile-menu" id="mobileMenu" hidden>
   <nav class="mobile-menu__nav" aria-label="Navegação mobile">
-    <a href="index.html" data-home>Início</a>
-    <a href="index.html#arte">Arte</a>
-    <a href="index.html#direitos">Direitos</a>
-    <a href="index.html#economia">Economia</a>
-    <a href="index.html#esporte">Esporte</a>
-    <a href="index.html#lazer">Lazer</a>
-    <a href="index.html#politica">Política</a>
-    <a href="index.html#tendencias">Tendências</a>
-    <a href="index.html#manifesto">Sobre</a>
+    <a class="mobile-menu__sec" href="index.html" data-home>Início</a>
+    <details class="mobile-menu__grupo">
+      <summary>Arte</summary>
+      <ul>
+        <li><a href="index.html#arte">Reportagens</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Direitos</summary>
+      <ul>
+        <li><a href="index.html#direitos">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Economia</summary>
+      <ul>
+        <li><a href="index.html#economia">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Esporte</summary>
+      <ul>
+        <li><a href="index.html#esporte">Reportagens</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Lazer</summary>
+      <ul>
+        <li><a href="index.html#lazer">Reportagens</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Política</summary>
+      <ul>
+        <li><a href="index.html#politica">Reportagens</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
+      </ul>
+    </details>
+    <details class="mobile-menu__grupo">
+      <summary>Tendências</summary>
+      <ul>
+        <li><a href="index.html#tendencias">Reportagens</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
+      </ul>
+    </details>
+    <a class="mobile-menu__sec" href="index.html#manifesto">Sobre nós</a>
   </nav>
   <p class="mobile-menu__foot">Jornalismo para interpretar o presente.</p>
 </div>
@@ -124,7 +217,7 @@
 
       <div class="byline">
         <p class="byline__who">
-          Por <strong>Redação NovaArt</strong>
+          Por <strong>Hebert Dabanovich</strong>
           <em>· <time datetime="2026-11-22">22 de novembro de 2026</time> · 11 min de leitura</em>
         </p>
         <div class="share">
@@ -146,10 +239,8 @@
       </div>
 
       <figure class="cover">
-        <div class="media">
-          <img src="assets/mulheres-esporte/capa.jpg" alt="Ilustração de um campo de futebol visto de cima, com a bola no círculo central" fetchpriority="high" decoding="async">
-        </div>
-        <figcaption><b>O caminho até o gramado começa muito antes do primeiro treino.</b> Ilustração: NovaArt.</figcaption>
+        <div class="media"><img src="assets/mulheres-esporte/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/mulheres-esporte/capa-400.jpg 400w, assets/mulheres-esporte/capa-1200.jpg 1200w, assets/mulheres-esporte/capa.jpg 1600w" width="1600" height="1066" alt="Jogadora de uniforme azul-claro agradece à torcida junto ao alambrado, após a partida" fetchpriority="high" decoding="async"></div>
+        <figcaption><b>O reconhecimento que vem da arquibancada.</b></figcaption>
       </figure>
     </div>
   </header>
@@ -273,6 +364,14 @@
 
       <p>O Brasil será sede da Copa do Mundo Feminina de 2027, marcada para ocorrer entre 24 de junho e 25 de julho. A realização do torneio coloca o futebol feminino brasileiro em um período de maior visibilidade e amplia o debate sobre os investimentos necessários para o desenvolvimento da modalidade.</p>
 
+      <figure class="figrow figrow--duplo">
+        <div class="figrow__grid">
+          <div><img src="assets/mulheres-esporte/taca-rio.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/mulheres-esporte/taca-rio-400.jpg 400w, assets/mulheres-esporte/taca-rio.jpg 984w" width="984" height="1312" alt="Taça da Copa do Mundo Feminina em redoma de vidro, ao pôr do sol, com o Rio ao fundo" loading="lazy" decoding="async"></div>
+          <div><img src="assets/mulheres-esporte/taca-sorteio.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 50vw, 720px" srcset="assets/mulheres-esporte/taca-sorteio-400.jpg 400w, assets/mulheres-esporte/taca-sorteio-1200.jpg 1200w, assets/mulheres-esporte/taca-sorteio.jpg 1600w" width="1600" height="1090" alt="Taça da Copa do Mundo Feminina exposta sobre pedestal, em fundo azul e verde" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption>A taça da Copa do Mundo Feminina, que o Brasil recebe em 2027. <b>Fotos: divulgação/FIFA e Luciana Vermell/CBF</b></figcaption>
+      </figure>
+
       <p>A CBF projeta destinar mais de R$ 685 milhões às competições femininas entre 2024 e 2029. O planejamento também prevê crescimento no calendário e no número de partidas organizadas pela entidade. Os resultados recentes mostram a capacidade de mobilização do futebol feminino: a final do Campeonato Brasileiro Feminino A1 de 2026, disputada entre São Paulo e Corinthians, reuniu 49.405 torcedores, segundo a CBF.</p>
 
       <p>Apesar da expansão do público e dos investimentos, o desafio permanece em transformar o crescimento das principais competições em oportunidades de formação e trabalho para mulheres de diferentes regiões e condições sociais.</p>
@@ -285,6 +384,17 @@
     </div>
   </div>
 
+  <aside class="autor" aria-label="Autoria">
+    <div class="shell autor__inner">
+      <img class="autor__foto"
+           src="assets/autores/hebert-dabanovich.jpg"
+           srcset="assets/autores/hebert-dabanovich-160.jpg 160w, assets/autores/hebert-dabanovich.jpg 320w"
+           sizes="(max-width:700px) 72px, 92px"
+           alt="Retrato de Hebert Dabanovich" width="320" height="320" loading="lazy" decoding="async">
+      <p class="autor__nome">Hebert Dabanovich</p>
+    </div>
+  </aside>
+
   <section class="related" aria-labelledby="related-titulo">
     <div class="shell">
       <div class="section-head reveal">
@@ -294,7 +404,7 @@
       <div class="related-grid">
         <article class="card reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Esporte</p>
           <h3 class="card__title"><a href="futebol-americano.html">Além da bola redonda</a></h3>
@@ -302,7 +412,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="favela-vive-ou-sobrevive.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/favela-vive/capa.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/favela-vive/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/favela-vive/capa-400.jpg 400w, assets/favela-vive/capa.jpg 1200w" height="799" width="1200" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="favela-vive-ou-sobrevive.html">A favela vive ou sobrevive?</a></h3>
@@ -310,7 +420,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="cultura-coisa-de-bairro.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cultura-bairro/fachada.jpg" alt="" loading="lazy" decoding="async">
+            <img src="assets/cultura-bairro/fachada.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 27vw, 378px" srcset="assets/cultura-bairro/fachada-400.jpg 400w, assets/cultura-bairro/fachada.jpg 674w" height="538" width="674" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Direitos</p>
           <h3 class="card__title"><a href="cultura-coisa-de-bairro.html">Cultura também é coisa de bairro</a></h3>
@@ -326,7 +436,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__top">
     <div class="site-footer__brand">
-      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="700" height="669" loading="lazy" decoding="async">
+      <img class="logo logo--v" src="assets/novaart-vertical.png" alt="Portal NovaArt" width="560" height="535" loading="lazy" decoding="async">
       <p class="site-footer__slogan">Jornalismo para interpretar o presente.</p>
     </div>
 
@@ -348,7 +458,7 @@
       <ul>
         <li><a href="index.html#multimidia">Multimídia</a></li>
         <li><a href="#reportagens">Reportagens</a></li>
-        <li><a href="index.html#manifesto">Sobre</a></li>
+        <li><a href="index.html#manifesto">Sobre nós</a></li>
       </ul>
     </nav>
 
@@ -357,7 +467,6 @@
       <ul>
         <li><a href="https://www.instagram.com/nocorrers/" rel="noopener noreferrer" target="_blank" aria-label="Instagram, perfil @nocorrers">Instagram <span class="site-footer__handle">@nocorrers</span></a></li>
         <li><a href="https://www.youtube.com/@NoCorrers" rel="noopener noreferrer" target="_blank" aria-label="YouTube, canal @NoCorrers">YouTube <span class="site-footer__handle">@NoCorrers</span></a></li>
-        <li><a href="https://spotify.com" rel="noopener noreferrer" target="_blank">Spotify</a></li>
       </ul>
     </nav>
   </div>
