@@ -762,11 +762,17 @@ body.is-locked{overflow:hidden}
 
 .carousel{position:relative;max-width:1180px;margin-inline:auto}
 .carousel__viewport{overflow:hidden;background:var(--ink)}
+/* O trilho é um scroller de verdade (não um translateX no JS): isso dá
+   deslize nativo no toque, encaixe por slide e, principalmente, permite
+   amarrar o fade à posição real de cada slide com animation-timeline. */
 .carousel__track{
   display:flex;margin:0;padding:0;list-style:none;
-  transition:transform .6s var(--ease);will-change:transform;
+  overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
-.carousel__slide{flex:0 0 100%;min-width:0}
+.carousel__track::-webkit-scrollbar{display:none}
+.carousel__slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}
 .carousel__figure{margin:0}
 .carousel__figure img{width:100%;aspect-ratio:3/2;max-height:66vh;object-fit:cover;display:block}
 .carousel__figure figcaption{
@@ -1033,7 +1039,7 @@ body.is-locked{overflow:hidden}
 
 /* o carrossel só repinta a própria caixa ao deslizar */
 .carousel__viewport{contain:layout paint}
-.carousel__track{will-change:transform}
+.carousel__figure{will-change:opacity,transform}
 .carousel__slide{contain:layout}
 
 /* o menu suspenso não força repintura do cabeçalho inteiro */
@@ -1072,3 +1078,33 @@ body.is-locked{overflow:hidden}
 .link-fonte:hover{color:var(--red);text-decoration-color:var(--red)}
 .pullquote cite .link-fonte{text-decoration-color:rgba(244,238,220,.45)}
 .pullquote cite .link-fonte:hover{color:inherit;text-decoration-color:currentColor}
+
+/* ---------- 22. Deslize e esmaecimento dos carrosséis ---------- */
+/* O slide entra deslocado e transparente, fica inteiro no centro e sai para o
+   outro lado esmaecendo. A animação é dirigida pela rolagem, então acompanha
+   o dedo no celular em vez de rodar num tempo fixo.
+   Quem anima é o <figure>, não o <li>: o <li> é o alvo do scroll-snap, e
+   transformá-lo atrapalharia o encaixe. */
+@keyframes carrossel-passagem{
+  0%        {opacity:0;transform:translateX(16%)}
+  42%,58%   {opacity:1;transform:none}
+  100%      {opacity:0;transform:translateX(-16%)}
+}
+
+@supports ((animation-timeline:view()) and (animation-range:entry)){
+  @media (prefers-reduced-motion:no-preference){
+    .carousel__figure{
+      animation:carrossel-passagem auto linear both;
+      /* depois da abreviação, senão ela zera a linha do tempo */
+      animation-timeline:view(inline);
+    }
+  }
+}
+
+/* Quem pede menos movimento continua com o carrossel inteiro e legível:
+   sem esmaecimento, sem deslocamento, e o JS já desliga a passagem automática
+   e rola sem suavização. */
+@media (prefers-reduced-motion:reduce){
+  .carousel__figure{animation:none;opacity:1;transform:none}
+  .carousel__track{scroll-behavior:auto}
+}

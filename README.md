@@ -94,6 +94,30 @@ embaixo, com foto redonda, nome e apresentação de cada jornalista. Quem ainda
 não mandou retrato aparece com um monograma das iniciais, de propósito, para a
 vaga não passar despercebida.
 
+## Carrosséis
+
+O trilho (`.carousel__track`) é um **scroller de verdade** — `overflow-x:auto`
+com `scroll-snap-type:x mandatory` —, não um `translateX` comandado pelo
+JavaScript. Navegar é rolar: a seta, a bolinha e o dedo passam todos pelo mesmo
+caminho, e o índice sai sempre do `scrollLeft`, então nunca saem de sincronia.
+
+O esmaecimento vem da animação `carrossel-passagem` (seção 22 do `style.css`),
+presa à posição com `animation-timeline:view(inline)`. O slide entra deslocado
+16% e transparente, fica inteiro no centro e sai para o outro lado esmaecendo.
+Como é dirigido pela rolagem, acompanha o dedo em vez de rodar num tempo fixo.
+Quem anima é o `<figure>`, não o `<li>`: o `<li>` é o alvo do scroll-snap, e
+transformá-lo atrapalharia o encaixe.
+
+Só animamos `opacity` e `transform`, que a GPU resolve sozinha.
+
+**Navegador sem suporte** a animação dirigida por rolagem: o `script.js` detecta
+com `CSS.supports` e refaz o mesmo efeito com `Element.animate()` pausado, cujo
+tempo é atualizado conforme a posição. Mesma curva, para não haver duas
+aparências. Nada de polyfill.
+
+**`prefers-reduced-motion`**: sem esmaecimento, sem deslocamento, sem passagem
+automática e rolagem sem suavização — o carrossel continua inteiro e navegável.
+
 ## Desempenho
 
 Cada foto tem versões de 400, 800, 1200 e 1600 px geradas ao lado do original

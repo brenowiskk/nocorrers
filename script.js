@@ -268,6 +268,12 @@
   });
 
   /* ---------- Carrossel ---------- */
+  /* O trilho é um scroller: navegar é rolar. A posição manda em tudo — índice,
+     bolinhas e contador saem do scrollLeft —, então arrastar com o dedo e
+     clicar na seta passam pelo mesmo caminho e nunca saem de sincronia. */
+  var suportaRolagemAnimada =
+    window.CSS && CSS.supports && CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+
   $$('[data-carousel]').forEach(function (root) {
     var track = $('[data-carousel-track]', root);
     if (!track) return;
@@ -285,13 +291,23 @@
     var timer = null;
     var paused = reduceMotion;      // sem autoplay para quem pede menos movimento
     var visible = false;
+    var agendado = false;
 
-    function render() {
-      track.style.transform = 'translate3d(' + (-index * 100) + '%,0,0)';
+    function larguraSlide() {
+      return slides[0].getBoundingClientRect().width || track.clientWidth || 1;
+    }
+
+    function indiceAtual() {
+      var i = Math.round(track.scrollLeft / larguraSlide());
+      return Math.max(0, Math.min(total - 1, i));
+    }
+
+    function pintar() {
       slides.forEach(function (s, i) {
-        s.setAttribute('aria-hidden', String(i !== index));
+        var atual = i === index;
+        s.setAttribute('aria-hidden', String(!atual));
         $$('a, button', s).forEach(function (f) {
-          if (i === index) { f.removeAttribute('tabindex'); } else { f.setAttribute('tabindex', '-1'); }
+          if (atual) { f.removeAttribute('tabindex'); } else { f.setAttribute('tabindex', '-1'); }
         });
       });
       dots.forEach(function (d, i) {
@@ -301,9 +317,25 @@
       if (elCurrent) elCurrent.textContent = String(index + 1);
     }
 
-    function go(to) {
-      index = (to + total) % total;
-      render();
+    function aoRolar() {
+      if (agendado) return;
+      agendado = true;
+      window.requestAnimationFrame(function () {
+        agendado = false;
+        var i = indiceAtual();
+        if (i !== index) { index = i; pintar(); }
+      });
+    }
+    track.addEventListener('scroll', aoRolar, { passive: true });
+
+    function go(para, instantaneo) {
+      var i = (para + total) % total;
+      track.scrollTo({
+        left: i * larguraSlide(),
+        behavior: (instantaneo || reduceMotion) ? 'auto' : 'smooth'
+      });
+      index = i;
+      pintar();
     }
     function next() { go(index + 1); }
     function prev() { go(index - 1); }
@@ -342,6 +374,9 @@
     root.addEventListener('focusout', function (e) {
       if (!root.contains(e.relatedTarget)) start();
     });
+    // arrastar com o dedo é rolagem nativa; só seguramos a passagem automática
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('touchend', start, { passive: true });
 
     // setas do teclado
     root.addEventListener('keydown', function (e) {
@@ -349,16 +384,13 @@
       if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); start(); }
     });
 
-    // arrastar no celular
-    var x0 = null;
-    track.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
-    track.addEventListener('touchend', function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 42) { if (dx < 0) { next(); } else { prev(); } }
-      x0 = null;
-      start();
-    }, { passive: true });
+    // ao mudar a largura, o slide atual tem de continuar encaixado
+    var larguraAnterior = window.innerWidth;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === larguraAnterior) return;
+      larguraAnterior = window.innerWidth;
+      go(index, true);
+    });
 
     // só roda enquanto está na tela
     if ('IntersectionObserver' in window) {
@@ -373,13 +405,46 @@
       if (document.hidden) { stop(); } else { start(); }
     });
 
+    /* Navegador sem animação dirigida por rolagem: refazemos o esmaecimento
+       na mão, com uma animação pausada por slide cujo tempo acompanha a
+       posição. Mesma curva do CSS, para não haver duas aparências. */
+    if (!suportaRolagemAnimada && !reduceMotion) {
+      var figuras = $$('.carousel__figure', track);
+      var animacoes = figuras.map(function (fig) {
+        var a = fig.animate(
+          [
+            { opacity: 0, transform: 'translateX(16%)', offset: 0 },
+            { opacity: 1, transform: 'none', offset: 0.42 },
+            { opacity: 1, transform: 'none', offset: 0.58 },
+            { opacity: 0, transform: 'translateX(-16%)', offset: 1 }
+          ],
+          { duration: 1000, fill: 'both', easing: 'linear' }
+        );
+        a.pause();
+        return a;
+      });
+      var sincronizar = function () {
+        var caixa = track.getBoundingClientRect();
+        figuras.forEach(function (fig, i) {
+          var r = fig.getBoundingClientRect();
+          // 0 quando o slide ainda está à direita, 1 quando já saiu pela esquerda
+          var progresso = (caixa.right - r.left) / (caixa.width + r.width);
+          animacoes[i].currentTime = Math.max(0, Math.min(1, progresso)) * 1000;
+        });
+      };
+      track.addEventListener('scroll', function () {
+        window.requestAnimationFrame(sincronizar);
+      }, { passive: true });
+      window.addEventListener('resize', sincronizar);
+      sincronizar();
+    }
+
     root.classList.toggle('is-paused', paused);
-    render();
+    pintar();
     start();
   });
 
-
-  /* ---------- Vídeos externos: só carregam ao clicar ---------- */
+/* ---------- Vídeos externos: só carregam ao clicar ---------- */
   $$('[data-embed-start]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var frame = btn.closest('[data-embed]');
