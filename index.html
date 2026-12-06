@@ -23,8 +23,8 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="assets/mar-vermelho/capa-1600.jpg"
-      imagesrcset="assets/mar-vermelho/capa-1200.jpg 1200w, assets/mar-vermelho/capa-1600.jpg 1600w, assets/mar-vermelho/capa.jpg 1920w"
+<link rel="preload" as="image" href="assets/mar-vermelho/capa-home-1920.jpg"
+      imagesrcset="assets/mar-vermelho/capa-home-400.jpg 400w, assets/mar-vermelho/capa-home-1200.jpg 1200w, assets/mar-vermelho/capa-home.jpg 1600w, assets/mar-vermelho/capa-home-1920.jpg 1920w"
       imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -59,7 +59,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="#arte">Reportagens</a></li>
-              <li><a href="colunas.html">Colunas</a></li>
+              <li><a href="colunas-arte.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -84,7 +84,7 @@
           <div class="submenu">
             <ul class="submenu__lista">
               <li><a href="#esporte">Reportagens</a></li>
-              <li><a href="colunas.html">Colunas</a></li>
+              <li><a href="colunas-esporte.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -101,7 +101,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="#politica">Reportagens</a></li>
-              <li><a href="colunas.html">Colunas</a></li>
+              <li><a href="colunas-politica.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -110,7 +110,7 @@
           <div class="submenu submenu--direita">
             <ul class="submenu__lista">
               <li><a href="#tendencias">Reportagens</a></li>
-              <li><a href="colunas.html">Colunas</a></li>
+              <li><a href="colunas-tendencias.html">Colunas</a></li>
             </ul>
           </div>
         </li>
@@ -152,7 +152,7 @@
       <summary>Arte</summary>
       <ul>
         <li><a href="#arte">Reportagens</a></li>
-        <li><a href="colunas.html">Colunas</a></li>
+        <li><a href="colunas-arte.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
@@ -171,7 +171,7 @@
       <summary>Esporte</summary>
       <ul>
         <li><a href="#esporte">Reportagens</a></li>
-        <li><a href="colunas.html">Colunas</a></li>
+        <li><a href="colunas-esporte.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
@@ -184,14 +184,14 @@
       <summary>Política</summary>
       <ul>
         <li><a href="#politica">Reportagens</a></li>
-        <li><a href="colunas.html">Colunas</a></li>
+        <li><a href="colunas-politica.html">Colunas</a></li>
       </ul>
     </details>
     <details class="mobile-menu__grupo">
       <summary>Tendências</summary>
       <ul>
         <li><a href="#tendencias">Reportagens</a></li>
-        <li><a href="colunas.html">Colunas</a></li>
+        <li><a href="colunas-tendencias.html">Colunas</a></li>
       </ul>
     </details>
     <a class="mobile-menu__sec" href="#manifesto">Sobre nós</a>
@@ -202,15 +202,16 @@
 <main id="conteudo">
   <!-- ============ ABERTURA ============ -->
   <section class="abertura" aria-labelledby="abertura-titulo">
-    <h1 class="sr-only" id="abertura-titulo">Mar Vermelho — documentário do NovaArt</h1>
+    <h1 class="sr-only" id="abertura-titulo">O Mar Vermelho — documentário do NovaArt</h1>
     <a class="abertura__link" href="mar-vermelho.html">
       <img class="abertura__fundo"
-           src="assets/mar-vermelho/capa.jpg"
-           srcset="assets/mar-vermelho/capa-1200.jpg 1200w, assets/mar-vermelho/capa-1600.jpg 1600w, assets/mar-vermelho/capa.jpg 1920w"
+           src="assets/mar-vermelho/capa-home-1920.jpg"
+           srcset="assets/mar-vermelho/capa-home-400.jpg 400w, assets/mar-vermelho/capa-home-1200.jpg 1200w, assets/mar-vermelho/capa-home.jpg 1600w, assets/mar-vermelho/capa-home-1920.jpg 1920w"
            sizes="100vw"
-           alt="Capa do documentário Mar Vermelho: multidão com bandeiras vermelhas na Avenida Paulista"
+           alt="Capa do documentário O Mar Vermelho: multidão com bandeiras vermelhas na Avenida Paulista"
            width="1920" height="1080" fetchpriority="high" decoding="async">
       <span class="abertura__acao">Ver o documentário</span>
+      <span class="abertura__sinopse">Quatro atos nas ruas de São Paulo, em outubro de 2026.</span>
     </a>
     <a class="faixa-capa" href="mar-vermelho.html">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="8,5 19,12 8,19"/></svg>
@@ -291,7 +292,7 @@
         </article>
         <article class="card reveal">
           <a class="media" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa-nova.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 20vw, 276px" srcset="assets/domingo-periferias/capa-nova-400.jpg 400w, assets/domingo-periferias/capa-nova-1200.jpg 1200w, assets/domingo-periferias/capa-nova.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <p class="kicker">Lazer</p>
           <h3 class="card__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo</a></h3>
@@ -344,7 +345,7 @@
 
         <article class="row reveal">
           <a class="media" href="cinema-nacional.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/cinema-nacional/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/cinema-nacional/capa-400.jpg 400w, assets/cinema-nacional/capa-1200.jpg 1200w, assets/cinema-nacional/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/cinema-nacional/colagem.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/cinema-nacional/colagem-400.jpg 400w, assets/cinema-nacional/colagem-1200.jpg 1200w, assets/cinema-nacional/colagem.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Audiovisual</p>
@@ -407,7 +408,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/podcast-giro/capa-nova.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/podcast-giro/capa-nova-400.jpg 400w, assets/podcast-giro/capa-nova-1200.jpg 1200w, assets/podcast-giro/capa-nova.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <p class="kicker">Podcast</p>
@@ -467,13 +468,24 @@
       <div class="editoria__body rows">
         <article class="row reveal">
           <a class="media" href="futebol-americano.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/futebol-americano/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/futebol-americano/capa-400.jpg 400w, assets/futebol-americano/capa-1200.jpg 1200w, assets/futebol-americano/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
+            <img src="assets/futebol-americano/colagem.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/futebol-americano/colagem-400.jpg 400w, assets/futebol-americano/colagem-1200.jpg 1200w, assets/futebol-americano/colagem.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
           </a>
           <div class="row__text">
             <p class="kicker">Bola oval</p>
             <h3 class="row__title"><a href="futebol-americano.html">Além da bola redonda: como o futebol americano conquistou espaço e paixão no Brasil</a></h3>
             <p class="row__excerpt">Impulsionado pelas transmissões da NFL e pela chegada da liga ao país, o esporte deixou de ser um programa de domingo na TV para ganhar campeonatos, torcidas fiéis e milhares de praticantes.</p>
             <p class="row__meta">Por Matheus Delfino · 7 min de leitura</p>
+          </div>
+        </article>
+        <article class="row reveal">
+          <a class="media" href="documentario-esports.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/esports/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 21vw, 300px" srcset="assets/esports/capa-400.jpg 400w, assets/esports/capa.jpg 1000w" alt="" width="1000" height="664" loading="lazy" decoding="async">
+          </a>
+          <div class="row__text">
+            <p class="kicker">Documentário</p>
+            <h3 class="row__title"><a href="documentario-esports.html">Dos chats às arquibancadas: como os e-sports criaram novas formas de torcida no Brasil</a></h3>
+            <p class="row__excerpt">Entre bandeiras, instrumentos e cantos, três lideranças de torcidas organizadas de e-sports contam como a paixão pelos esportes eletrônicos virou expressão de identidade, união e pertencimento.</p>
+            <p class="row__meta">Por Hebert Dabanovich · 6 min de leitura</p>
           </div>
         </article>
       </div>
@@ -492,7 +504,7 @@
 
       <article class="banner reveal">
         <a class="media media--wide" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
+          <img src="assets/domingo-periferias/capa-nova.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 84vw, 1208px" srcset="assets/domingo-periferias/capa-nova-400.jpg 400w, assets/domingo-periferias/capa-nova-1200.jpg 1200w, assets/domingo-periferias/capa-nova.jpg 1600w" alt="" width="1600" height="900" loading="lazy" decoding="async">
         </a>
         <div class="banner__text">
           <h3 class="banner__title"><a href="domingo-nas-periferias.html">O domingo como ritual coletivo nas periferias</a></h3>
@@ -539,26 +551,32 @@
       </header>
 
       <div class="editoria__body layout-split layout-split--reverse">
-        <article class="quote-feature reveal">
-          <p class="kicker">Documentário</p>
-          <h3 class="quote-feature__title"><a href="mar-vermelho.html">Mar Vermelho</a></h3>
-          <p class="quote-feature__excerpt">Entre 11 e 25 de outubro de 2026, a equipe do NovaArt acompanhou quatro atos nas ruas de São Paulo. Vídeo, ensaio fotográfico e os bastidores de uma mobilização que atravessou a cidade.</p>
-          <p class="quote-feature__meta">Reportagem especial · 8 min de leitura</p>
+        <article class="doc-capa reveal">
+          <a class="doc-capa__link" href="mar-vermelho.html">
+            <img class="doc-capa__img" src="assets/mar-vermelho/capa-home.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 40vw, 560px" srcset="assets/mar-vermelho/capa-home-400.jpg 400w, assets/mar-vermelho/capa-home-1200.jpg 1200w, assets/mar-vermelho/capa-home.jpg 1600w" alt="Multidão com bandeiras vermelhas na Avenida Paulista, capa do documentário O Mar Vermelho" width="1600" height="900" loading="lazy" decoding="async">
+            <div class="doc-capa__texto">
+              <p class="doc-capa__sinopse">Quatro atos nas ruas de São Paulo, em outubro de 2026.</p>
+              <p class="doc-capa__meta"><span class="doc-capa__play" aria-hidden="true"></span>Documentário · 16 min · com ensaio fotográfico</p>
+            </div>
+          </a>
         </article>
-
 
         <ol class="stack reveal">
           <li class="stack__item">
-            <h3 class="stack__title"><a href="mar-vermelho.html#dia-1">11 de outubro: a primeira onda</a></h3>
-            <p class="stack__excerpt">Sete dias depois do primeiro turno, a Avenida Paulista foi tomada por uma multidão.</p>
+            <p class="stack__autor">Cauã Dezordi</p>
+            <h3 class="stack__title"><a href="coluna-entre-a-urna-e-a-pirraca-o-comportamento-de.html">Entre a urna e a pirraça: o comportamento de crianças mimadas no pleito</a></h3>
           </li>
           <li class="stack__item">
-            <h3 class="stack__title"><a href="mar-vermelho.html#dia-2">18 de outubro: a maré avança</a></h3>
-            <p class="stack__excerpt">No Largo da Batata, a juventude assume o protagonismo da mobilização.</p>
+            <p class="stack__autor">Cauã Dezordi</p>
+            <h3 class="stack__title"><a href="coluna-a-desmemoria-que-nos-custa-o-futuro.html">A desmemória que nos custa o futuro</a></h3>
           </li>
           <li class="stack__item">
-            <h3 class="stack__title"><a href="mar-vermelho.html#dia-4">25 de outubro: a maré da vitória</a></h3>
-            <p class="stack__excerpt">Das comemorações no metrô à avenida cheia outra vez, agora para celebrar o resultado.</p>
+            <p class="stack__autor">Cauã Dezordi</p>
+            <h3 class="stack__title"><a href="coluna-o-conservadorismo-e-a-nova-rebeldia.html">O conservadorismo é a nova rebeldia?</a></h3>
+          </li>
+          <li class="stack__item">
+            <p class="stack__autor">Cauã Dezordi</p>
+            <h3 class="stack__title"><a href="coluna-a-carga-horaria-escravocrata-e-plausivel-ao.html">A carga horária escravocrata é PLausível ao bolsonarismo?</a></h3>
           </li>
         </ol>
       </div>
@@ -577,7 +595,7 @@
         </article>
       </div>
 
-      <p class="editoria__more reveal"><a class="btn btn--line" href="#politica">Ver todas as matérias de Política</a></p>
+      <p class="editoria__more reveal"><a class="btn btn--line" href="colunas-politica.html">Ver todas as colunas de Política</a></p>
     </div>
   </section>
 
@@ -636,13 +654,13 @@
 
       <div class="mm-grid">
         <article class="mm mm--video reveal">
-          <a class="media media--wide mm__media" href="mar-vermelho.html" aria-label="Assistir ao documentário Mar Vermelho">
-            <img src="assets/mar-vermelho/video-poster.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 49vw, 702px" srcset="assets/mar-vermelho/video-poster-400.jpg 400w, assets/mar-vermelho/video-poster.jpg 1280w" height="720" width="1280" alt="Multidão com bandeiras na Avenida Paulista, quadro do documentário Mar Vermelho" loading="lazy" decoding="async">
+          <a class="media media--wide mm__media" href="mar-vermelho.html" aria-label="Assistir ao documentário O Mar Vermelho">
+            <img src="assets/mar-vermelho/video-poster.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 49vw, 702px" srcset="assets/mar-vermelho/video-poster-400.jpg 400w, assets/mar-vermelho/video-poster.jpg 1280w" height="720" width="1280" alt="Multidão com bandeiras na Avenida Paulista, quadro do documentário O Mar Vermelho" loading="lazy" decoding="async">
             <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><polygon points="9,6 19,12 9,18"/></svg></span>
           </a>
           <div class="mm__text">
             <p class="kicker">Vídeo · Documentário</p>
-            <h3 class="mm__title"><a href="mar-vermelho.html">Mar Vermelho</a></h3>
+            <h3 class="mm__title"><a href="mar-vermelho.html">O Mar Vermelho</a></h3>
             <p class="mm__excerpt">Quatro atos nas ruas de São Paulo entre o primeiro e o segundo turno das eleições de 2026, em vídeo e ensaio fotográfico.</p>
             <a class="btn btn--line" href="mar-vermelho.html">Assistir ao documentário</a>
           </div>
@@ -661,16 +679,19 @@
 
         <article class="mm mm--ensaio reveal">
           <div class="ensaio">
-            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-02.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/mar-vermelho/foto-02-400.jpg 400w, assets/mar-vermelho/foto-02-1200.jpg 1200w, assets/mar-vermelho/foto-02.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async"></a>
-            <a class="media" href="mar-vermelho.html" tabindex="-1" aria-hidden="true"><img src="assets/mar-vermelho/foto-08.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/mar-vermelho/foto-08-400.jpg 400w, assets/mar-vermelho/foto-08-1200.jpg 1200w, assets/mar-vermelho/foto-08.jpg 1600w" height="1066" width="1600" alt="" loading="lazy" decoding="async"></a>
-            <a class="media" href="podcast-mutantes-shaolin.html" tabindex="-1" aria-hidden="true"><img src="assets/podcast-benson/foto-06.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/podcast-benson/foto-06-400.jpg 400w, assets/podcast-benson/foto-06-1200.jpg 1200w, assets/podcast-benson/foto-06.jpg 1500w" height="2250" width="1500" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="fotorreportagem-virada-esportiva.html" tabindex="-1" aria-hidden="true"><img src="assets/virada/v07.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/virada/v07-800.jpg 800w, assets/virada/v07.jpg 1280w" height="854" width="1280" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="fotorreportagem-virada-esportiva.html" tabindex="-1" aria-hidden="true"><img src="assets/virada/v10.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/virada/v10-800.jpg 800w, assets/virada/v10.jpg 1280w" height="853" width="1280" alt="" loading="lazy" decoding="async"></a>
+            <a class="media" href="fotorreportagem-virada-esportiva.html" tabindex="-1" aria-hidden="true"><img src="assets/virada/v02.jpg" sizes="(max-width:700px) 29vw, (max-width:1500px) 14vw, 189px" srcset="assets/virada/v02-800.jpg 800w, assets/virada/v02.jpg 1226w" height="817" width="1226" alt="" loading="lazy" decoding="async"></a>
           </div>
-          <p class="kicker">Ensaio fotográfico</p>
-          <h3 class="mm__title"><a href="mar-vermelho.html">Entre bandeiras e traços</a></h3>
-          <p class="mm__excerpt">Os ensaios fotográficos das últimas produções: as ruas de São Paulo em outubro e o estúdio de um quadrinista.</p>
+          <p class="kicker">Fotorreportagem</p>
+          <h3 class="mm__title"><a href="fotorreportagem-virada-esportiva.html">A cidade vira quadra</a></h3>
+          <p class="mm__excerpt">Do skate ao combate medieval, do basquete em cadeira de rodas ao caiaque: a Virada Esportiva em 15 imagens.</p>
         </article>
 
         <article class="mm mm--info reveal">
+          <a class="media mm__capa" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
+            <img src="assets/podcast-giro/capa-nova.jpg" sizes="(max-width:700px) 90vw, (max-width:1500px) 44vw, 620px" srcset="assets/podcast-giro/capa-nova-400.jpg 400w, assets/podcast-giro/capa-nova-1200.jpg 1200w, assets/podcast-giro/capa-nova.jpg 1600w" width="1600" height="900" alt="" loading="lazy" decoding="async">
+          </a>
           <p class="kicker">Podcast</p>
           <h3 class="mm__title"><a href="giro-economico-quebrada.html">Giro Econômico da Quebrada</a></h3>
           <p class="mm__excerpt">Do corte de cabelo às corridas por aplicativo: o segundo podcast do NovaArt acompanha a renda que o domingo movimenta na periferia.</p>
@@ -738,7 +759,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="giro-economico-quebrada.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/podcast-giro/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/podcast-giro/capa-400.jpg 400w, assets/podcast-giro/capa-1200.jpg 1200w, assets/podcast-giro/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/podcast-giro/capa-nova.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/podcast-giro/capa-nova-400.jpg 400w, assets/podcast-giro/capa-nova-1200.jpg 1200w, assets/podcast-giro/capa-nova.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Economia · Podcast</p>
@@ -749,7 +770,7 @@
         </li>
         <li class="latest__item reveal">
           <a class="media latest__thumb" href="domingo-nas-periferias.html" tabindex="-1" aria-hidden="true">
-            <img src="assets/domingo-periferias/capa.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/domingo-periferias/capa-400.jpg 400w, assets/domingo-periferias/capa-1200.jpg 1200w, assets/domingo-periferias/capa.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
+            <img src="assets/domingo-periferias/capa-nova.jpg" sizes="(max-width:700px) 25vw, (max-width:1500px) 13vw, 180px" srcset="assets/domingo-periferias/capa-nova-400.jpg 400w, assets/domingo-periferias/capa-nova-1200.jpg 1200w, assets/domingo-periferias/capa-nova.jpg 1600w" height="900" width="1600" alt="" loading="lazy" decoding="async">
           </a>
           <div class="latest__text">
             <p class="kicker">Lazer</p>
@@ -786,7 +807,7 @@
           </a>
           <div class="latest__text">
             <p class="kicker">Política · Documentário</p>
-            <h3 class="latest__title"><a href="mar-vermelho.html">Mar Vermelho</a></h3>
+            <h3 class="latest__title"><a href="mar-vermelho.html">O Mar Vermelho</a></h3>
             <p class="latest__excerpt">Quatro atos nas ruas de São Paulo entre o primeiro e o segundo turno de 2026.</p>
           </div>
           <p class="latest__meta"><time datetime="2026-11-22">22 nov 2026</time><span>8 min</span></p>
@@ -824,70 +845,48 @@
       <ul class="equipe__lista" aria-labelledby="equipe-titulo">
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/allan-pinheiro.jpg" srcset="assets/autores/allan-pinheiro-160.jpg 160w, assets/autores/allan-pinheiro.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Allan Pinheiro" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e Designer</p>
           <h3 class="equipe__nome">Allan Pinheiro</h3>
           <p class="equipe__bio">Entre a cultura e a sociedade, busco histórias que dizem mais do que aparentam. Meu interesse está nas expressões, comportamentos e transformações que atravessam o cotidiano, procurando enxergar além do óbvio e dar espaço a perspectivas que merecem ser exploradas.</p>
         </li>
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/guilherme-chagas.jpg" srcset="assets/autores/guilherme-chagas-160.jpg 160w, assets/autores/guilherme-chagas.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Guilherme Chagas" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e fotógrafo</p>
           <h3 class="equipe__nome">Guilherme Chagas</h3>
-          <p class="equipe__bio">Repórter e fotógrafo. Apaixonado por escrita e fotografia. Gosto de apreciar o mundo através de diferentes perspectivas, transformar olhares e registrar acontecimentos em histórias, sempre buscando deixar um pouco de mim em cada trabalho.</p>
+          <p class="equipe__bio">Apaixonado por escrita e fotografia. Gosto de apreciar o mundo através de diferentes perspectivas, transformar olhares e registrar acontecimentos em histórias, sempre buscando deixar um pouco de mim em cada trabalho.</p>
         </li>
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/hebert-dabanovich.jpg" srcset="assets/autores/hebert-dabanovich-160.jpg 160w, assets/autores/hebert-dabanovich.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Hebert Dabanovich" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e Editor</p>
           <h3 class="equipe__nome">Hebert Dabanovich</h3>
           <p class="equipe__bio">O e-sports faz parte da minha vida e está entre minhas grandes paixões. O jornalismo atravessou esse caminho para que eu pudesse estar mais perto das histórias. Gosto de ficar em casa, comunicação e boas conversas, mas também de descobrir coisas novas, especialmente quando envolvem desafios e experiências diferentes.</p>
         </li>
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/igor-avilla.jpg" srcset="assets/autores/igor-avilla-160.jpg 160w, assets/autores/igor-avilla.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Igor Avilla" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e Produtor</p>
           <h3 class="equipe__nome">Igor Avilla</h3>
           <p class="equipe__bio">Tricolor paulista e guarulhense, sou apaixonado por música (em especial o rap), flerto com o cinema e aprecio uma boa cerveja gelada no final de semana. Acredito na comunicação como ferramenta de transformação social, por isso escolhi o jornalismo.</p>
         </li>
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/matheus-delfino.jpg" srcset="assets/autores/matheus-delfino-160.jpg 160w, assets/autores/matheus-delfino.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Matheus Delfino" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e Editor</p>
           <h3 class="equipe__nome">Matheus Delfino</h3>
-          <p class="equipe__bio">Repórter e editor. Amante de música, cinema e literatura. Frequento constantemente shows de rock e metal, festivais e exposições. Assisto futebol americano nas horas vagas e amo esse esporte. Sempre aceito uma boa cerveja com os amigos aos finais de semana enquanto aprecio as pequenas vitórias que a vida me proporciona.</p>
+          <p class="equipe__bio">Amante de música, cinema e literatura. Frequento constantemente shows de rock e metal, festivais e exposições. Assisto futebol americano nas horas vagas e amo esse esporte. Sempre aceito uma boa cerveja com os amigos aos finais de semana enquanto aprecio as pequenas vitórias que a vida me proporciona.</p>
         </li>
         <li class="equipe__item">
           <img class="equipe__foto" src="assets/autores/pedro-marques.jpg" srcset="assets/autores/pedro-marques-160.jpg 160w, assets/autores/pedro-marques.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Pedro Marques" width="320" height="320" loading="lazy" decoding="async">
+          <p class="equipe__area">Repórter e Produtor</p>
           <h3 class="equipe__nome">Pedro Marques</h3>
           <p class="equipe__bio">Gosto de sair para ver e ouvir as coisas mais bonitas que o mundo nos guarda. Quando possível, registro e compartilho.</p>
         </li>
       </ul>
 
-      <h3 class="equipe__titulo equipe__titulo--2" id="colunistas-titulo">Colunistas</h3>
-      <ul class="equipe__lista" aria-labelledby="colunistas-titulo">
-        <li class="equipe__item">
-          <img class="equipe__foto" src="assets/autores/caua-dezordi.jpg" srcset="assets/autores/caua-dezordi-160.jpg 160w, assets/autores/caua-dezordi.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Cauã Dezordi" width="320" height="320" loading="lazy" decoding="async">
-          <p class="equipe__area">Política</p>
-          <h3 class="equipe__nome">Cauã Dezordi</h3>
-          <p class="equipe__bio">Comunicador e jornalista com atuação na Assembleia Legislativa do Estado de São Paulo. Acredito que a política é a engrenagem que move o mundo, e meu trabalho aqui é destrinchar suas causas e consequências para além das manchetes.</p>
-        </li>
-        <li class="equipe__item">
-          <img class="equipe__foto" src="assets/autores/bruno-hoffmann.jpg" srcset="assets/autores/bruno-hoffmann-160.jpg 160w, assets/autores/bruno-hoffmann.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Bruno Hoffmann" width="320" height="320" loading="lazy" decoding="async">
-          <p class="equipe__area">Música</p>
-          <h3 class="equipe__nome">Bruno Hoffmann</h3>
-          <p class="equipe__bio equipe__bio--vazia">Apresentação a caminho.</p>
-        </li>
-        <li class="equipe__item">
-          <img class="equipe__foto" src="assets/autores/amanda-alves.jpg" srcset="assets/autores/amanda-alves-160.jpg 160w, assets/autores/amanda-alves.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Amanda Alves" width="320" height="320" loading="lazy" decoding="async">
-          <p class="equipe__area">Esporte</p>
-          <h3 class="equipe__nome">Amanda Alves</h3>
-          <p class="equipe__bio equipe__bio--vazia">Apresentação a caminho.</p>
-        </li>
-        <li class="equipe__item">
-          <img class="equipe__foto" src="assets/autores/joao-dalvi.jpg" srcset="assets/autores/joao-dalvi-160.jpg 160w, assets/autores/joao-dalvi.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de João Dalvi" width="320" height="320" loading="lazy" decoding="async">
-          <p class="equipe__area">Esporte</p>
-          <h3 class="equipe__nome">João Dalvi</h3>
-          <p class="equipe__bio equipe__bio--vazia">Apresentação a caminho.</p>
-        </li>
-        <li class="equipe__item">
-          <img class="equipe__foto" src="assets/autores/kayan-otir.jpg" srcset="assets/autores/kayan-otir-160.jpg 160w, assets/autores/kayan-otir.jpg 320w" sizes="(max-width:700px) 92px, 128px" alt="Retrato de Kayan Otir" width="320" height="320" loading="lazy" decoding="async">
-          <p class="equipe__area">Moda</p>
-          <h3 class="equipe__nome">Kayan Otir</h3>
-          <p class="equipe__bio">Entre tendências, red carpets e referências pop, Kayan Otir é estudante de Jornalismo e repórter de moda. Escreve para a Marie Claire Brasil e para a Yanmyu, sua newsletter digital independente, onde investiga o que vestir, quem está vestindo e por que estamos falando sobre isso. Seu interesse vai da alta-costura ao look que viralizou no TikTok — porque a moda acontece em todos os lugares.</p>
-        </li>
-      </ul>
-      <p class="equipe__rodape"><a class="btn btn--line" href="colunas.html">Ver todas as colunas</a></p>
+      <div class="equipe__chamada">
+        <h3 class="equipe__titulo equipe__titulo--2">Colunistas</h3>
+        <p class="equipe__chamada__texto">Opinião assinada em Arte, Esporte, Política e Tendências — quem escreve e o que já publicou.</p>
+        <p><a class="btn btn--solido" href="colunas.html">Conheça nossos colunistas</a></p>
+      </div>
+
     </div>
   </section>
 
