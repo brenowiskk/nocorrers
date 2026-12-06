@@ -1547,3 +1547,17 @@ body.is-locked{overflow:hidden}
 .byline__extra{
   display:block;margin-top:.3em;font-family:var(--ui);font-size:12.5px;color:var(--grey);
 }
+
+/* sinopse curta sobre a capa de abertura — entra abaixo do título gravado
+   na arte (que ocupa de 61% a 69% da altura da foto) */
+.abertura__sinopse{
+  position:absolute;z-index:2;left:0;right:0;
+  top:76%;padding:0 var(--gutter);
+  text-align:center;color:var(--paper);
+  font-family:var(--serif);font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.35;
+  text-shadow:0 2px 18px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+@media (max-width:760px){
+  .abertura__sinopse{top:auto;bottom:14%;font-size:1rem}
+}
