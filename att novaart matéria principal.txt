@@ -26,4 +26,55 @@ botão "continue" não funciona
 adicionar fotos esporte "legenda para foto reportagem"
 Excluir parte de newsletter
 adicionar fotos e descrição em "sobre"
-adicionar fotos ao lado do nome do jornalista nas materias
+adicionar fotos ao lado do nome do jornalista nas matérias
+adicionar menu suspenso com abas colunas e matérias
+
+moda e musica em arte
+politica em politica
+
+verificar uol e colocar parte de "blogs e colunas"
+
+bug do cabeçalho tremendo ao scrollar a pag
+
+adicionar fotos dos dias
+
+colocar foto com degrade na home principal
+
+
+
+Alterações
+
+Igor aviila - a vida é Nu metal colocar como criador da reportagem
+
+Reportagens quadrinhos adicionar hiper-links (estão no documento)
+
+Documentario Mar vermelho:
+https://drive.google.com/drive/folders/1N4Btyr5i501eJNzSwmxJeqwfotxTaB39
+
+Colocar créditos no carrosel
+
+Pagina politica substituir os 3 textos ao lado de mar vermelho pelas colunas
+
+tira botão de "ver todas as matérias"
+
+adicionar foto reportagem da virada esportiva
+
+substituir botão de ver todas as matérias por ver todas as colunas
+
+adicionar hiperlinks- chegar geral
+
+Colocar em "sobre nós" os cargos"
+
+Adicionar no mar vermelho sempre "O MAR VERMELHO" adicionar o "O"
+
+como a infância tem sido modificado pela era digital - Igorr, Allan, Hebert e Matheus
+
+rever matéria do 13°/ adicionar imagem do cdb e hiperlink com legenda e creditos
+
+domingo como ritual substiruir "instagram" por podcast e em todos que tenham podcast, checar
+
+credito foto "eu apanhava todos os dias" Guilherme 
+
+Checar geral créditos das imagens do mar vermelho tudo no doc
+
+REMOver repórter e editor/ fotografo das bios do metheus e gui deixar apenas como cargo

@@ -1456,3 +1456,94 @@ body.is-locked{overflow:hidden}
   transition:background var(--t-fast),color var(--t-fast);
 }
 .btn--solido:hover,.btn--solido:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* fachada de vídeo com quadro do filme ao fundo, em vez do degradê liso */
+.videoblock__start--foto{
+  background:var(--poster) center/cover no-repeat;
+  text-shadow:0 1px 14px rgba(0,0,0,.55);
+}
+.videoblock__start--foto::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,23,23,.18),rgba(127,23,24,.62));
+  transition:background var(--t-fast);
+}
+.videoblock__start--foto > *{position:relative}
+.videoblock__start--foto:hover::before{background:linear-gradient(180deg,rgba(23,23,23,.1),rgba(127,23,24,.5))}
+
+/* ============================================================
+   29. CAPA DO DOCUMENTÁRIO NA HOME
+   A sinopse fica sobre a foto; o degradê sobe só o necessário
+   para o texto ter contraste sem sujar a imagem.
+   ============================================================ */
+.doc-capa{position:relative}
+.doc-capa__link{
+  position:relative;display:block;overflow:hidden;color:var(--paper);text-decoration:none;
+  border-radius:2px;isolation:isolate;
+}
+.doc-capa__img{display:block;width:100%;height:auto;transition:transform .6s var(--ease)}
+.doc-capa__link:hover .doc-capa__img{transform:scale(1.03)}
+/* o título já está gravado na foto, entre 61% e 69% da altura: o degradê
+   para antes disso para não sujar a arte */
+.doc-capa__link::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(18,10,10,.93) 0%,rgba(18,10,10,.74) 16%,rgba(18,10,10,.18) 24%,transparent 30%);
+}
+.doc-capa__texto{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:clamp(14px,1.9vw,20px) clamp(16px,2.2vw,24px)}
+.doc-capa__tag{
+  margin:0 0 .5rem;font-family:var(--ui);font-size:11px;font-weight:700;
+  letter-spacing:.17em;text-transform:uppercase;color:#F2B5B5;
+}
+.doc-capa__sinopse{
+  margin:0 0 .4rem;font-family:var(--serif);
+  font-size:clamp(.94rem,1.25vw,1.02rem);line-height:1.3;
+  text-wrap:balance;
+}
+.doc-capa__meta{
+  margin:0;display:flex;align-items:center;gap:.5em;
+  font-family:var(--ui);font-size:12.5px;letter-spacing:.04em;color:rgba(244,238,220,.86);
+}
+.doc-capa__play{
+  width:19px;height:19px;flex:none;border-radius:50%;background:var(--red);
+  position:relative;
+}
+.doc-capa__play::after{
+  content:"";position:absolute;left:7px;top:5px;
+  border-left:6px solid var(--paper);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;
+}
+.doc-capa__link:hover .doc-capa__play{background:var(--paper)}
+.doc-capa__link:hover .doc-capa__play::after{border-left-color:var(--red-deep)}
+
+/* colunas na coluna lateral da editoria */
+.stack__autor{
+  margin:0 0 .25rem;font-family:var(--ui);font-size:11px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--red);
+}
+
+/* título e fonte dentro do infográfico padrão */
+.dado .dado__titulo{
+  margin:0 0 1.1rem;font-family:var(--ui);font-size:.8rem;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--red);
+}
+.dado figcaption{
+  margin-top:1rem;font-size:.82rem;line-height:1.5;color:var(--grey);
+}
+
+/* ============================================================
+   30. FOTORREPORTAGEM — sequência de imagens grandes
+   ============================================================ */
+.ensaio-fluxo{max-width:980px}
+.figure--ensaio{margin:0 0 clamp(36px,5vw,64px)}
+.figure--ensaio .media{aspect-ratio:auto;margin-bottom:.9rem;background:none}
+.figure--ensaio img{width:100%;height:auto;display:block}
+.figure--ensaio figcaption{
+  font-size:.95rem;line-height:1.6;color:var(--ink-soft);max-width:68ch;
+}
+.figure__num{
+  display:inline-block;margin-right:.7em;font-family:var(--ui);font-size:.78rem;
+  font-weight:700;letter-spacing:.1em;color:var(--red);vertical-align:.12em;
+}
+
+/* linha extra na assinatura (créditos de criação, produção) */
+.byline__extra{
+  display:block;margin-top:.3em;font-family:var(--ui);font-size:12.5px;color:var(--grey);
+}
