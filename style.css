@@ -360,21 +360,23 @@ body.is-locked{overflow:hidden}
    impressos. O h1 existe em .sr-only, para leitor de tela e buscador. */
 .abertura{
   position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
-  min-height:calc(100svh - var(--header-h));
   background:var(--red-deep);color:var(--paper);
 }
-.abertura__link{position:relative;display:block;flex:1;min-width:0;color:inherit}
+/* a capa é arte fechada, com o título já impresso: entra inteira, na proporção
+   em que foi desenhada, sem corte e sem véu de cor por cima. O único
+   escurecido é no pé, só o bastante para a sinopse ler sobre a multidão. */
+.abertura__link{
+  position:relative;display:block;flex:none;width:100%;
+  aspect-ratio:16/9;max-height:calc(100svh - var(--header-h) - 52px);
+  color:inherit;
+}
 .abertura__fundo{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:50% 45%;
+  object-fit:contain;object-position:50% 50%;
 }
-/* o degradezinho das laterais: funde a arte nas bordas em vez de cortar reto */
 .abertura__link::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,var(--red-deep) 0%,rgba(127,23,24,.5) 7%,rgba(127,23,24,.1) 19%,transparent 33%),
-    linear-gradient(270deg,var(--red-deep) 0%,rgba(127,23,24,.5) 7%,rgba(127,23,24,.1) 19%,transparent 33%),
-    linear-gradient(180deg,rgba(127,23,24,.34) 0%,transparent 13%,transparent 82%,rgba(127,23,24,.5) 100%);
+  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5) 100%);
 }
 /* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
    que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
@@ -394,18 +396,11 @@ body.is-locked{overflow:hidden}
 .faixa-capa:hover svg{transform:translateX(3px)}
 
 @media (max-width:900px){
-  /* em pé a tela é muito mais estreita que a arte: cortar deixaria o pôster
-     pela metade, então aqui ele aparece inteiro e o vermelho preenche o resto */
-  .abertura{min-height:0}
-  .abertura__link{display:block}
-  .abertura__fundo{
-    position:static;width:100%;height:auto;max-height:72svh;object-fit:contain;
-  }
+  /* em pé a tela é muito mais estreita que a arte, então ela ocupa a largura
+     toda e a altura segue a proporção — o vermelho fica só nas sobras */
+  .abertura__link{max-height:none}
   .abertura__link::after{
-    background:
-      linear-gradient(180deg,rgba(127,23,24,.3) 0%,transparent 11%,transparent 74%,var(--red-deep) 100%),
-      linear-gradient(90deg,rgba(127,23,24,.46) 0%,transparent 15%),
-      linear-gradient(270deg,rgba(127,23,24,.46) 0%,transparent 15%);
+    background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.46) 100%);
   }
   .faixa-capa{font-size:12px;letter-spacing:.1em;padding:14px 16px}
 }
@@ -1552,12 +1547,14 @@ body.is-locked{overflow:hidden}
    na arte (que ocupa de 61% a 69% da altura da foto) */
 .abertura__sinopse{
   position:absolute;z-index:2;left:0;right:0;
-  top:76%;padding:0 var(--gutter);
+  bottom:7%;padding:0 var(--gutter);
   text-align:center;color:var(--paper);
-  font-family:var(--serif);font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.35;
-  text-shadow:0 2px 18px rgba(0,0,0,.6);
+  font-family:var(--serif);font-size:clamp(1.05rem,1.5vw,1.75rem);line-height:1.3;
+  text-shadow:0 2px 18px rgba(0,0,0,.7);
   pointer-events:none;
 }
 @media (max-width:760px){
-  .abertura__sinopse{top:auto;bottom:14%;font-size:1rem}
+  /* a arte fica baixa no celular: a sinopse desce para o pé dela, miúda,
+     para não encostar no título gravado */
+  .abertura__sinopse{top:auto;bottom:5%;font-size:.86rem;line-height:1.28}
 }
