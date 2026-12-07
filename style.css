@@ -367,7 +367,10 @@ body.is-locked{overflow:hidden}
    escurecido é no pé, só o bastante para a sinopse ler sobre a multidão. */
 .abertura__link{
   position:relative;display:block;flex:none;width:100%;
-  aspect-ratio:16/9;max-height:calc(100svh - var(--header-h) - 52px);
+  aspect-ratio:16/9;
+  /* 52px da faixa + ~98px da sinopse: assim a capa inteira — arte,
+     sinopse e faixa — cabe numa tela só, inclusive nas baixinhas */
+  max-height:calc(100svh - var(--header-h) - 150px);
   color:inherit;
 }
 .abertura__fundo{
@@ -383,7 +386,7 @@ body.is-locked{overflow:hidden}
   background:
     linear-gradient(90deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
     linear-gradient(270deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
-    linear-gradient(180deg,rgba(127,23,24,.32) 0%,transparent 8%,transparent 54%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.74) 100%);
+    linear-gradient(180deg,rgba(127,23,24,.32) 0%,transparent 8%,transparent 70%,rgba(127,23,24,.34) 100%);
 }
 /* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
    que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
@@ -410,7 +413,7 @@ body.is-locked{overflow:hidden}
     background:
       linear-gradient(90deg,rgba(127,23,24,.5) 0%,transparent 13%),
       linear-gradient(270deg,rgba(127,23,24,.5) 0%,transparent 13%),
-      linear-gradient(180deg,rgba(127,23,24,.42) 0%,transparent 10%,transparent 56%,rgba(0,0,0,.4) 80%,rgba(0,0,0,.72) 100%);
+      linear-gradient(180deg,rgba(127,23,24,.42) 0%,transparent 10%,transparent 70%,rgba(127,23,24,.34) 100%);
   }
   .faixa-capa{font-size:12px;letter-spacing:.1em;padding:14px 16px}
 }
@@ -549,9 +552,16 @@ body.is-locked{overflow:hidden}
   font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.2em;
   text-transform:uppercase;color:var(--red);
 }
+/* São seis pessoas: em duas colunas elas fecham três fileiras cheias, sem
+   sobra solta no fim. A lista é estreitada e centrada para o bloco não
+   esparramar na largura toda da página. */
 .equipe__lista{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:clamp(28px,3.4vw,48px) clamp(22px,2.6vw,40px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(34px,4vw,56px) clamp(40px,5vw,86px);
+  width:min(100%,860px);margin-inline:auto;
+}
+@media (max-width:620px){
+  .equipe__lista{grid-template-columns:minmax(0,1fr);gap:clamp(30px,7vw,42px)}
 }
 .equipe__item{display:flex;flex-direction:column;align-items:center;text-align:center}
 .equipe__foto{
@@ -1561,17 +1571,14 @@ body.is-locked{overflow:hidden}
    A largura é medida em "em": ela acompanha o corpo e segura o texto em
    duas linhas equilibradas em qualquer tela. */
 .abertura__sinopse{
-  position:absolute;z-index:2;left:50%;transform:translateX(-50%);
-  bottom:8%;width:min(92%,22em);
+  margin:0;padding:clamp(18px,2vw,30px) var(--gutter) clamp(4px,.8vw,10px);
+  width:min(100%,30em);margin-inline:auto;
   text-align:center;text-wrap:balance;color:var(--paper);
   font-family:var(--serif);
-  font-size:clamp(1.25rem,2.35vw,2.6rem);
-  line-height:1.22;letter-spacing:-.004em;
-  text-shadow:0 2px 26px rgba(0,0,0,.72);
-  pointer-events:none;
+  font-size:clamp(1.15rem,1.9vw,2.1rem);
+  line-height:1.26;letter-spacing:-.004em;
 }
 @media (max-width:760px){
-  .abertura__sinopse{bottom:6%;width:min(94%,21em);font-size:clamp(.82rem,3.5vw,1.15rem)}
 }
 
 /* ===== 31. Rótulo "Colunas" sobre a pilha de colunas da editoria ===== */
