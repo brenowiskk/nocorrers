@@ -43,7 +43,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 
 /* âncoras não ficam sob o header fixo */
 section[id],article[id]{scroll-margin-top:calc(var(--header-h) + 12px)}
-.abertura{scroll-margin-top:0}
+
 
 body{
   margin:0;
@@ -358,36 +358,10 @@ body.is-locked{overflow:hidden}
 /* A capa do documentário ocupa a primeira tela inteira e é toda clicável.
    Nada de título ou sinopse por cima: a arte já traz o nome e a ficha técnica
    impressos. O h1 existe em .sr-only, para leitor de tela e buscador. */
-.abertura{
-  position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
-  background:var(--red-deep);color:var(--paper);
-}
-/* a capa é arte fechada, com o título já impresso: entra inteira, na proporção
-   em que foi desenhada, sem corte e sem véu de cor por cima. O único
-   escurecido é no pé, só o bastante para a sinopse ler sobre a multidão. */
-.abertura__link{
-  position:relative;display:block;flex:none;width:100%;
-  aspect-ratio:16/9;
-  /* 52px da faixa + ~98px da sinopse: assim a capa inteira — arte,
-     sinopse e faixa — cabe numa tela só, inclusive nas baixinhas */
-  max-height:calc(100svh - var(--header-h) - 150px);
-  color:inherit;
-}
-.abertura__fundo{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:50% 46%;
-}
-/* degradês de volta: funde a arte nas bordas em vez de cortar reto, e deixa
-   um leito escuro no pé para a sinopse ler sobre a multidão. Como a arte
-   agora entra inteira (contain), eles pegam a sobra e só a franja da foto —
-   não lavam mais o miolo de vermelho. */
-.abertura__link::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
-    linear-gradient(270deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
-    linear-gradient(180deg,rgba(127,23,24,.32) 0%,transparent 8%,transparent 70%,rgba(127,23,24,.34) 100%);
-}
+
+
+
+
 /* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
    que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
    móvel de jornal, centralizada, sem tapar nada. */
@@ -406,15 +380,9 @@ body.is-locked{overflow:hidden}
 .faixa-capa:hover svg{transform:translateX(3px)}
 
 @media (max-width:900px){
-  /* em pé a tela é muito mais estreita que a arte, então ela ocupa a largura
      toda e a altura segue a proporção — o vermelho fica só nas sobras */
-  .abertura__link{max-height:none}
-  .abertura__link::after{
-    background:
-      linear-gradient(90deg,rgba(127,23,24,.5) 0%,transparent 13%),
-      linear-gradient(270deg,rgba(127,23,24,.5) 0%,transparent 13%),
-      linear-gradient(180deg,rgba(127,23,24,.42) 0%,transparent 10%,transparent 70%,rgba(127,23,24,.34) 100%);
-  }
+  
+  
   .faixa-capa{font-size:12px;letter-spacing:.1em;padding:14px 16px}
 }
 
@@ -1565,19 +1533,7 @@ body.is-locked{overflow:hidden}
 
 /* sinopse curta sobre a capa de abertura — entra abaixo do título gravado
    na arte (que ocupa de 61% a 69% da altura da foto) */
-/* Sinopse sobre a capa. O título já vem gravado na arte e termina a 69% da
-   altura dela, então a sinopse é ancorada pelo pé — nunca por uma
-   porcentagem do topo, que encostava no título quando a janela mudava.
-   A largura é medida em "em": ela acompanha o corpo e segura o texto em
-   duas linhas equilibradas em qualquer tela. */
-.abertura__sinopse{
-  margin:0;padding:clamp(18px,2vw,30px) var(--gutter) clamp(4px,.8vw,10px);
-  width:min(100%,30em);margin-inline:auto;
-  text-align:center;text-wrap:balance;color:var(--paper);
-  font-family:var(--serif);
-  font-size:clamp(1.15rem,1.9vw,2.1rem);
-  line-height:1.26;letter-spacing:-.004em;
-}
+
 @media (max-width:760px){
 }
 
@@ -1637,4 +1593,94 @@ body.is-locked{overflow:hidden}
 .autor__inner--dupla{flex-wrap:wrap;gap:clamp(18px,2.6vw,38px)}
 @media (max-width:620px){
   .autor__inner--dupla{flex-direction:column;align-items:flex-start}
+}
+
+/* ===== 34. Capa que é arte fechada, com título gravado ===== */
+/* A .cover corta em 16:8; nessas capas o título está desenhado no pé da
+   imagem e sumia no corte. Aqui ela entra na proporção em que foi feita. */
+.cover--arte .media{aspect-ratio:auto}
+.cover--arte .media img{position:static;width:100%;height:auto;object-fit:fill}
+
+
+/* ===== 35. Capa da home — O Mar Vermelho =====
+   O título não vem mais gravado na foto: é texto, na mesma letra da arte do
+   documentário (Montserrat Black itálico, com o fio claro em volta). Como é
+   texto, nunca mais colide com nada e o leitor de tela o ignora — o <h1>
+   invisível da seção já diz o mesmo.
+   No navegador, o botão fica dentro da imagem, à direita, na linha da
+   sinopse. No celular ele não cabe sem apertar o texto, então volta a ser a
+   faixa larga embaixo. */
+.abertura{position:relative;background:var(--red-deep);color:var(--paper);isolation:isolate}
+.abertura__quadro{
+  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+  max-height:calc(100svh - var(--header-h) - 10px);
+}
+.abertura__link{position:absolute;inset:0;display:block}
+.abertura__fundo{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+/* o escurecido mora do lado do texto; a multidão da direita fica limpa */
+.abertura__quadro::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.5) 36%,rgba(0,0,0,.14) 62%,transparent 80%),
+    linear-gradient(180deg,rgba(127,23,24,.3) 0%,transparent 12%,transparent 80%,rgba(127,23,24,.32) 100%);
+}
+.abertura__texto{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  display:flex;align-items:center;
+  padding:0 clamp(22px,5vw,96px);
+}
+/* o botão alinha pelo pé do bloco de texto, ou seja, pela sinopse —
+   e não pelo meio da imagem */
+.abertura__linha{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:clamp(24px,4vw,64px);width:100%;
+}
+.abertura__bloco{max-width:min(56%,780px);min-width:0}
+
+.abertura__titulo{
+  margin:0;font-family:"Montserrat",var(--ui);font-weight:900;font-style:italic;
+  color:#D93A20;text-transform:uppercase;
+  font-size:clamp(40px,7.2vw,142px);line-height:.92;letter-spacing:-.022em;
+  -webkit-text-stroke:1.5px rgba(255,220,210,.55);paint-order:stroke fill;
+  text-shadow:0 4px 34px rgba(0,0,0,.6);
+}
+.abertura__titulo span{display:block}
+
+.abertura__sinopse{
+  margin:clamp(14px,1.9vw,34px) 0 0;max-width:19em;
+  font-family:var(--serif);color:#fff;
+  font-size:clamp(15px,1.55vw,30px);line-height:1.38;
+  text-shadow:0 2px 26px rgba(0,0,0,.72);
+}
+
+.abertura__botao{
+  pointer-events:auto;flex:none;margin-bottom:.35em;
+  display:inline-flex;align-items:center;gap:.6em;
+  padding:.95em 1.55em;border-radius:999px;
+  background:var(--red);color:var(--paper);text-decoration:none;
+  font-family:var(--ui);font-size:clamp(13px,1.05vw,16px);font-weight:600;
+  letter-spacing:.11em;text-transform:uppercase;white-space:nowrap;
+  box-shadow:0 10px 34px rgba(0,0,0,.42);
+  transition:background var(--t-fast),transform var(--t-fast),box-shadow var(--t-fast);
+}
+.abertura__botao svg{width:1.05em;height:1.05em;fill:currentColor}
+.abertura__botao:hover,.abertura__botao:focus-visible{
+  background:#D93A20;transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.5);
+}
+
+/* no navegador a faixa some: quem leva ao documentário é o botão */
+@media (min-width:901px){ .faixa-capa{display:none} }
+
+@media (max-width:900px){
+  .abertura__quadro{max-height:none}
+  .abertura__texto{align-items:center;padding:0 var(--gutter)}
+  .abertura__bloco{max-width:none}
+  .abertura__botao{display:none}
+  .abertura__titulo{font-size:clamp(34px,11.4vw,76px);-webkit-text-stroke-width:1px}
+  .abertura__sinopse{font-size:clamp(14px,4.1vw,20px)}
+  .abertura__quadro::after{
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.46) 56%,rgba(0,0,0,.3) 100%),
+      linear-gradient(180deg,rgba(127,23,24,.3) 0%,transparent 14%,transparent 82%,rgba(127,23,24,.34) 100%);
+  }
 }

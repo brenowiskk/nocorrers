@@ -27,6 +27,8 @@
       imagesrcset="assets/mar-vermelho/capa-home-400.jpg 400w, assets/mar-vermelho/capa-home-1200.jpg 1200w, assets/mar-vermelho/capa-home.jpg 1600w, assets/mar-vermelho/capa-home-1920.jpg 1920w"
       imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<!-- a letra do título da capa, a mesma gravada na arte do documentário -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -205,16 +207,28 @@
   <!-- ============ ABERTURA ============ -->
   <section class="abertura" aria-labelledby="abertura-titulo">
     <h1 class="sr-only" id="abertura-titulo">O Mar Vermelho — documentário do NovaArt</h1>
-    <a class="abertura__link" href="mar-vermelho.html">
-      <img class="abertura__fundo"
-           src="assets/mar-vermelho/capa-home-1920.jpg"
-           srcset="assets/mar-vermelho/capa-home-400.jpg 400w, assets/mar-vermelho/capa-home-1200.jpg 1200w, assets/mar-vermelho/capa-home.jpg 1600w, assets/mar-vermelho/capa-home-1920.jpg 1920w"
-           sizes="100vw"
-           alt="Capa do documentário O Mar Vermelho: multidão com bandeiras vermelhas na Avenida Paulista"
-           width="1920" height="1080" fetchpriority="high" decoding="async">
-      <span class="abertura__acao">Ver o documentário</span>
-    </a>
-    <p class="abertura__sinopse">Quatro atos nas ruas de São Paulo, em outubro de 2026.</p>
+    <div class="abertura__quadro">
+      <a class="abertura__link" href="mar-vermelho.html" aria-label="Assista ao documentário O Mar Vermelho">
+        <img class="abertura__fundo"
+             src="assets/mar-vermelho/capa-limpa-1920.jpg"
+             srcset="assets/mar-vermelho/capa-limpa-800.jpg 800w, assets/mar-vermelho/capa-limpa-1200.jpg 1200w, assets/mar-vermelho/capa-limpa.jpg 1600w, assets/mar-vermelho/capa-limpa-1920.jpg 1920w"
+             sizes="100vw"
+             alt="Multidão com bandeiras vermelhas na Avenida Paulista, durante um dos atos de outubro de 2026"
+             width="1920" height="1080" fetchpriority="high" decoding="async">
+      </a>
+      <div class="abertura__texto">
+        <div class="abertura__linha">
+        <div class="abertura__bloco">
+          <p class="abertura__titulo" aria-hidden="true"><span>O</span><span>Mar</span><span>Vermelho</span></p>
+          <p class="abertura__sinopse">Quatro atos nas ruas de São Paulo, em outubro de 2026.</p>
+        </div>
+        <a class="abertura__botao" href="mar-vermelho.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="8,5 19,12 8,19"/></svg>
+          Assista ao documentário
+        </a>
+        </div>
+      </div>
+    </div>
     <a class="faixa-capa" href="mar-vermelho.html">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="8,5 19,12 8,19"/></svg>
       Assista ao documentário
