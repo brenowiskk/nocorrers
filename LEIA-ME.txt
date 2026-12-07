@@ -1,7 +1,0 @@
-NOVAART — pacote de 07/12 (versão final desta rodada)
-=====================================================
-
-      cd C:\Users\breno\Downloads\novaart-site
-      git add -A
-      git commit -m "Colunas com fotos e links, bios, capa legendada do doc"
-      git push

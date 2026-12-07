@@ -372,7 +372,7 @@ body.is-locked{overflow:hidden}
 }
 .abertura__fundo{
   position:absolute;inset:0;width:100%;height:100%;
-  object-fit:contain;object-position:50% 50%;
+  object-fit:cover;object-position:50% 46%;
 }
 /* degradês de volta: funde a arte nas bordas em vez de cortar reto, e deixa
    um leito escuro no pé para a sinopse ler sobre a multidão. Como a arte
@@ -381,9 +381,9 @@ body.is-locked{overflow:hidden}
 .abertura__link::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(90deg,var(--red-deep) 0%,rgba(127,23,24,.55) 4%,rgba(127,23,24,.14) 11%,transparent 19%),
-    linear-gradient(270deg,var(--red-deep) 0%,rgba(127,23,24,.55) 4%,rgba(127,23,24,.14) 11%,transparent 19%),
-    linear-gradient(180deg,rgba(127,23,24,.5) 0%,transparent 9%,transparent 54%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.74) 100%);
+    linear-gradient(90deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
+    linear-gradient(270deg,rgba(127,23,24,.5) 0%,rgba(127,23,24,.16) 6%,transparent 16%),
+    linear-gradient(180deg,rgba(127,23,24,.32) 0%,transparent 8%,transparent 54%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.74) 100%);
 }
 /* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
    que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
