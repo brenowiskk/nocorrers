@@ -374,9 +374,16 @@ body.is-locked{overflow:hidden}
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:contain;object-position:50% 50%;
 }
+/* degradês de volta: funde a arte nas bordas em vez de cortar reto, e deixa
+   um leito escuro no pé para a sinopse ler sobre a multidão. Como a arte
+   agora entra inteira (contain), eles pegam a sobra e só a franja da foto —
+   não lavam mais o miolo de vermelho. */
 .abertura__link::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5) 100%);
+  background:
+    linear-gradient(90deg,var(--red-deep) 0%,rgba(127,23,24,.55) 4%,rgba(127,23,24,.14) 11%,transparent 19%),
+    linear-gradient(270deg,var(--red-deep) 0%,rgba(127,23,24,.55) 4%,rgba(127,23,24,.14) 11%,transparent 19%),
+    linear-gradient(180deg,rgba(127,23,24,.5) 0%,transparent 9%,transparent 54%,rgba(0,0,0,.42) 78%,rgba(0,0,0,.74) 100%);
 }
 /* O botão flutuante saiu de cima da arte: brigava com a tipografia do pôster,
    que já tem eixo próprio. No lugar dele, uma faixa à largura da página —
@@ -400,7 +407,10 @@ body.is-locked{overflow:hidden}
      toda e a altura segue a proporção — o vermelho fica só nas sobras */
   .abertura__link{max-height:none}
   .abertura__link::after{
-    background:linear-gradient(180deg,transparent 62%,rgba(0,0,0,.46) 100%);
+    background:
+      linear-gradient(90deg,rgba(127,23,24,.5) 0%,transparent 13%),
+      linear-gradient(270deg,rgba(127,23,24,.5) 0%,transparent 13%),
+      linear-gradient(180deg,rgba(127,23,24,.42) 0%,transparent 10%,transparent 56%,rgba(0,0,0,.4) 80%,rgba(0,0,0,.72) 100%);
   }
   .faixa-capa{font-size:12px;letter-spacing:.1em;padding:14px 16px}
 }
@@ -1545,16 +1555,79 @@ body.is-locked{overflow:hidden}
 
 /* sinopse curta sobre a capa de abertura — entra abaixo do título gravado
    na arte (que ocupa de 61% a 69% da altura da foto) */
+/* Sinopse sobre a capa. O título já vem gravado na arte e termina a 69% da
+   altura dela, então a sinopse é ancorada pelo pé — nunca por uma
+   porcentagem do topo, que encostava no título quando a janela mudava.
+   A largura é medida em "em": ela acompanha o corpo e segura o texto em
+   duas linhas equilibradas em qualquer tela. */
 .abertura__sinopse{
-  position:absolute;z-index:2;left:0;right:0;
-  bottom:7%;padding:0 var(--gutter);
-  text-align:center;color:var(--paper);
-  font-family:var(--serif);font-size:clamp(1.05rem,1.5vw,1.75rem);line-height:1.3;
-  text-shadow:0 2px 18px rgba(0,0,0,.7);
+  position:absolute;z-index:2;left:50%;transform:translateX(-50%);
+  bottom:8%;width:min(92%,22em);
+  text-align:center;text-wrap:balance;color:var(--paper);
+  font-family:var(--serif);
+  font-size:clamp(1.25rem,2.35vw,2.6rem);
+  line-height:1.22;letter-spacing:-.004em;
+  text-shadow:0 2px 26px rgba(0,0,0,.72);
   pointer-events:none;
 }
 @media (max-width:760px){
-  /* a arte fica baixa no celular: a sinopse desce para o pé dela, miúda,
-     para não encostar no título gravado */
-  .abertura__sinopse{top:auto;bottom:5%;font-size:.86rem;line-height:1.28}
+  .abertura__sinopse{bottom:6%;width:min(94%,21em);font-size:clamp(.82rem,3.5vw,1.15rem)}
+}
+
+/* ===== 31. Rótulo "Colunas" sobre a pilha de colunas da editoria ===== */
+/* A .stack abre com um fio preto; antes dele havia um vão vazio. O rótulo
+   ocupa esse vão e diz o que a lista é, no mesmo tom dos outros chapéus. */
+.stack-bloco{display:flex;flex-direction:column;min-width:0}
+.stack__rotulo{
+  margin:0 0 .5em;
+  font-family:var(--ui);font-size:12.5px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--red);
+}
+@media (max-width:900px){.stack__rotulo{margin-top:.6em}}
+
+/* assinatura da fotorreportagem, logo abaixo do olho */
+.byline__who--ensaio{
+  margin:1.1em 0 0;font-family:var(--ui);font-size:14px;color:var(--grey);
+}
+.byline__who--ensaio strong{color:var(--ink);font-weight:600}
+
+/* ===== 32. Momentos com vídeo e player de playlist (coluna de nu metal) ===== */
+/* O título do momento é o próprio link para o vídeo: evita o parágrafo
+   inteiro virar âncora, que lê mal em texto corrido. */
+.momento{margin-top:1.6em}
+/* especificidade: .article-body a (0,2,0) ganha de .momento__link (0,1,0),
+   por isso o seletor repete o contexto */
+.article-body a.momento__link,.momento__link{
+  display:inline-flex;align-items:center;gap:.45em;
+  color:inherit;text-decoration:none;background:none;
+  border-bottom:2px solid transparent;
+  transition:color var(--t-fast),border-color var(--t-fast);
+}
+.momento__play{
+  flex:none;width:1.05em;height:1.05em;border-radius:50%;
+  background:var(--red);position:relative;
+}
+.momento__play::after{
+  content:"";position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);
+  border-left:.34em solid var(--paper);
+  border-top:.22em solid transparent;border-bottom:.22em solid transparent;
+}
+.article-body a.momento__link:hover,.article-body a.momento__link:focus-visible,
+.momento__link:hover,.momento__link:focus-visible{color:var(--red);border-bottom-color:var(--red)}
+
+.playlist-chamada{
+  margin-top:2.2em;font-family:var(--ui);font-size:13px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--red);
+}
+.spotify-embed{margin:.9em 0 2.4em;border-radius:12px;overflow:hidden;background:#121212}
+.spotify-embed iframe{display:block;width:100%;border:0}
+@media (max-width:700px){.spotify-embed iframe{height:380px}}
+
+/* ===== 33. Cartão de autoria com uma ou duas pessoas ===== */
+/* O aside antigo punha foto e nome soltos no flex; com dois autores eles se
+   embaralhavam. Agora cada pessoa é um par próprio. */
+.autor__pessoa{display:flex;align-items:center;gap:clamp(12px,1.5vw,18px);min-width:0}
+.autor__inner--dupla{flex-wrap:wrap;gap:clamp(18px,2.6vw,38px)}
+@media (max-width:620px){
+  .autor__inner--dupla{flex-direction:column;align-items:flex-start}
 }
